@@ -47,6 +47,7 @@ jobs:
         uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
         with:
           toolchain: '1.98.1'
+          components: clippy, rustfmt
       - name: Valida cataloghi, profili e vettori del pin
         run: python3 .plenora-contracts/tools/validate_specs.py
       - name: Costruisce il confine CLI
@@ -241,7 +242,7 @@ jobs:
         uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
         with:
           toolchain: '1.98.1'
-          components: rustfmt
+          components: clippy, rustfmt
       # Nessuna cache: rustfmt non compila nulla, scaricarla costerebbe piu
       # del job.
       - name: cargo fmt --all -- --check
@@ -269,7 +270,7 @@ jobs:
         uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
         with:
           toolchain: '1.98.1'
-          components: clippy
+          components: clippy, rustfmt
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
         with:
           workspaces: '. -> target'
@@ -324,7 +325,7 @@ jobs:
         uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
         with:
           toolchain: '1.98.1'
-          components: clippy
+          components: clippy, rustfmt
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
         with:
           workspaces: '. -> target'
@@ -396,6 +397,7 @@ jobs:
         uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
         with:
           toolchain: '1.98.1'
+          components: clippy, rustfmt
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
         with:
           workspaces: '. -> target'
@@ -439,6 +441,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
         with:
           toolchain: '1.98.1'
+          components: clippy, rustfmt
       - name: Popola cache vincolata al lock
         run: cargo fetch --locked
       - name: Dipendenze dei self-test
@@ -462,10 +465,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
         with:
           toolchain: '1.98.1'
+          components: clippy, rustfmt
       - name: Integrita snapshot di famiglia
         run: |
           cd .ci/plenora-dependencies
-          echo '370b3554f44a5d6726b4b5c527a570fa4299081e141177769ad8e9f8359bf604  plenora-dependencies.toml' | sha256sum -c -
+          echo 'cc291cd9fa36bf7f6c5edefd8b9b22e0ab21e9a24fa2629cf7660e248d22b256  plenora-dependencies.toml' | sha256sum -c -
           sha256sum -c snapshot.sha256
       - name: Dipendenze dei guardiani Python
         run: python3 -m pip install -r requirements-self-tests.txt

@@ -14,17 +14,17 @@ python scripts\render_state.py
 
 | crate | versione |
 | --- | --- |
-| `plenora-database-cli` | 12.0.0 |
-| `plenora-database-core` | 12.0.0 |
-| `plenora-database-engine` | 12.0.0 |
-| `plenora-database-py` | 12.0.0 |
-| `plenora-database-sql` | 12.0.0 |
-| `plenora-database-testkit` | 12.0.0 |
-| `plenora-db-db2` | 12.0.0 |
-| `plenora-db-mysql` | 12.0.0 |
-| `plenora-db-oracle` | 12.0.0 |
-| `plenora-db-postgres` | 12.0.0 |
-| `plenora-db-sqlserver` | 12.0.0 |
+| `plenora-database-cli` | 13.0.0 |
+| `plenora-database-core` | 13.0.0 |
+| `plenora-database-engine` | 13.0.0 |
+| `plenora-database-py` | 13.0.0 |
+| `plenora-database-sql` | 13.0.0 |
+| `plenora-database-testkit` | 13.0.0 |
+| `plenora-db-db2` | 13.0.0 |
+| `plenora-db-mysql` | 13.0.0 |
+| `plenora-db-oracle` | 13.0.0 |
+| `plenora-db-postgres` | 13.0.0 |
+| `plenora-db-sqlserver` | 13.0.0 |
 
 ## Contratto attivo
 
@@ -189,7 +189,7 @@ MySQL e MariaDB condividono un crate e restano quindi una riga sola.
 
 | provider | test Rust |
 | --- | --- |
-| PostgreSQL | 512 |
+| PostgreSQL | 519 |
 | MySQL + MariaDB | 466 |
 | SQL Server | 270 |
 | Oracle Database Free | 208 |

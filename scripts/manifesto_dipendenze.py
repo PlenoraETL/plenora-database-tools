@@ -111,7 +111,10 @@ def metadata(manifest):
                              '--format-version', '1', '--manifest-path', str(ROOT / manifest)],
                             capture_output=True)
     if result.returncode:
-        raise ValueError('cargo metadata fallito: ' + manifest)
+        # Il motivo di cargo, o il messaggio resta un verdetto senza diagnosi.
+        dettaglio = result.stderr.decode('utf-8', errors='replace').strip().splitlines()
+        coda = (': ' + ' | '.join(riga.strip() for riga in dettaglio[-6:])) if dettaglio else ''
+        raise ValueError('cargo metadata fallito: ' + manifest + coda)
     return json.loads(result.stdout)
 
 
