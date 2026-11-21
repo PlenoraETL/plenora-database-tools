@@ -1,6 +1,6 @@
 # Changelog
 
-## 13.0.0 — non rilasciata
+## 13.0.0 — Non rilasciata
 
 - Requisito L-DB1 aggiornato: PgBouncer >= 1.21, pooling in modo transazione,
   `max_prepared_statements > 0`. Le istruzioni preparate a livello di protocollo
