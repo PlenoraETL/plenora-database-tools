@@ -10762,7 +10762,7 @@
       "reason": "Matrice SDK sync/async e reader originali: eseguita dal job sdk-offline."
     },
     ".github/workflows/rust-ci.yml": {
-      "review_sha256": "d53bd3e50cfbed7147280ff345c4d17559a4225bd75eec1bdb81060447dc93d4",
+      "review_sha256": "49a19845555e1565f023a2738793bea7dd9c4746a683d66ae01c3764bc2edd26",
       "reason": "B-13: prove native, trasporto C reale con doppi, enumerazione e campagna server non eseguita localmente."
     },
     ".github/scripts/offline_suite.sh": {
