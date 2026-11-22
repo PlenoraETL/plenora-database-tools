@@ -23,7 +23,7 @@ use plenora_database_core::geometry::GEOARROW_WKB_EXTENSION_NAME;
 use plenora_database_core::geometry_value::verify_value;
 use plenora_database_core::outcome::{RowCounts, WriteOutcome, WriteStatus};
 use plenora_database_core::plan::{
-    ObjectRef, ProviderKind, TransactionProfile, WriteMode, WriteOperation,
+    CreateOptions, ObjectRef, ProviderKind, TransactionProfile, WriteMode, WriteOperation,
 };
 #[cfg(test)]
 use plenora_database_core::protocol;
@@ -45,6 +45,7 @@ use tokio_postgres::Transaction;
 
 pub mod admission;
 mod borrowed;
+mod create;
 pub use borrowed::{scrivi_arrow, WriteOutcome as BorrowedWriteOutcome, WritePlan};
 pub mod binary_codec;
 mod canonical;
@@ -519,6 +520,7 @@ async fn execute_inner(
         &transaction,
         operation,
         &schema,
+        &CreateOptions::default(),
         &mut column_plans,
         &registrations,
         input,
@@ -1059,6 +1061,7 @@ async fn prepare_target(
     transaction: &Transaction<'_>,
     operation: &WriteOperation,
     schema: &SchemaRef,
+    options: &plenora_database_core::plan::CreateOptions,
     plans: &[WriteColumnPlan],
     copied: &[String],
     paths: &SessionPath,
@@ -1074,6 +1077,7 @@ async fn prepare_target(
                         schema,
                         plans,
                         &operation.keys,
+                        options,
                     ),
                 )
                 .await
@@ -1116,38 +1120,10 @@ async fn create_table(
     schema: &SchemaRef,
     plans: &[WriteColumnPlan],
     keys: &[String],
+    options: &plenora_database_core::plan::CreateOptions,
 ) -> Result<()> {
-    let renderer = renderer();
-    let mut definitions = schema
-        .fields()
-        .iter()
-        .zip(plans)
-        .map(|(field, plan)| {
-            let name = renderer.quote_identifier(&Identifier::new(field.name().clone())?)?;
-            let nullability = if field.is_nullable() { "" } else { " NOT NULL" };
-            Ok(format!("{name} {}{nullability}", plan.postgres_type))
-        })
-        .collect::<Result<Vec<_>>>()?;
-    if !keys.is_empty() {
-        let quoted: Result<Vec<String>> = keys
-            .iter()
-            .map(|key| {
-                let ident = Identifier::new(key.clone())?;
-                renderer.quote_identifier(&ident)
-            })
-            .collect();
-        definitions.push(format!("PRIMARY KEY ({})", quoted?.join(", ")));
-    }
-    execute_sql(
-        transaction,
-        &format!(
-            "CREATE TABLE {} ({})",
-            quote_object(target)?,
-            definitions.join(", ")
-        ),
-        &[],
-    )
-    .await?;
+    let sql = create::table_sql(target, schema, plans, keys, options)?;
+    create::execute(transaction, &sql).await?;
     Ok(())
 }
 
@@ -1444,27 +1420,8 @@ async fn create_spatial_indexes(
     schema: &SchemaRef,
     plans: &[WriteColumnPlan],
 ) -> Result<()> {
-    let renderer = renderer();
-    for (field, plan) in schema.fields().iter().zip(plans) {
-        if !plan.is_spatial() {
-            continue;
-        }
-        let field_name = renderer.quote_identifier(&Identifier::new(field.name().clone())?)?;
-        let index_raw = format!("{}_{}_gix", target.object, field.name());
-        // NAMEDATALEN limita byte, non caratteri Unicode. Il troncamento deve
-        // quindi rispettare i confini UTF-8 e aggiungere un hash del nome
-        // completo per non far collidere prefissi uguali.
-        let index_name_str = truncate_index_name_63_bytes(&index_raw);
-        let index_name = renderer.quote_identifier(&Identifier::new(index_name_str)?)?;
-        execute_sql(
-            transaction,
-            &format!(
-                "CREATE INDEX {index_name} ON {} USING GIST ({field_name})",
-                quote_object(target)?
-            ),
-            &[],
-        )
-        .await?;
+    for sql in create::gist_sql(target, schema, plans)? {
+        create::execute(transaction, &sql).await?;
     }
     Ok(())
 }
@@ -1626,6 +1583,7 @@ async fn write_prepared(
     transaction: &Transaction<'_>,
     operation: &WriteOperation,
     schema: &SchemaRef,
+    create_options: &plenora_database_core::plan::CreateOptions,
     column_plans: &mut [WriteColumnPlan],
     registrations: &[crate::geometry_properties::Registration],
     input: Box<dyn BatchStream + '_>,
@@ -1660,7 +1618,16 @@ async fn write_prepared(
     }
     if let Some(result) = select_with_cancellation(
         async {
-            prepare_target(transaction, operation, schema, column_plans, &copied, paths).await?;
+            prepare_target(
+                transaction,
+                operation,
+                schema,
+                create_options,
+                column_plans,
+                &copied,
+                paths,
+            )
+            .await?;
             crate::field_identity::register(transaction, operation, registrations, evaluation).await
         },
         cancellation,
@@ -1808,6 +1775,19 @@ async fn write_prepared(
                 transaction,
                 create_spatial_indexes(transaction, &operation.target, schema, column_plans),
             ),
+            cancellation,
+        )
+        .await
+        {
+            result?;
+        } else {
+            return Err(borrowed_cancelled(cancellation).into());
+        }
+    }
+    if create_options.analyze {
+        let sql = create::analyze_sql(&operation.target)?;
+        if let Some(result) = select_with_cancellation(
+            paths.on_target(transaction, create::execute(transaction, &sql)),
             cancellation,
         )
         .await

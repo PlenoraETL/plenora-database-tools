@@ -598,3 +598,176 @@ async fn live_borrowed_through_pgbouncer_transaction_mode() {
         .await
         .expect("cleanup");
 }
+
+pub fn ldb2_schema(types: Option<&str>) -> SchemaRef {
+    let mut metadata: arrow_schema::Metadata = [
+        ("ARROW:extension:name", "geoarrow.wkb"),
+        ("plenora.field_id", "1"),
+        ("plenora.geometry.encoding", "wkb"),
+        ("plenora.geometry.dimensions", "xy"),
+        ("plenora.geometry.spatial_semantics", "geometry"),
+        ("plenora.geometry.precision", "float64"),
+        (
+            "plenora.geometry.types_declaration",
+            if types.is_some() {
+                "exact"
+            } else {
+                "unresolved"
+            },
+        ),
+        ("plenora.geometry.crs_resolution", "resolved"),
+        ("plenora.geometry.crs_id", "EPSG:4326"),
+        ("plenora.geometry.axis_order", "lon_lat"),
+    ]
+    .into_iter()
+    .map(|(k, v)| (k.to_owned(), v.to_owned()))
+    .collect();
+    if let Some(types) = types {
+        metadata.insert("plenora.geometry.types", types);
+    }
+    Arc::new(arrow_schema::Schema::new_with_metadata(
+        vec![
+            arrow_schema::Field::new("geom", arrow_schema::DataType::Binary, true)
+                .with_metadata(metadata),
+        ],
+        std::collections::HashMap::from([(
+            plenora_database_core::protocol::CONTRACT_VERSION_KEY.to_owned(),
+            plenora_database_core::protocol::CONTRACT_VERSION.to_owned(),
+        )]),
+    ))
+}
+
+#[tokio::test]
+#[allow(clippy::too_many_lines)]
+async fn live_ldb2_create_identity_geometry_gist_analyze_commit_and_rollback() {
+    use plenora_database_core::plan::{CreateOptions, IdentityColumn};
+    let Some(dsn) = write_visibility_live_tests::live_dsn() else {
+        return;
+    };
+    let _serial = write_visibility_live_tests::SERIAL.lock().await;
+    let mut client = connect(&dsn).await;
+    reset(&client).await;
+    let schema = ldb2_schema(Some("point"));
+    let mut point = vec![1_u8];
+    point.extend_from_slice(&1_u32.to_le_bytes());
+    point.extend_from_slice(&[0_u8; 16]);
+    let input = RecordBatch::try_new(
+        schema.clone(),
+        vec![Arc::new(arrow_array::BinaryArray::from(vec![
+            Some(point.as_slice()),
+            None,
+        ]))],
+    )
+    .unwrap();
+    for (table, commit, empty) in [
+        ("ldb2_rollback", false, false),
+        ("ldb2_commit", true, false),
+        ("ldb2_empty", true, true),
+    ] {
+        let mut op = operation(table);
+        op.mode = WriteMode::Create;
+        let mut plan = WritePlan::new(op, schema.clone())
+            .unwrap()
+            .with_create_options(CreateOptions {
+                geometry_from_contract: true,
+                identity: Some(IdentityColumn::default()),
+                gist: true,
+                analyze: true,
+            })
+            .unwrap();
+        plan.insert_mode = PostgresInsertMode::CopyBinary;
+        let tx = client.transaction().await.unwrap();
+        let result = scrivi_arrow(
+            &tx,
+            &plan,
+            stream::iter(if empty { vec![] } else { vec![input.clone()] }),
+            &budget(),
+            &CancellationToken::new(),
+        )
+        .await
+        .unwrap();
+        assert_eq!(result.applied, if empty { 0 } else { 2 });
+        let ids: Vec<i64> = tx
+            .query(
+                &format!("SELECT id FROM pln_borrowed.{table} ORDER BY id"),
+                &[],
+            )
+            .await
+            .unwrap()
+            .iter()
+            .map(|row| row.get(0))
+            .collect();
+        assert_eq!(ids, if empty { vec![] } else { vec![1, 2] });
+        let relation = format!("pln_borrowed.{table}");
+        let identity: String = tx.query_one("SELECT attidentity::text FROM pg_catalog.pg_attribute WHERE attrelid = $1::text::regclass AND attname = 'id'", &[&relation]).await.unwrap().get(0);
+        assert_eq!(identity, "d");
+        let geometry: String = tx.query_one("SELECT pg_catalog.format_type(atttypid, atttypmod) FROM pg_catalog.pg_attribute WHERE attrelid = $1::text::regclass AND attname = 'geom'", &[&relation]).await.unwrap().get(0);
+        assert!(geometry.ends_with("geometry(Point,4326)"));
+        let indexes: i64 = tx.query_one("SELECT count(*) FROM pg_catalog.pg_index i JOIN pg_catalog.pg_class c ON c.oid = i.indexrelid JOIN pg_catalog.pg_am a ON a.oid = c.relam WHERE i.indrelid = $1::text::regclass AND (i.indisprimary OR a.amname = 'gist')", &[&relation]).await.unwrap().get(0);
+        assert_eq!(indexes, 2);
+        let estimated: i64 = tx
+            .query_one(
+                "SELECT reltuples::bigint FROM pg_catalog.pg_class WHERE oid = $1::text::regclass",
+                &[&relation],
+            )
+            .await
+            .unwrap()
+            .get(0);
+        assert_eq!(estimated, if empty { 0 } else { 2 });
+        if commit {
+            tx.commit().await.unwrap();
+        } else {
+            tx.rollback().await.unwrap();
+        }
+        let exists: bool = client
+            .query_one(
+                "SELECT pg_catalog.to_regclass($1) IS NOT NULL",
+                &[&relation],
+            )
+            .await
+            .unwrap()
+            .get(0);
+        assert_eq!(exists, commit);
+    }
+    // Un errore nell'indice finale deve permettere di annullare anche DDL e COPY.
+    client
+        .batch_execute("CREATE TABLE pln_borrowed.ldb2_failure_geom_gix (occupied integer)")
+        .await
+        .unwrap();
+    let mut op = operation("ldb2_failure");
+    op.mode = WriteMode::Create;
+    let mut plan = WritePlan::new(op, schema)
+        .unwrap()
+        .with_create_options(CreateOptions {
+            geometry_from_contract: true,
+            identity: Some(IdentityColumn::default()),
+            gist: true,
+            analyze: true,
+        })
+        .unwrap();
+    plan.insert_mode = PostgresInsertMode::CopyBinary;
+    let tx = client.transaction().await.unwrap();
+    assert!(scrivi_arrow(
+        &tx,
+        &plan,
+        stream::iter([input]),
+        &budget(),
+        &CancellationToken::new()
+    )
+    .await
+    .is_err());
+    tx.rollback().await.unwrap();
+    let absent: bool = client
+        .query_one(
+            "SELECT pg_catalog.to_regclass('pln_borrowed.ldb2_failure') IS NULL",
+            &[],
+        )
+        .await
+        .unwrap()
+        .get(0);
+    assert!(absent);
+    client
+        .batch_execute("DROP SCHEMA pln_borrowed CASCADE")
+        .await
+        .unwrap();
+}

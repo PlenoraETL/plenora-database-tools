@@ -2,6 +2,12 @@
 
 ## 13.0.0 — Non rilasciata
 
+- L-DB2: opzioni Create del piano Rust su connessione prestata PostgreSQL per
+  geometry(tipo, srid) dal contratto Arrow con CRS risolto EPSG, chiave primaria
+  BIGINT identity (nome predefinito `id`), GIST e ANALYZE dopo la COPY, nella
+  stessa transazione del chiamante. Default invariati; omonimie della identity
+  e chiavi primarie concorrenti rifiutate prima di ogni effetto.
+
 - Requisito L-DB1 aggiornato: PgBouncer >= 1.21, pooling in modo transazione,
   `max_prepared_statements > 0`. Le istruzioni preparate a livello di protocollo
   sono ammesse; non occorre un fork di tokio-postgres.

@@ -14,6 +14,7 @@ use plenora_database_core::provider::ProviderFuture;
 pub struct WritePlan {
     operation: WriteOperation,
     schema: SchemaRef,
+    create_options: plenora_database_core::plan::CreateOptions,
     pub insert_mode: PostgresInsertMode,
     pub max_batch_bytes: u64,
     pub max_wkb_cell_bytes: u64,
@@ -30,11 +31,23 @@ impl WritePlan {
         Ok(Self {
             operation,
             schema,
+            create_options: plenora_database_core::plan::CreateOptions::default(),
             insert_mode: provider.insert_mode,
             max_batch_bytes: provider.max_batch_bytes,
             max_wkb_cell_bytes: provider.max_wkb_cell_bytes,
             consent: LossConsent::Deny,
         })
+    }
+    /// Configura Create senza modificare il contratto wire dei piani CLI/SDK.
+    /// # Errors
+    /// Rifiuta opzioni fuori da Create, identity in conflitto o CRS non risolto EPSG.
+    pub fn with_create_options(
+        mut self,
+        options: plenora_database_core::plan::CreateOptions,
+    ) -> Result<Self> {
+        super::create::validate(&self.operation, &self.schema, &options)?;
+        self.create_options = options;
+        Ok(self)
     }
 }
 
@@ -95,6 +108,7 @@ pub async fn scrivi_arrow(
     let preparation = async {
         super::visibility::guard_search_path(tx, ErrorPhase::Prepare).await?;
         let operation = WriteOperation {
+            create_spatial_index: piano.operation.create_spatial_index || piano.create_options.gist,
             target: crate::target_schema::resolve(
                 tx,
                 &piano.operation.target,
@@ -206,6 +220,7 @@ pub async fn scrivi_arrow(
             tx,
             &operation,
             &piano.schema,
+            &piano.create_options,
             &mut state.column_plans,
             &registrations,
             input,
