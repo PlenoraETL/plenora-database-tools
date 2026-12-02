@@ -11,7 +11,9 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-LAVORO = ROOT / 'target' / 'qualifica-sdk'
+# Fuori dal checkout quando il runner offre una directory sua: verify_wheel
+# rifiuta un pacchetto importato da dentro GITHUB_WORKSPACE.
+LAVORO = Path(os.environ.get('RUNNER_TEMP') or ROOT / 'target') / 'qualifica-sdk'
 VENV = LAVORO / 'venv'
 BIN = VENV / ('Scripts' if sys.platform == 'win32' else 'bin')
 PYTHON = BIN / ('python.exe' if sys.platform == 'win32' else 'python')
