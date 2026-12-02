@@ -131,11 +131,12 @@ def piano(rigenera=False):
     def add(name, args, env=None, deferred=None):
         commands.append(dict(gate=name, argv=args, ambiente=env or {}, motivo=deferred))
 
-    if rigenera:
-        add('rigenera/avvisi-crate', [py, 'scripts/avvisi_crate.py', '--aggiorna'])
-        add('rigenera/manifesto-dipendenze', [py, 'scripts/manifesto_dipendenze.py', '--write'])
     add('contracts-checkout', [py, 'scripts/contracts_checkout.py'])
     add('cargo-fetch', ['cargo', 'fetch', '--locked'])
+    if rigenera:
+        # Dopo `cargo fetch`: gli avvisi si leggono dalla cache dei crate.
+        add('rigenera/avvisi-crate', [py, 'scripts/avvisi_crate.py', '--aggiorna'])
+        add('rigenera/manifesto-dipendenze', [py, 'scripts/manifesto_dipendenze.py', '--write'])
     add('fmt', ['cargo', 'fmt', '--all', '--', '--check'])
     add('fmt-fuzz', ['cargo', 'fmt', '--manifest-path', 'fuzz/Cargo.toml', '--', '--check'])
     add('check-fuzz', ['cargo', 'check', '--manifest-path', 'fuzz/Cargo.toml', '--locked', '--all-targets'])

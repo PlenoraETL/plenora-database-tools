@@ -1,5 +1,5 @@
 # Generato da scripts/manifesto_dipendenze.py --write; revisionare il diff.
-qualification_policy = { "license_policy" = "deny.toml", "sha256" = "0539eb7bc54a27493cfdaefb33ed3e2b89778fef9e8cf0d3e7267d38a647aa9d", "features" = "workspace --all-features; fuzz --all-features" }
+qualification_policy = { "license_policy" = "deny.toml", "sha256" = "2ee28113dd1f884ea8fe8f5d4261452a6dfd8c4358dc73bdf749253e8a9dad4b", "features" = "workspace --all-features; fuzz --all-features" }
 schema_version = 1
 baseline = "plenora-prima-ondata-2026-11-14b-database-tutti-driver-2026-11-19"
 decision_date = "2026-11-19"
