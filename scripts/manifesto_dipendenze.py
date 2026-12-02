@@ -23,7 +23,7 @@ sys.path.insert(0, str(HOME))
 import controlla_dipendenze as gate
 
 REPO = 'plenora-database-tools'
-BASELINE_SHA = '09f47749e59fdf518e49386975b2f58fb8a61b9ade91da7db3136ab5f3bc78d0'
+BASELINE_SHA = '096589610985cd2cbc38fdcd76a94abca162ccfab8b81a162a5fa023c4f04e75'
 DRIVERS = {'postgres': 'plenora-db-postgres', 'sqlserver': 'plenora-db-sqlserver',
            'mysql': 'plenora-db-mysql', 'mariadb': 'plenora-db-mysql',
            'oracle': 'plenora-db-oracle', 'db2': 'plenora-db-db2'}

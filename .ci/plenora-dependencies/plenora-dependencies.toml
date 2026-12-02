@@ -1,5 +1,5 @@
 # Generato da scripts/manifesto_dipendenze.py --write; revisionare il diff.
-qualification_policy = { "license_policy" = "deny.toml", "sha256" = "2ee28113dd1f884ea8fe8f5d4261452a6dfd8c4358dc73bdf749253e8a9dad4b", "features" = "workspace --all-features; fuzz --all-features" }
+qualification_policy = { "license_policy" = "deny.toml", "sha256" = "0539eb7bc54a27493cfdaefb33ed3e2b89778fef9e8cf0d3e7267d38a647aa9d", "features" = "workspace --all-features; fuzz --all-features" }
 schema_version = 1
 baseline = "plenora-prima-ondata-2026-11-14b-database-tutti-driver-2026-11-19"
 decision_date = "2026-11-19"
@@ -412,9 +412,9 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 
 [[interfaces]]
 crate = "url"
-version = "2.5.8"
+version = "2.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
 
 [[interfaces]]
 crate = "uuid"
@@ -1932,9 +1932,9 @@ checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 [[references]]
 crate = "form_urlencoded"
 line = "1"
-version = "1.2.2"
+version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
 
 [[references]]
 crate = "fraction"
@@ -3387,9 +3387,9 @@ checksum = "c96395f0a926bc13b1c17622aaddda1ecb55d49c8f1bf9777e4d877800a43f8b"
 [[references]]
 crate = "pin-project-lite"
 line = "0.2"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[references]]
 crate = "pkcs5"
@@ -4960,9 +4960,9 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 [[references]]
 crate = "url"
 line = "2"
-version = "2.5.8"
+version = "2.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
 
 [[references]]
 crate = "utf8_iter"
@@ -21988,15 +21988,15 @@ reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; arch
 repo = "plenora-database-tools"
 file = "Cargo.lock"
 crate = "form_urlencoded"
-version = "1.2.2"
+version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
 license_declared = "MIT OR Apache-2.0"
 license = "MIT OR Apache-2.0"
 features = ["alloc", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql"]
-parents = ["url@2.5.8: ^1.2.2"]
+parents = ["url@2.5.9: ^1.2.3"]
 reason = "Supporto driver mariadb, mysql; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -22446,7 +22446,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "compiled_data", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql"]
-parents = ["url@2.5.8: ^1.1.0"]
+parents = ["url@2.5.9: ^1.1.0"]
 reason = "Supporto driver mariadb, mysql; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23046,7 +23046,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "default", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres"]
-parents = ["form_urlencoded@1.2.2: ^2.3.0", "mysql_async@0.37.1: ^2.1.0", "tokio-postgres@0.7.18: ^2.0", "url@2.5.8: ^2.3.2"]
+parents = ["form_urlencoded@1.2.3: ^2.3.2", "mysql_async@0.37.1: ^2.1.0", "tokio-postgres@0.7.18: ^2.0", "url@2.5.9: ^2.3.2"]
 reason = "Supporto driver mariadb, mysql, postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23083,9 +23083,9 @@ reason = "Supporto driver postgres; archi Cargo qualificati in parents"
 repo = "plenora-database-tools"
 file = "Cargo.lock"
 crate = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 license_declared = "Apache-2.0 OR MIT"
 license = "Apache-2.0 OR MIT"
 features = []
@@ -23766,7 +23766,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "derive", "serde_derive", "std"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["arrow-schema@60.1.0: ^1.0", "chrono@0.4.45: ^1.0.99", "mysql_async@0.37.1: ^1", "mysql_common@0.37.3: ^1", "phf@0.13.1: ^1.0", "plenora-database-cli@13.0.0: =1.0.229", "plenora-database-core@13.0.0: =1.0.229", "plenora-database-engine@13.0.0: =1.0.229", "plenora-database-sql@13.0.0: =1.0.229", "plenora-database-testkit@13.0.0: =1.0.229", "plenora-db-db2@13.0.0: =1.0.229", "plenora-db-mysql@13.0.0: =1.0.229", "plenora-db-oracle@13.0.0: =1.0.229", "plenora-db-postgres@13.0.0: =1.0.229", "plenora-db-sqlserver@13.0.0: =1.0.229", "plenora-oracle-rs@0.1.7: ^1", "pyo3@0.29.2: ^1.0", "serde_json@1.0.154: ^1.0.194, ^1.0.220", "url@2.5.8: ^1.0"]
+parents = ["arrow-schema@60.1.0: ^1.0", "chrono@0.4.45: ^1.0.99", "mysql_async@0.37.1: ^1", "mysql_common@0.37.3: ^1", "phf@0.13.1: ^1.0", "plenora-database-cli@13.0.0: =1.0.229", "plenora-database-core@13.0.0: =1.0.229", "plenora-database-engine@13.0.0: =1.0.229", "plenora-database-sql@13.0.0: =1.0.229", "plenora-database-testkit@13.0.0: =1.0.229", "plenora-db-db2@13.0.0: =1.0.229", "plenora-db-mysql@13.0.0: =1.0.229", "plenora-db-oracle@13.0.0: =1.0.229", "plenora-db-postgres@13.0.0: =1.0.229", "plenora-db-sqlserver@13.0.0: =1.0.229", "plenora-oracle-rs@0.1.7: ^1", "pyo3@0.29.2: ^1.0", "serde_json@1.0.154: ^1.0.194, ^1.0.220", "url@2.5.9: ^1.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24508,9 +24508,9 @@ reason = "Supporto driver mariadb, mysql, oracle, postgres, sqlserver; archi Car
 repo = "plenora-database-tools"
 file = "Cargo.lock"
 crate = "url"
-version = "2.5.8"
+version = "2.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
 license_declared = "MIT OR Apache-2.0"
 license = "MIT OR Apache-2.0"
 features = ["default", "std"]
@@ -26248,15 +26248,15 @@ reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo quali
 repo = "plenora-database-tools"
 file = "fuzz/Cargo.lock"
 crate = "form_urlencoded"
-version = "1.2.2"
+version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf"
+checksum = "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e"
 license_declared = "MIT OR Apache-2.0"
 license = "MIT OR Apache-2.0"
 features = ["alloc", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql"]
-parents = ["url@2.5.8: ^1.2.2"]
+parents = ["url@2.5.9: ^1.2.3"]
 reason = "Supporto driver mariadb, mysql; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -26646,7 +26646,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "compiled_data", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql"]
-parents = ["url@2.5.8: ^1.1.0"]
+parents = ["url@2.5.9: ^1.1.0"]
 reason = "Supporto driver mariadb, mysql; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27171,7 +27171,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "default", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres"]
-parents = ["form_urlencoded@1.2.2: ^2.3.0", "mysql_async@0.37.1: ^2.1.0", "tokio-postgres@0.7.18: ^2.0", "url@2.5.8: ^2.3.2"]
+parents = ["form_urlencoded@1.2.3: ^2.3.2", "mysql_async@0.37.1: ^2.1.0", "tokio-postgres@0.7.18: ^2.0", "url@2.5.9: ^2.3.2"]
 reason = "Supporto driver mariadb, mysql, postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27208,9 +27208,9 @@ reason = "Supporto driver postgres; archi Cargo qualificati in parents"
 repo = "plenora-database-tools"
 file = "fuzz/Cargo.lock"
 crate = "pin-project-lite"
-version = "0.2.17"
+version = "0.2.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 license_declared = "Apache-2.0 OR MIT"
 license = "Apache-2.0 OR MIT"
 features = []
@@ -27651,7 +27651,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "derive", "serde_derive", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["arrow-schema@60.1.0: ^1.0", "chrono@0.4.45: ^1.0.99", "mysql_async@0.37.1: ^1", "mysql_common@0.37.3: ^1", "phf@0.13.1: ^1.0", "plenora-database-core@13.0.0: =1.0.229", "plenora-database-engine@13.0.0: =1.0.229", "plenora-database-sql@13.0.0: =1.0.229", "plenora-db-mysql@13.0.0: =1.0.229", "plenora-db-postgres@13.0.0: =1.0.229", "plenora-db-sqlserver@13.0.0: =1.0.229", "serde_json@1.0.154: ^1.0.194, ^1.0.220", "url@2.5.8: ^1.0"]
+parents = ["arrow-schema@60.1.0: ^1.0", "chrono@0.4.45: ^1.0.99", "mysql_async@0.37.1: ^1", "mysql_common@0.37.3: ^1", "phf@0.13.1: ^1.0", "plenora-database-core@13.0.0: =1.0.229", "plenora-database-engine@13.0.0: =1.0.229", "plenora-database-sql@13.0.0: =1.0.229", "plenora-db-mysql@13.0.0: =1.0.229", "plenora-db-postgres@13.0.0: =1.0.229", "plenora-db-sqlserver@13.0.0: =1.0.229", "serde_json@1.0.154: ^1.0.194, ^1.0.220", "url@2.5.9: ^1.0"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28348,9 +28348,9 @@ reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo quali
 repo = "plenora-database-tools"
 file = "fuzz/Cargo.lock"
 crate = "url"
-version = "2.5.8"
+version = "2.5.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed"
+checksum = "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a"
 license_declared = "MIT OR Apache-2.0"
 license = "MIT OR Apache-2.0"
 features = ["default", "std"]

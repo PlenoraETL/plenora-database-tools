@@ -19,7 +19,6 @@ yanked = "deny"
 # Riesame: 2027-02-13; owner: manutentori della famiglia Plenora.
 ignore = [
     { id = "RUSTSEC-2026-0543", reason = "unmaintained, non vulnerabile, nessuna versione sicura; migrazione di famiglia a jiff/time pianificata" },
-    { id = "RUSTSEC-2026-0592", reason = "url 2.5.8: stack overflow in Url::origin su blob: annidati; Url::origin non e' chiamato da database-tools ne' dai fork vendor. La 2.5.9 attende la baseline di famiglia (riferimento url 2.5.8 immutabile nel repo). Riesame: 2026-12-31" },
 ]
 # ============================================================================
 #  licenses

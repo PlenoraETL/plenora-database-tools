@@ -1005,7 +1005,7 @@
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "version": "0.2.0"
     },
-    "form_urlencoded-1.2.2": {
+    "form_urlencoded-1.2.3": {
       "files": [
         {
           "file": "LICENSE-APACHE",
@@ -1021,7 +1021,7 @@
       "license": "MIT OR Apache-2.0",
       "name": "form_urlencoded",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "version": "1.2.2"
+      "version": "1.2.3"
     },
     "futures-channel-0.3.34": {
       "files": [
@@ -2047,7 +2047,7 @@
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "version": "0.13.1"
     },
-    "pin-project-lite-0.2.17": {
+    "pin-project-lite-0.2.19": {
       "files": [
         {
           "file": "LICENSE-APACHE",
@@ -2063,7 +2063,7 @@
       "license": "Apache-2.0 OR MIT",
       "name": "pin-project-lite",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "version": "0.2.17"
+      "version": "0.2.19"
     },
     "pkcs5-0.7.1": {
       "files": [
@@ -3239,7 +3239,7 @@
       "source": "registry+https://github.com/rust-lang/crates.io-index",
       "version": "0.9.0"
     },
-    "url-2.5.8": {
+    "url-2.5.9": {
       "files": [
         {
           "file": "LICENSE-APACHE",
@@ -3255,7 +3255,7 @@
       "license": "MIT OR Apache-2.0",
       "name": "url",
       "source": "registry+https://github.com/rust-lang/crates.io-index",
-      "version": "2.5.8"
+      "version": "2.5.9"
     },
     "utf8_iter-1.0.4": {
       "files": [
@@ -3540,7 +3540,7 @@
     }
   },
   "inputs": {
-    "Cargo.lock": "537ca51180b190a28cf4dd3349a4addb7bd966be7a726f3ed791d98e1560e606",
+    "Cargo.lock": "c613467b39099e3149050044d3c8e80f12aee61ddf5457d2288e2ea77093eae7",
     "Cargo.toml": "719534c684a98b76cac3e6ae5d89f22c2fcc75b575576af2c6d166c0cba6075b",
     "crates/plenora-database-cli/Cargo.toml": "0107ee7dcb5324889086a010b936328627a0cdc65ba101554b82e469a544efd8",
     "crates/plenora-database-core/Cargo.toml": "605bdc7fd5801b2c5798d35eedab2407b7a14d79f1a211cbe809537cff1c30b8",
@@ -3621,7 +3621,7 @@
         "flatbuffers-25.12.19",
         "flate2-1.1.10",
         "foldhash-0.2.0",
-        "form_urlencoded-1.2.2",
+        "form_urlencoded-1.2.3",
         "futures-channel-0.3.34",
         "futures-core-0.3.34",
         "futures-io-0.3.34",
@@ -3683,7 +3683,7 @@
         "percent-encoding-2.3.2",
         "phf-0.13.1",
         "phf_shared-0.13.1",
-        "pin-project-lite-0.2.17",
+        "pin-project-lite-0.2.19",
         "pkcs5-0.7.1",
         "pkcs8-0.10.2",
         "plenora-oracle-rs-0.1.7",
@@ -3744,7 +3744,7 @@
         "unicode-normalization-0.1.25",
         "unicode-properties-0.1.4",
         "untrusted-0.9.0",
-        "url-2.5.8",
+        "url-2.5.9",
         "utf8_iter-1.0.4",
         "uuid-1.26.1",
         "webpki-roots-0.26.11",
@@ -3826,7 +3826,7 @@
         "flatbuffers-25.12.19",
         "flate2-1.1.10",
         "foldhash-0.2.0",
-        "form_urlencoded-1.2.2",
+        "form_urlencoded-1.2.3",
         "futures-channel-0.3.34",
         "futures-core-0.3.34",
         "futures-io-0.3.34",
@@ -3885,7 +3885,7 @@
         "percent-encoding-2.3.2",
         "phf-0.13.1",
         "phf_shared-0.13.1",
-        "pin-project-lite-0.2.17",
+        "pin-project-lite-0.2.19",
         "pkcs5-0.7.1",
         "pkcs8-0.10.2",
         "plenora-oracle-rs-0.1.7",
@@ -3947,7 +3947,7 @@
         "unicode-normalization-0.1.25",
         "unicode-properties-0.1.4",
         "untrusted-0.9.0",
-        "url-2.5.8",
+        "url-2.5.9",
         "utf8_iter-1.0.4",
         "uuid-1.26.1",
         "webpki-roots-0.26.11",
@@ -4032,7 +4032,7 @@
         "percent-encoding-2.3.2",
         "phf-0.13.1",
         "phf_shared-0.13.1",
-        "pin-project-lite-0.2.17",
+        "pin-project-lite-0.2.19",
         "postgres-protocol-0.6.12",
         "postgres-types-0.2.14",
         "rand-0.10.2",
@@ -4133,7 +4133,7 @@
         "flatbuffers-25.12.19",
         "flate2-1.1.10",
         "foldhash-0.2.0",
-        "form_urlencoded-1.2.2",
+        "form_urlencoded-1.2.3",
         "futures-channel-0.3.34",
         "futures-core-0.3.34",
         "futures-io-0.3.34",
@@ -4186,7 +4186,7 @@
         "percent-encoding-2.3.2",
         "phf-0.13.1",
         "phf_shared-0.13.1",
-        "pin-project-lite-0.2.17",
+        "pin-project-lite-0.2.19",
         "postgres-protocol-0.6.12",
         "postgres-types-0.2.14",
         "potential_utf-0.1.6",
@@ -4237,7 +4237,7 @@
         "unicode-normalization-0.1.25",
         "unicode-properties-0.1.4",
         "untrusted-0.9.0",
-        "url-2.5.8",
+        "url-2.5.9",
         "utf8_iter-1.0.4",
         "uuid-1.26.1",
         "webpki-roots-1.0.10",
@@ -4313,7 +4313,7 @@
         "flatbuffers-25.12.19",
         "flate2-1.1.10",
         "foldhash-0.2.0",
-        "form_urlencoded-1.2.2",
+        "form_urlencoded-1.2.3",
         "futures-channel-0.3.34",
         "futures-core-0.3.34",
         "futures-io-0.3.34",
@@ -4363,7 +4363,7 @@
         "percent-encoding-2.3.2",
         "phf-0.13.1",
         "phf_shared-0.13.1",
-        "pin-project-lite-0.2.17",
+        "pin-project-lite-0.2.19",
         "postgres-protocol-0.6.12",
         "postgres-types-0.2.14",
         "potential_utf-0.1.6",
@@ -4415,7 +4415,7 @@
         "unicode-normalization-0.1.25",
         "unicode-properties-0.1.4",
         "untrusted-0.9.0",
-        "url-2.5.8",
+        "url-2.5.9",
         "utf8_iter-1.0.4",
         "uuid-1.26.1",
         "webpki-roots-1.0.10",
@@ -4496,7 +4496,7 @@
         "percent-encoding-2.3.2",
         "phf-0.13.1",
         "phf_shared-0.13.1",
-        "pin-project-lite-0.2.17",
+        "pin-project-lite-0.2.19",
         "postgres-protocol-0.6.12",
         "postgres-types-0.2.14",
         "rand-0.10.2",
@@ -4603,7 +4603,7 @@
         "flatbuffers-25.12.19",
         "flate2-1.1.10",
         "foldhash-0.2.0",
-        "form_urlencoded-1.2.2",
+        "form_urlencoded-1.2.3",
         "futures-channel-0.3.34",
         "futures-core-0.3.34",
         "futures-io-0.3.34",
@@ -4665,7 +4665,7 @@
         "percent-encoding-2.3.2",
         "phf-0.13.1",
         "phf_shared-0.13.1",
-        "pin-project-lite-0.2.17",
+        "pin-project-lite-0.2.19",
         "pkcs5-0.7.1",
         "pkcs8-0.10.2",
         "plenora-oracle-rs-0.1.7",
@@ -4729,7 +4729,7 @@
         "unicode-normalization-0.1.25",
         "unicode-properties-0.1.4",
         "untrusted-0.9.0",
-        "url-2.5.8",
+        "url-2.5.9",
         "utf8_iter-1.0.4",
         "uuid-1.26.1",
         "webpki-roots-0.26.11",
@@ -4807,7 +4807,7 @@
         "flatbuffers-25.12.19",
         "flate2-1.1.10",
         "foldhash-0.2.0",
-        "form_urlencoded-1.2.2",
+        "form_urlencoded-1.2.3",
         "futures-channel-0.3.34",
         "futures-core-0.3.34",
         "futures-io-0.3.34",
@@ -4867,7 +4867,7 @@
         "percent-encoding-2.3.2",
         "phf-0.13.1",
         "phf_shared-0.13.1",
-        "pin-project-lite-0.2.17",
+        "pin-project-lite-0.2.19",
         "pkcs5-0.7.1",
         "pkcs8-0.10.2",
         "plenora-oracle-rs-0.1.7",
@@ -4931,7 +4931,7 @@
         "unicode-normalization-0.1.25",
         "unicode-properties-0.1.4",
         "untrusted-0.9.0",
-        "url-2.5.8",
+        "url-2.5.9",
         "utf8_iter-1.0.4",
         "uuid-1.26.1",
         "webpki-roots-0.26.11",
@@ -5008,7 +5008,7 @@
         "flatbuffers-25.12.19",
         "flate2-1.1.10",
         "foldhash-0.2.0",
-        "form_urlencoded-1.2.2",
+        "form_urlencoded-1.2.3",
         "futures-channel-0.3.34",
         "futures-core-0.3.34",
         "futures-io-0.3.34",
@@ -5066,7 +5066,7 @@
         "percent-encoding-2.3.2",
         "phf-0.13.1",
         "phf_shared-0.13.1",
-        "pin-project-lite-0.2.17",
+        "pin-project-lite-0.2.19",
         "pkcs5-0.7.1",
         "pkcs8-0.10.2",
         "plenora-oracle-rs-0.1.7",
@@ -5131,7 +5131,7 @@
         "unicode-normalization-0.1.25",
         "unicode-properties-0.1.4",
         "untrusted-0.9.0",
-        "url-2.5.8",
+        "url-2.5.9",
         "utf8_iter-1.0.4",
         "uuid-1.26.1",
         "webpki-roots-0.26.11",
