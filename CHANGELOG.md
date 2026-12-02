@@ -1,6 +1,6 @@
 # Changelog
 
-## 13.0.0 — Non rilasciata
+## 13.0.0 — 2026-12-02
 
 - Processo di famiglia: un solo comando di qualifica
   (`python scripts/qualifica.py --solo-verifica`, verbale JSON, gruppi `rust`,
