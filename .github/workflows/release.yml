@@ -322,8 +322,13 @@ jobs:
         python-version-file: .python-version
     - name: Contratti dal pin
       run: python3 scripts/contracts_checkout.py
+    # Solo gli artefatti di rilascio: la prova generale (ci, notturno) carica
+    # referti e coperture che non sono asset della release.
     - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
       with:
+        pattern: |
+          wheel-*
+          release-sbom
         path: dist
         merge-multiple: true
     - name: List collected release artifacts
@@ -396,8 +401,7 @@ jobs:
         GH_REPO: ${{ github.repository }}
         RELEASE_TAG: ${{ github.ref_name }}
       run: |
-        shopt -s nullglob
-        files=(dist/*)
+        mapfile -t files < <(find dist -maxdepth 1 -type f | sort)
         test "${#files[@]}" -gt 0
         gh release create "$RELEASE_TAG" "${files[@]}" --verify-tag --generate-notes
 'on':
