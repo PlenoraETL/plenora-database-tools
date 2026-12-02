@@ -13,8 +13,9 @@ Il progetto è costruito attorno a tre idee:
 - ciò che un provider non ha qualificato fallisce prima dell'I/O, invece di
   degradare silenziosamente.
 
-La matrice corrente dei provider, delle capability, dei crate e dei test è in
-[`docs/STATO.md`](docs/STATO.md), generato direttamente dai sorgenti.
+Le capability di ogni provider si leggono a runtime (`session.capabilities`,
+`database-probe`); i conteggi dei test e dei gate stanno nel verbale di
+`python scripts/qualifica.py --solo-verifica`.
 
 ## Cosa offre
 
@@ -49,7 +50,7 @@ il gate rifiuta una copia diversa dal checkout o un vettore del pin senza
 copia. Le deviazioni dal profilo sono dichiarate in `adoption-source.json`
 accanto al pin, e il manifest le riporta. Il riesame delle differenze e in
 [`contracts/ADOPTION.md`](contracts/ADOPTION.md). Le regressioni
-del confine sono eseguite dal job `public-contract` di `rust-ci`; il generatore
+del confine sono i gate `contratti/*` di `scripts/qualifica.py`; il generatore
 del manifest applica gli stessi controlli nel workflow di release.
 La mappa versionata della superficie Rust e prodotta dallo stesso catalogo in
 [`public_contract.rs`](crates/plenora-database-core/src/public_contract.rs) e
@@ -293,7 +294,6 @@ geospaziali di volume, mentre query e ORM coprono il lavoro OLTP.
 Le capability dipendono anche dal server concreto, dalle estensioni installate
 e dalla piattaforma. Per questo la fonte non è una tabella copiata qui:
 
-- [`docs/STATO.md`](docs/STATO.md) espone lo stato generato dal codice;
 - `session.provider_capabilities` e `database-probe` descrivono il target
   realmente raggiunto a runtime;
 - `session.capabilities` descrive la superficie pubblica dell'artefatto.
@@ -312,17 +312,13 @@ nel [`README dello SDK`](crates/plenora-database-py/README.md#limitazioni).
 
 | serve | sta in |
 | --- | --- |
-| stato generato di codice, capability e prove | [`docs/STATO.md`](docs/STATO.md) |
 | guida completa dello SDK Python | [`crates/plenora-database-py/README.md`](crates/plenora-database-py/README.md) |
 | contratto pubblico | [`contracts/v2/`](contracts/v2/README.md) |
 | uso dei fixture e operazioni locali | [`docs/operativo.md`](docs/operativo.md) |
 | benchmark e relativi harness | [`benchmarks/README.md`](benchmarks/README.md) |
-| evidenza generata MariaDB | [`docs/mariadb/`](docs/mariadb/EVIDENCE.md) |
+| qualifica MariaDB | [`docs/mariadb/`](docs/mariadb/ARCHITETTURA.md) |
 | regole non negoziabili del repository | [`AGENTS.md`](AGENTS.md) |
 | motivazione storica delle decisioni | `git log` |
-
-`docs/STATO.md` non si modifica a mano. Se deve cambiare, cambia la sorgente da
-cui viene generato e si riesegue il relativo gate.
 
 ## Costruire
 
@@ -333,50 +329,43 @@ cargo build --workspace --all-features
 cargo build --release --package plenora-database-cli --all-features
 ```
 
-Il secondo comando produce il CLI `plenora-database`. I wheel Python hanno il
-proprio workflow in `.github/workflows/python-wheel.yml`.
+Il secondo comando produce il CLI `plenora-database`. I wheel Python e gli
+archivi CLI li costruisce il rilascio dal tag (`.github/workflows/release.yml`).
 
 ## Cosa fa girare le prove
 
-Prima di consegnare si esegue `python scripts/ci_locale.py --esegui --profilo pr`
-e si allega la ricevuta in `target/ci-locale/`, dichiarando verde soltanto i
-passi `PASS`. `--piano` stampa il piano derivato; `--job` seleziona un job.
-Le regole di esecuzione sono in [`AGENTS.md`](AGENTS.md#prima-di-dire-fatto).
-Per avvio, dipendenze e schema della ricevuta seguire il
-[contratto comune CI locale](docs/ci-locale.md).
-
-Per proporre un aggiornamento del manifesto di famiglia eseguire
-`python scripts/manifesto_dipendenze.py --write`, revisionare il diff delle
-qualifiche e aggiornare il digest esplicito nel job `dipendenze`. Verificare poi
-con `python scripts/manifesto_dipendenze.py`: in CI la rigenerazione non scrive.
-La baseline importata resta immutabile; i lock si allineano prima di generare.
-
-Lo sweep resta disponibile come percorso offline. I gate live sono separati per
-provider: un risultato verde su un database non qualifica gli altri.
-
-La sweep legge tutti i workflow YAML e conserva i programmi `run` interi,
-compresi argomenti e ambiente. Le esclusioni motivate e le celle di matrice
-non riproducibili localmente compaiono nel resoconto: `non eseguito qui` non
-vale come prova superata. I log completi e il referto sono in `target/sweep/`.
-Le dipendenze devono essere disponibili nella cache locale; la sweep non le
-scarica. Per il checkout contrattuale si puo impostare
-`SWEEP_CONTRACTS_REPOSITORY` a un checkout locale di plenora-contracts:
-la sweep ne verifica il commit e l'assenza di modifiche, poi lo legge senza
-creare un worktree o cambiare il checkout. La guida eseguibile resta `scripts/sweep.py`.
+Un solo comando, in locale e in CI:
 
 ```powershell
-python scripts\sweep.py                    # intera suite offline locale
-python scripts\phase0_validate.py          # contratti, esempi, golden, domini
-python scripts\check_docs.py               # coerenza strutturale dei documenti
-python scripts\check_comments.py           # standard dei commenti
-python scripts\check_dependency_pins.py    # pin Cargo esatti e motivati, MSRV
-python scripts\avvisi_crate.py             # avvisi Rust e grafi di release, offline
-python scripts\test_avvisi_crate.py        # regressioni del confezionamento e del gate
-python scripts\check_test_layout.py         # test Rust separati dal prodotto
-python scripts\check_cargo_deny.py          # supply chain in Docker, tool fissato
-python scripts\vettori_arrow_data.py --contracts .plenora-contracts --cli target\debug\plenora-database.exe --referto vettori.json
-                                            # vettori arrow-data-v1 (Geometry Semantics); --postgres-env VAR anche in scrittura
-python scripts\check_mysql_reference.py --static
+python scripts\qualifica.py --solo-verifica
+```
+
+Il piano e' dichiarato in `scripts/piano_gate.py`: suite Rust non live
+(`cargo test --workspace -- --skip live_`), fmt, clippy pedantic e anti-panic,
+matrice delle feature del CLI, fork Oracle e consumatore del fork, contratti
+contro il pin di plenora-contracts (black-box, vettori `arrow-data-v1`,
+vettori runtime), typing e suite offline dello SDK sul wheel appena costruito,
+i self-test dei gate e i controlli statici (`scripts\check_docs.py`,
+`scripts\check_comments.py`, pin e politica delle dipendenze, avvisi dei crate,
+tetto del codice). Il verbale JSON sta in `target/qualifica/<istante>/`:
+`verde`, `rosso`, oppure `da CI/VM` per i gate che qui non girano, con il
+workflow che li esegue. `--gruppo rust|statici|windows` restringe la corsa,
+`--gate <nome>` esegue un gate; `--rigenera` aggiorna i soli derivati ammessi.
+
+I workflow sono quattro:
+
+| workflow | quando | cosa |
+| --- | --- | --- |
+| `ci.yml` | push su `main`, pull request | `qualifica` su Linux, gruppo `windows`, riferimenti live PostgreSQL (con hardening TLS) e SQL Server |
+| `notturno.yml` | settimanale, a mano | coverage (Rust, binding, SDK), fuzz, microbenchmark, `scripts\check_cargo_deny.py` (`cargo deny check` in Docker), politica delle dipendenze, campagne live AGE, MySQL, MariaDB, matrici PostgreSQL e SQL Server, sessione, sonde SRID/operandi/scritture, campagna SDK |
+| `lunghe.yml` | a mano, prima di un rilascio | matrice MySQL, Db2, Oracle, sonde scritture SQL Server/Oracle/Db2, prestazioni |
+| `release.yml` | tag `v<versione>` | identita' del tag, CI e controlli settimanali sul commit, wheel Linux/Windows/Db2 e CLI con avvisi, SBOM, attestazioni, GitHub Release |
+
+I gate live avviano le proprie fixture Compose e valgono per il provider che
+nominano: un risultato verde su un database non qualifica gli altri. Da locale
+si lanciano uno per uno:
+
+```powershell
 python scripts\check_mysql_reference.py     # gate MySQL live
 python scripts\check_postgres_reference.py  # gate PostgreSQL live
 python scripts\check_age_reference.py       # gate AGE 1.7.0 / PostgreSQL 18 live
@@ -385,39 +374,25 @@ python scripts\check_oracle_reference.py    # gate Oracle Database Free full liv
 python scripts\check_db2_reference.py       # gate IBM Db2 LUW live
 python scripts\check_sdk_campaign.py        # wheel + fixture relazionali e AGE
 python scripts\sonde_srid_server.py --server mariadb --riferimenti
-                                            # guardie SRID dei server (postgres|mysql|mariadb|sqlserver), container usa e getta
 python scripts\sonde_operandi_server.py --server oracle --riferimenti
-                                            # guardia sugli operandi scalari geometrici (oracle|db2), container usa e getta
-cargo test --workspace -- --skip live_      # unit, senza server
-cargo deny check                            # alternativa se cargo-deny è installato
 ```
 
-I singoli runner di riferimento presuppongono il proprio fixture già healthy;
-le campagne e i workflow gestiscono invece l'intero ciclo di vita Compose.
-Ogni provider usa un progetto e volumi dedicati.
+I singoli runner presuppongono il proprio fixture gia' healthy; le campagne e
+i workflow gestiscono l'intero ciclo di vita Compose, con un progetto e volumi
+dedicati per provider.
 
 ### Coverage
 
-I workflow [coverage](.github/workflows/coverage.yml) e
-[coverage-long](.github/workflows/coverage-long.yml) definiscono le prove e i
-trigger delle tre superfici indipendenti: codice Rust di prodotto con la
-suite workspace non-live, binding nativo PyO3 e SDK Python. Le ultime due
-sono esercitate importando la wheel costruita dal job.
-I report JSON e HTML, oltre a LCOV per Rust/PyO3 e XML per Python, sono artefatti
-della run; `scripts/coverage_budget.json` contiene le soglie minime e i
-sorgenti di ogni superficie (`sources`), e `scripts/check_coverage.py` le
-applica in modo fail-closed: un report senza file, con un file fuori dai
-sorgenti dichiarati o senza file di uno di essi non sostiene un verdetto.
-
-Il denominatore Rust esclude solo testkit, binding misurato a parte, il codice
-vendorizzato (`vendor/`, i fork di `oracle-rs` e `odbc-api`) e specifici moduli
-`#[cfg(test)]`; il runtime dei provider e dei comandi CLI resta incluso. Anche
-il report del binding esclude `vendor/`.
-La branch coverage e vincolante per l'SDK Python. Non fa parte del gate Rust
-stabile: con la toolchain Rust 1.98 fissata dal repository richiederebbe
-nightly. I test live continuano a qualificare soltanto il
-provider nominato dal proprio workflow e non vengono attribuiti al report
-offline.
+Il job `coverage-rust` e il job `coverage-python` di `notturno.yml` misurano le
+tre superfici indipendenti: codice Rust di prodotto con la suite workspace
+non-live, binding nativo PyO3 e SDK Python, le ultime due importando la wheel
+costruita dal job. `scripts/coverage_budget.json` contiene le soglie minime e i
+sorgenti di ogni superficie; `scripts/check_coverage.py` le applica in modo
+fail-closed. Il denominatore Rust esclude solo testkit, binding misurato a
+parte, il codice vendorizzato e specifici moduli `#[cfg(test)]`. La branch
+coverage e' vincolante per l'SDK Python; con la toolchain Rust fissata
+richiederebbe nightly e non fa parte del gate Rust. I test live qualificano
+soltanto il provider nominato dal proprio workflow.
 
 ## Regole che non cambiano
 

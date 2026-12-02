@@ -1,10 +1,2 @@
-# Dipendenze dei self-test statici, quelli che `rust-ci` esegue nel job
-# `static-self-tests`.
-#
-# Il gate offline della Fase 0 gira nello stesso job, quindi i suoi pin
-# valgono anche qui invece di essere ripetuti.
 -r requirements-phase0.txt
-
-# I test dei workflow usano un parser YAML vero; la dipendenza appartiene al
-# packaging del gate statico.
--r requirements-ci-locale.txt
+PyYAML==6.0.3

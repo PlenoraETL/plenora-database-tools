@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 PACKAGE = "plenora-database"
-TAG_PREFIX = "py-v"
+TAG_PREFIX = "v"
 DB2_RUNTIME_ENV = "PLENORA_EXPECT_DB2_RUNTIME"
 
 
@@ -93,7 +93,7 @@ def main() -> int:
             "Cargo.toml del crate, e devono coincidere"
         )
 
-    if os.environ.get("GITHUB_EVENT_NAME") == "release":
+    if os.environ.get("GITHUB_REF_TYPE") == "tag":
         expected = f"{TAG_PREFIX}{declared}"
         reference = os.environ.get("GITHUB_REF_NAME", "")
         if reference != expected:

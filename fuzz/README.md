@@ -76,12 +76,13 @@ shape, and JSON documents serialized from catalog descriptions and queries
 shaped like those of the read-plan benchmarks (`MysqlReadPlan::compile`,
 `SqlServerReadPlan::compile`, `validate_query_operation` and `render_query`
 accepted them when they were generated). The byte-cursor targets get short
-deterministic byte patterns. A new target needs its seed directory:
-`scripts/test_ci_workflows.py` fails otherwise.
+deterministic byte patterns. A new target needs its seed directory and its
+entry in the `fuzz` job matrix of `.github/workflows/notturno.yml`:
+`scripts/check_campaign_inventories.py` compares that matrix with the Cargo
+targets.
 
-`.github/workflows/fuzz.yml` runs every target: one minute each on pull
-requests touching `fuzz/`, ten minutes each every Sunday and on manual
-dispatch. A crash, timeout or non-zero exit fails the job and the reproducer
+The `fuzz` job of `.github/workflows/notturno.yml` runs every target: ten
+minutes each every week and on manual dispatch. A crash, timeout or non-zero exit fails the job and the reproducer
 is uploaded as a run artifact. The corpus a campaign grows (`fuzz/corpus/`)
 and crash artifacts (`fuzz/artifacts/`) stay ignored by Git; a reproducer
 worth keeping becomes a regression test or a new seed.

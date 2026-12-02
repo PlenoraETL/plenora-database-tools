@@ -50,7 +50,7 @@ def check():
     if sum(counts.values()) != total:
         raise RuntimeError("classificazione SDK incompleta")
     fuzz = tomllib.loads((ROOT / "fuzz/Cargo.toml").read_text(encoding="utf-8"))
-    workflow = yaml.safe_load((ROOT / ".github/workflows/fuzz.yml").read_text(encoding="utf-8"))
+    workflow = yaml.safe_load((ROOT / ".github/workflows/notturno.yml").read_text(encoding="utf-8"))
     targets = workflow["jobs"]["fuzz"]["strategy"]["matrix"]["target"]
     if len(targets) != len(set(targets)) or set(targets) != {entry["name"] for entry in fuzz["bin"]}:
         raise RuntimeError("matrice fuzz divergente dai target Cargo")

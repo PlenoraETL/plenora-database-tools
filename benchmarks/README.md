@@ -17,7 +17,7 @@ Questa cartella contiene tre famiglie di misure, con regole diverse.
    numeri misurati in [`offline-rust-microbench.md`](offline-rust-microbench.md),
    raw in `raw/offline-rust-microbench.jsonl`. **Non sono un gate**: i budget
    prestazionali di quelle superfici non sono stati fissati e il workflow
-   `.github/workflows/rust-microbench.yml` si limita a misurare e pubblicare.
+   il job `microbench` di `.github/workflows/notturno.yml` si limita a misurare e pubblicare.
 3. **Python SDK vs subprocess CLI**: parity bench live sul driver Postgres,
    in [`test_benchmark_parity.py`](../crates/plenora-database-py/python/tests/test_benchmark_parity.py). Misura latenza
    per-chiamata dal Python (in-process PyO3 vs subprocess CLI). Procedura e

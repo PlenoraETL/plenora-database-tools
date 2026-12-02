@@ -2,6 +2,19 @@
 
 ## 13.0.0 — Non rilasciata
 
+- Processo di famiglia: un solo comando di qualifica
+  (`python scripts/qualifica.py --solo-verifica`, verbale JSON, gruppi `rust`,
+  `statici`, `windows`) al posto di `ci_locale.py` e `sweep.py`; quattro
+  workflow (`ci.yml` su push e PR con qualifica, Windows e riferimenti live
+  PostgreSQL e SQL Server; `notturno.yml` settimanale con coverage, fuzz,
+  microbenchmark, supply-chain, politica delle dipendenze e campagne live;
+  `lunghe.yml` a richiesta; `release.yml` dal tag `v<versione>` con CI e
+  controlli settimanali sul commit, artefatti, SBOM, attestazioni e GitHub
+  Release) al posto di ventiquattro. Tolti gli inventari derivati dal codice e
+  i loro gate: registro degli ingressi Arrow e catalogo Arrow upstream,
+  `docs/STATO.md`, `docs/loss-registry.md`, layout dei test, guardie del
+  runner VM; il tetto del codice resta un numero. Il tag di rilascio e'
+  `v<versione>` (prima `py-v<versione>`).
 - L-DB2: opzioni Create del piano Rust su connessione prestata PostgreSQL per
   geometry(tipo, srid) dal contratto Arrow con CRS risolto EPSG, chiave primaria
   BIGINT identity (nome predefinito `id`), GIST e ANALYZE dopo la COPY, nella

@@ -52,7 +52,7 @@ def render() -> str:
         "apre connessioni: pool, cursori e latenza reali restano campagne provider.",
         "",
         "Non esiste un budget per queste superfici. Il workflow",
-        "`.github/workflows/rust-microbench.yml` misura e pubblica, ma non blocca",
+        "il job `microbench` di `.github/workflows/notturno.yml` misura e pubblica, ma non blocca",
         "la PR. Il JSONL versionato non registra hardware, sistema operativo o",
         "commit: questi numeri sono uno snapshot, non una baseline confrontabile.",
         "",

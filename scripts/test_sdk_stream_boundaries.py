@@ -79,8 +79,8 @@ class StreamBoundaries(unittest.TestCase):
         cases = python_test_inventory.sdk_counts(["test_stream_live.py"])
         self.assertEqual(set(cases), {"postgres"})
         self.assertEqual(cases["postgres"], 10)
-        workflow = (ROOT / ".github/workflows/rust-ci.yml").read_text(encoding="utf-8")
-        self.assertIn("scripts.test_sdk_stream_boundaries", workflow)
+        from scripts.piano_gate import piano
+        self.assertTrue(any(gate["gate"] == "self-test/scripts/test_sdk_stream_boundaries.py" for gate in piano()))
 
 
 if __name__ == "__main__":

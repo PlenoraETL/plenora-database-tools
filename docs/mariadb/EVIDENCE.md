@@ -189,6 +189,6 @@ l'esito ignoto non dimostrerebbe che il commit e realmente atterrato.
 ## Cosa resta aperto
 
 Il documento non mantiene una roadmap parallela al codice. Le capability
-correnti sono generate in `docs/STATO.md`; le forme spatial non pubblicate
+correnti le dichiarano i provider a runtime; le forme spatial non pubblicate
 restano chiuse nelle dichiarazioni di profilo e nei relativi inventari di
 prova riproducibile.

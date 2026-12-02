@@ -575,7 +575,6 @@ def validate_generated_documents() -> int:
     ha l'aria di essere sempre vero.
     """
     try:
-        from scripts.render_state import TARGET, render
         from scripts.render_mariadb_evidence import (
             TARGET as MARIADB_EVIDENCE_TARGET,
             render as render_mariadb_evidence,
@@ -585,7 +584,6 @@ def validate_generated_documents() -> int:
             render as render_microbench,
         )
     except ModuleNotFoundError:  # esecuzione diretta
-        from render_state import TARGET, render
         from render_mariadb_evidence import (
             TARGET as MARIADB_EVIDENCE_TARGET,
             render as render_mariadb_evidence,
@@ -599,7 +597,6 @@ def validate_generated_documents() -> int:
     generated = (
         (SCHEMA, render_schema, "python scripts/render_loss_registry.py"),
         (TABLE, render_table, "python scripts/render_loss_registry.py"),
-        (TARGET, render, "python scripts/render_state.py"),
         (
             MARIADB_EVIDENCE_TARGET,
             render_mariadb_evidence,

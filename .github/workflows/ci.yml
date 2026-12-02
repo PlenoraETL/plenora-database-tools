@@ -1,0 +1,317 @@
+name: CI
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_BUILD_JOBS: '4'
+  CARGO_INCREMENTAL: '0'
+  CANDIDATE_SHA: ${{ inputs.candidate_sha || github.event_name == 'pull_request' && github.event.pull_request.head.sha
+    || github.sha }}
+jobs:
+  qualifica:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+        fetch-depth: 0
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: unixODBC development files
+      run: sudo apt-get update -qq && sudo apt-get install -y -qq unixodbc-dev
+    - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
+      with:
+        toolchain: '1.98.1'
+        components: clippy, rustfmt
+    - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      with:
+        workspaces: '. -> target'
+    - name: Dipendenze Rust dal lock
+      run: cargo fetch --locked
+    - name: Dipendenze Python della qualifica
+      run: >-
+        python -m pip install --only-binary=":all:"
+        -r requirements-self-tests.txt -r requirements-sdk-typing.txt
+        -r requirements-vectors.txt -r requirements-sdk-build.txt
+    - name: Qualifica completa, runner unico per suite e controlli
+      run: python scripts/qualifica.py --solo-verifica
+    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      if: ${{ !cancelled() }}
+      with:
+        name: qualifica
+        path: target/qualifica/
+  # Il binario e il wheel si distribuiscono anche su Windows: un `cfg(windows)`
+  # o un percorso con `\` che rompe la build deve fermare la PR, non il
+  # rilascio. Il driver manager ODBC (odbc32) e di sistema.
+  windows:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+        fetch-depth: 0
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
+      with:
+        toolchain: '1.98.1'
+        components: clippy, rustfmt
+    - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      with:
+        workspaces: '. -> target'
+    - name: Dipendenze Python della qualifica
+      run: >-
+        python -m pip install --only-binary=":all:"
+        -r requirements-self-tests.txt -r requirements-vectors.txt -r requirements-sdk-build.txt
+    - name: Gruppo Windows della qualifica (Rust, fork, SDK offline)
+      run: python scripts/qualifica.py --solo-verifica --gruppo windows
+    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      if: ${{ !cancelled() }}
+      with:
+        name: qualifica-windows
+        path: target/qualifica/
+    - name: build del wheel con feature DB2
+      uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1
+      with:
+        maturin-version: '1.16.0'
+        command: build
+        args: >-
+          --release
+          --locked
+          --features db2
+          --out dist-db2
+          --manifest-path crates/plenora-database-py/Cargo.toml
+        rust-toolchain: '1.98.1'
+    - name: caricamento e profilo della feature DB2
+      env:
+        PLENORA_EXPECT_DB2_RUNTIME: '1'
+      run: |
+        python -m venv "$RUNNER_TEMP/db2-venv"
+        "$RUNNER_TEMP/db2-venv/Scripts/python" -m pip install dist-db2/*.whl
+        "$RUNNER_TEMP/db2-venv/Scripts/python" .github/scripts/verify_wheel.py
+  # Campagna PostgreSQL/PostGIS del riferimento. Il gate avvia le proprie
+  # fixture e lancia Cargo dentro la rete Compose; il runner richiede Docker
+  # e Python, non una toolchain Rust locale.
+  live-postgres:
+    name: gate riferimento PostgreSQL + PostGIS
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: self-test del gate
+      run: python3 scripts/test_check_postgres_reference.py
+    - name: avvia il riferimento
+      run: |
+        mkdir -p assurance-results
+        docker compose -f docker-compose.postgres.yml config --quiet
+        docker compose -f docker-compose.postgres.yml up -d --wait
+    # Il gate monta questa directory come cache del registry cargo: se non
+    # esiste, `docker run -v` la creerebbe come root.
+    - name: cache del registry cargo
+      run: mkdir -p "$(dirname "$GITHUB_WORKSPACE")/plenora-cargo-cache"
+    - name: check_postgres_reference.py
+      run: |
+        python3 scripts/check_postgres_reference.py 2>&1 \
+          | tee assurance-results/postgres-reference.log
+    # Arrow Geometry Semantics 1.0: gli stessi vettori arrow-data-v1 della
+    # qualifica, qui anche scritti nel riferimento con `write`.
+    - name: contratti dal pin
+      run: python3 scripts/contracts_checkout.py
+    - name: vettori arrow-data-v1 scritti nel riferimento
+      env:
+        PLENORA_TLS_INSECURE_LOCAL: "1"
+        PLENORA_TEST_POSTGRES_DSN: >-
+          host=127.0.0.1 port=5432 user=dataflow
+          password=dataflow_test_2026 dbname=dataflow_test
+      run: |
+        docker run --rm \
+          -v "$GITHUB_WORKSPACE:/workspace" \
+          -v "$(dirname "$GITHUB_WORKSPACE")/plenora-cargo-cache:/usr/local/cargo/registry" \
+          -w /workspace -e CARGO_TARGET_DIR=/workspace/target/vettori \
+          rust@sha256:462a9af3c54fb4718850d3c602fc0e54452c20b1c12a4e4080fdb001d4b9acbf \
+          cargo build --locked -p plenora-database-cli
+        python3 -m pip install --only-binary=":all:" -r requirements-vectors.txt
+        python3 scripts/vettori_arrow_data.py \
+          --contracts .plenora-contracts \
+          --cli target/vettori/debug/plenora-database \
+          --referto assurance-results/vettori-arrow-data.json \
+          --postgres-env PLENORA_TEST_POSTGRES_DSN
+    - name: il candidato non e cambiato
+      run: |
+        residuo="$(git status --porcelain=v1 -uall)"
+        if [ -n "$residuo" ]; then
+          echo "::error::il gate ha lasciato modifiche o file nuovi nel worktree"
+          printf '%s\n' "$residuo"
+          git diff -- . || true
+          exit 1
+        fi
+    - name: diagnostica
+      if: failure()
+      run: |
+        docker ps -a > assurance-results/postgres-containers.txt
+        docker compose -f docker-compose.postgres.yml logs --no-color \
+          > assurance-results/postgres-compose.log 2>&1 || true
+    - name: verdetto
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: postgres-assurance-${{ env.CANDIDATE_SHA }}
+        path: assurance-results/
+        if-no-files-found: error
+        retention-days: 90
+    # Niente `--remove-orphans`: i compose dichiarano progetti distinti, e su
+    # una macchina con piu riferimenti attivi quel flag cancella i container
+    # degli altri provider.
+    - name: ferma il riferimento
+      if: always()
+      run: docker compose -f docker-compose.postgres.yml down --volumes || true
+  # TLS privato, mTLS, verifica dell'hostname e recovery, con verdetto
+  # distinto dal gate del riferimento.
+  live-postgres-hardening:
+    name: gate hardening PostgreSQL (TLS privato + mTLS)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: self-test del gate
+      run: python3 scripts/test_check_postgres_hardening.py
+    - name: avvia il riferimento plaintext
+      run: |
+        mkdir -p assurance-results
+        docker compose -f docker-compose.postgres.yml config --quiet
+        docker compose -f docker-compose.postgres-tls.yml config --quiet
+        docker compose -f docker-compose.postgres.yml up -d --wait
+    - name: cache del registry cargo
+      run: mkdir -p "$(dirname "$GITHUB_WORKSPACE")/plenora-cargo-cache"
+    - name: check_postgres_hardening.py
+      run: |
+        python3 scripts/check_postgres_hardening.py 2>&1 \
+          | tee assurance-results/postgres-hardening.log
+    - name: il candidato non e cambiato
+      run: |
+        residuo="$(git status --porcelain=v1 -uall)"
+        if [ -n "$residuo" ]; then
+          echo "::error::il gate ha lasciato modifiche o file nuovi nel worktree"
+          printf '%s\n' "$residuo"
+          git diff -- . || true
+          exit 1
+        fi
+    - name: diagnostica
+      if: failure()
+      run: |
+        docker ps -a > assurance-results/hardening-containers.txt
+        docker compose -f docker-compose.postgres-tls.yml logs --no-color \
+          > assurance-results/hardening-compose.log 2>&1 || true
+    - name: verdetto
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: postgres-hardening-${{ env.CANDIDATE_SHA }}
+        path: assurance-results/
+        if-no-files-found: error
+        retention-days: 90
+    - name: ferma i riferimenti
+      if: always()
+      run: |
+        docker compose -f docker-compose.postgres-tls.yml down --volumes || true
+        docker compose -f docker-compose.postgres.yml down --volumes || true
+  live-sqlserver:
+    name: gate riferimento SQL Server 2022
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      RUSTUP_TOOLCHAIN: 1.98.1
+      PLENORA_SQLSERVER_GATE_HOST_CARGO: "1"
+      PLENORA_SQLSERVER_HOST: 127.0.0.1
+      PLENORA_SQLSERVER_DATABASE: dataflow_test
+      PLENORA_SQLSERVER_USER: dataflow
+      PLENORA_SQLSERVER_PASSWORD: DataFlow_Test_2026!
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: self-test del gate
+      run: python3 scripts/test_check_sqlserver_reference.py
+    - name: avvia il riferimento
+      run: |
+        mkdir -p assurance-results
+        docker compose -f docker-compose.sqlserver.yml config --quiet
+        docker compose -f docker-compose.sqlserver.yml up -d --wait
+        test "$(docker wait dataflow-sqlserver-init)" = "0"
+    - name: toolchain Rust pinned
+      run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy
+    - name: check_sqlserver_reference.py
+      run: |
+        python3 scripts/check_sqlserver_reference.py 2>&1 \
+          | tee assurance-results/sqlserver-reference.log
+    - name: self-test del gate prestazionale
+      run: python3 -m unittest tests.test_sqlserver_performance
+    - name: check_sqlserver_performance.py
+      run: |
+        python3 scripts/check_sqlserver_performance.py \
+          --baseline benchmarks/baseline/sqlserver2022-performance-reference.json \
+          --output assurance-results/sqlserver-performance.json 2>&1 \
+          | tee assurance-results/sqlserver-performance.log
+    - name: il candidato non e cambiato
+      run: |
+        residuo="$(git status --porcelain=v1 -uall)"
+        if [ -n "$residuo" ]; then
+          echo "::error::il gate ha lasciato modifiche o file nuovi nel worktree"
+          printf '%s\n' "$residuo"
+          git diff -- . || true
+          exit 1
+        fi
+    - name: diagnostica
+      if: failure()
+      run: |
+        docker ps -a > assurance-results/sqlserver-containers.txt
+        docker compose -f docker-compose.sqlserver.yml logs --no-color \
+          > assurance-results/sqlserver-compose.log 2>&1 || true
+    - name: verdetto
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: sqlserver-assurance-${{ env.CANDIDATE_SHA }}
+        path: assurance-results/
+        if-no-files-found: error
+        retention-days: 90
+    - name: ferma il riferimento
+      if: always()
+      run: docker compose -f docker-compose.sqlserver.yml down --volumes || true
+'on':
+  push:
+    branches:
+    - main
+  pull_request:
+  workflow_call:
+    inputs:
+      candidate_sha:
+        type: string
+        required: false

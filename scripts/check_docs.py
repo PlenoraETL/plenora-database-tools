@@ -200,14 +200,12 @@ def validate_generated(root: Path) -> list[Violation]:
         TARGET as EVIDENCE_TARGET,
         render as render_evidence,
     )
-    from scripts.render_state import TARGET as STATE_TARGET, render as render_state
     from scripts.render_offline_microbench import (
         TARGET as MICROBENCH_TARGET,
         render as render_microbench,
     )
     violations: list[Violation] = []
     for target, renderer in (
-        (STATE_TARGET, render_state),
         (EVIDENCE_TARGET, render_evidence),
         (MICROBENCH_TARGET, render_microbench),
     ):
@@ -321,7 +319,7 @@ def validate_semantics(root: Path) -> list[Violation]:
             violations.append(Violation(path, "distribuzione GitHub Releases non documentata"))
 
     for command in (
-        "scripts\\sweep.py",
+        "scripts\\qualifica.py",
         "scripts\\check_docs.py",
         "scripts\\check_cargo_deny.py",
         "cargo deny check",

@@ -217,7 +217,7 @@ class Notices(unittest.TestCase):
 class WorkflowWiring(unittest.TestCase):
     def test_release_cannot_bypass_graph_gate(self):
         import yaml
-        workflow = yaml.safe_load((REPOSITORY / ".github/workflows/python-wheel.yml").read_text(encoding="utf-8"))
+        workflow = yaml.safe_load((REPOSITORY / ".github/workflows/release.yml").read_text(encoding="utf-8"))
         jobs = workflow["jobs"]
         for job in ("linux", "windows", "db2-linux"):
             self.assertIn("crate-notices", jobs[job]["needs"])

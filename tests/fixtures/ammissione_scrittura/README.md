@@ -14,7 +14,7 @@ La regressione `qualified_profile_pure_guards` visita ogni chiave e confronta
 la batteria con le guardie di produzione invocate dai test dei provider. Il
 confronto e unidirezionale: un rifiuto puro deve comparire nel profilo; un
 successo locale non dimostra un successo del server. I test vivono fuori dai
-moduli `live_` e vengono eseguiti dal job unit del workflow `rust-ci`.
+moduli `live_` e vengono eseguiti dal gate `workspace` di `scripts/qualifica.py`.
 
 `scripts/test_sonde_scritture_server.py` ricostruisce il baseline, ne controlla
 gli hash e calcola le ammissioni prima/dopo per ogni valore della batteria,

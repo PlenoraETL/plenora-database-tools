@@ -130,16 +130,6 @@ def main() -> int:
     assert 'TemporaryDirectory(prefix="plenora-oracle-wheel-")' in gate_source
     assert '"--show-output"' in gate_source
     assert '"--nocapture"' not in gate_source
-    workflow = (ROOT / ".github/workflows/oracle-assurance.yml").read_text(
-        encoding="utf-8"
-    )
-    for required in (
-        "scripts/test_check_oracle_reference.py",
-        "scripts/check_oracle_reference.py",
-        "docker-compose.oracle.yml up -d --wait",
-        "docker-compose.oracle.yml down --volumes",
-    ):
-        assert required in workflow, required
     strict_json.loads((ROOT / "docker/oracle/references.json").read_text(encoding="utf-8"))
     print("PASS oracle gate wiring")
     return 0

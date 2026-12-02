@@ -27,7 +27,7 @@ import sonde_scritture_server as sonde  # noqa: E402
 from import_write_probe_log import identity, log_changes  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOW = ROOT / ".github" / "workflows" / "write-admission-probes.yml"
+WORKFLOWS = (ROOT / ".github" / "workflows" / "notturno.yml", ROOT / ".github" / "workflows" / "lunghe.yml")
 ESITI = {"esatto", "riscrive", "rifiuta", "illeggibile"}
 CLASSI = {"vuoto_a_null", "riempie_testo", "riempie_binario", "toglie_finali", "spazi_oltre",
           "underflow", "zero_negativo", "frazione_secondi", "non_ascii", "json_numeri", "ogni"}
@@ -166,12 +166,14 @@ class Fixture(unittest.TestCase):
                     self.assertIn(misura["immagine"], fonti, misura["server_major"])
 
     def test_il_workflow_misura_ogni_prodotto(self) -> None:
-        testo = WORKFLOW.read_text(encoding="utf-8")
-        testo += WORKFLOW.with_name("write-admission-probes-long.yml").read_text(encoding="utf-8")
-        trovata = re.search(r"server:\s*\[([^\]]*)\]", testo)
-        self.assertIsNotNone(trovata)
-        matrice = {voce.strip() for gruppo in re.findall(r"server:\s*\[([^\]]*)\]", testo)
-                   for voce in gruppo.split(",")}
+        # I job `sonde-scritture` (settimanale) e `sonde-scritture-lunghe` (a
+        # richiesta) coprono insieme ogni prodotto delle sonde.
+        matrice = set()
+        for workflow in WORKFLOWS:
+            testo = workflow.read_text(encoding="utf-8")
+            for blocco in re.findall(r"sonde-scritture[a-z-]*:\n(.*?)\n  [a-z-]+:\n", testo + "\n  fine:\n", re.S):
+                for gruppo in re.findall(r"server:\s*\[([^\]]*)\]", blocco):
+                    matrice.update(voce.strip() for voce in gruppo.split(","))
         self.assertEqual(matrice, set(sonde.PRODOTTI))
 
     def test_ogni_crate_incorpora_il_proprio_fixture(self) -> None:

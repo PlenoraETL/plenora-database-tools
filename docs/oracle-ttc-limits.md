@@ -20,7 +20,7 @@ materializzarli, mantenga lo stato anche dentro un singolo valore e contabilizzi
 le allocazioni effettive dei metadati. Prima di rimuovere questa limitazione,
 servono prove offline con righe larghe, valori complessi e frammentazione a
 singolo byte, con misure riproducibili di lavoro e picco di memoria; vanno
-eseguite nel job del fork gia presente in `rust-ci.yml`.
+eseguite nel gate `fork-oracle` di `scripts/qualifica.py`.
 
 L'implementazione e la fonte dei dettagli, senza duplicarne soglie o layout:
 [`PageFraming` e collettore](../vendor/oracle-rs/src/connection.rs).

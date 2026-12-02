@@ -50,10 +50,10 @@ class PostgresSurfaceMatrixTests(unittest.TestCase):
         self.assertIn('"--example", "postgres-surfaces"', gate)
         self.assertIn("PLENORA_PG_SURFACE_BIN", gate)
         self.assertIn("PLENORA_PG_GEOMETRY_FIXTURES", gate)
-        workflow = (ROOT / ".github/workflows/sdk-assurance.yml").read_text(encoding="utf-8")
-        self.assertIn('"tests/fixtures/postgres_geometry_qualification.json"', workflow)
-        self.assertIn("python3 -m unittest discover -s scripts -p test_postgres_surface_matrix.py", workflow)
-        self.assertIn("if: always()", workflow)
+        workflow = (ROOT / ".github/workflows/notturno.yml").read_text(encoding="utf-8")
+        campagna = workflow.split("\n  sdk-campaign:\n", 1)[1]
+        self.assertIn("python3 -m unittest discover -s scripts -p test_postgres_surface_matrix.py", campagna)
+        self.assertIn("if: always()", campagna)
         from collections import Counter
         from python_test_inventory import sdk_counts, cases
         counts = sdk_counts(["test_postgres_geometry_surfaces.py"])

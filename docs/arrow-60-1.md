@@ -17,7 +17,7 @@ nei manifest e nei due lock, non da un inventario mantenuto qui a mano.
 ## Raggiungibilita e prove
 
 I nomi delle prove sotto sono funzioni eseguite dalla suite workspace o
-dalla suite SDK offline gia collegate a `rust-ci`. Le prove di lettura
+dalla suite SDK offline gia collegate a `scripts/qualifica.py`. Le prove di lettura
 database sono analisi dei costruttori e test offline dei codec: non sono
 misure dei server. Nessuna nuova capability viene aperta.
 
@@ -80,8 +80,8 @@ sull'eccezione di licenza libfuzzer non incontrata nel grafo workspace.
 Il contenitore CI non e stato eseguito: Docker non e installato qui.
 
 I manifest e i lock di `vendor/odbc-api` e `vendor/oracle-rs` non dipendono
-da Arrow e restano invariati. Rigenerati `avvisi-crate.json`, relativi testi
-di licenza e `docs/STATO.md` con gli script del progetto. Il contratto dei
+da Arrow e restano invariati. Rigenerati `avvisi-crate.json` e i relativi
+testi di licenza con gli script del progetto. Il contratto dei
 conteggi SDK include le nuove regressioni. Il budget di codice cresce della
 sola validazione Python e del suo commento, senza margine aggiunto.
 

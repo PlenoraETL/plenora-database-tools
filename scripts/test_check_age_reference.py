@@ -15,9 +15,6 @@ DIGEST = "sha256:e7de1717e487dac7c1be93a1cd5360a2cf07ff4170342c2af2ac4713c21baf0
 
 def main() -> int:
     compose = (ROOT / "docker-compose.age.yml").read_text(encoding="utf-8")
-    workflow = (ROOT / ".github/workflows/age-assurance.yml").read_text(
-        encoding="utf-8"
-    )
     command = gate.cargo_command
     assert DIGEST in compose
     assert "apache/age@sha256:" in compose
@@ -28,7 +25,6 @@ def main() -> int:
     assert "PLENORA_REQUIRE_LIVE_AGE=1" in (ROOT / "scripts/check_age_reference.py").read_text(
         encoding="utf-8"
     )
-    assert "scripts/check_age_reference.py" in workflow
     source = (ROOT / "scripts/check_age_reference.py").read_text(encoding="utf-8")
     assert '"--show-output"' in source
     assert '"--nocapture"' not in source

@@ -34,7 +34,7 @@ rispetto al pacchetto 29.0.0 e dichiarato nel
 [registro del fork](../assurance/registries/odbc-api-fork.json): la
 [guardia](../scripts/check_odbc_fork.py) controlla ogni file, incluse aggiunte
 e rimozioni, e confronta anche la cache upstream quando disponibile.
-`rust-ci` esegue la guardia e il suo self-test; il confronto con la cache
+`scripts/qualifica.py` esegue la guardia e il suo self-test; il confronto con la cache
 si richiede localmente con `--require-upstream`. Un nuovo vendoring richiede
 la revisione del delta, non una lista di file liberamente modificabili.
 
@@ -73,7 +73,7 @@ al pacchetto, incluse le impronte di ogni testo e la licenza del prodotto.
 Eliminare insieme un crate e la sua voce di CRATE.json non aggira il gate.
 Le regressioni esercitano anche NOTICE mancanti, testi alterati, RECORD,
 licenza del prodotto e archivio sorgente. Le build e i gate di rilascio sono
-in [`python-wheel.yml`](../.github/workflows/python-wheel.yml); la CI ordinaria
+in [`release.yml`](../.github/workflows/release.yml); la CI ordinaria
 esegue lo stesso gate dopo avere popolato la cache con `cargo fetch --locked`.
 
 Una build `maturin` invocata direttamente produce un wheel intermedio: prima

@@ -16,4 +16,4 @@ Il driver proviene dal registro Cargo senza patch locali. Le prove del
 provider verificano conteggi delle scritture con `NOCOUNT ON`, rifiuto dei
 tipi fuori dal mapping pubblico, recupero delle sessioni e criteri TLS.
 Il supporto di un tipo nel driver non abilita automaticamente una capability
-di Plenora: fa fede il [documento generato](STATO.md).
+di Plenora: fanno fede le capability dichiarate dal provider a runtime.

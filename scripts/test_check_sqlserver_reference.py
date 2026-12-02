@@ -20,7 +20,6 @@ from scripts import compose_network as compose_network_module
 
 
 LIVE_ROW_DIAGNOSTICS = "live_provider_row_diagnostics_matches_confirmed_rollback_oracle"
-WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "sqlserver-assurance.yml"
 
 
 def qualified(names) -> list[str]:
@@ -105,10 +104,6 @@ class RequiredLiveTests(unittest.TestCase):
         for database in ("CS_DATABASE=dataflow_cs", "AI_DATABASE=dataflow_ai"):
             self.assertIn("PLENORA_SQLSERVER_" + database, command)
 
-
-    def test_workflow_watches_the_public_cli_surface(self) -> None:
-        workflow = WORKFLOW.read_text(encoding="utf-8")
-        self.assertIn('      - "crates/plenora-database-cli/**"', workflow)
 
     def test_row_diagnostics_oracle_is_pinned(self) -> None:
         self.assertIn(LIVE_ROW_DIAGNOSTICS, gate.REQUIRED_LIVE_TESTS)

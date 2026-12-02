@@ -19,8 +19,8 @@ l'unico posto in cui sono scritte.
    una nota di rilascio. Se un allineamento si puo ottenere rendendo il codice
    piu tollerante invece del contratto piu severo, si sceglie la prima strada.
 3. **I documenti non ripetono fatti che vivono nel codice**: o li generano da
-   li, oppure non li dicono. `docs/STATO.md` e generato e non si modifica a
-   mano.
+   li, oppure non li dicono. Un documento generato dal codice si rigenera, non
+   si modifica a mano.
 4. **Un messaggio d'errore pubblico non trasporta payload**: niente valori di
    cella, frammenti di riga, DSN, token o SQL bindato. Contesto operativo si,
    dato no. Il divieto e dichiarato su
@@ -36,26 +36,24 @@ l'unico posto in cui sono scritte.
 
 | serve | sta in |
 | --- | --- |
-| cosa il codice dichiara oggi | [`docs/STATO.md`](docs/STATO.md) — generato |
+| cosa il codice dichiara oggi | il verbale di `python scripts/qualifica.py --solo-verifica` e `database-probe` sul target |
 | il contratto | [`contracts/v2/`](contracts/v2/README.md) |
 | far girare i fixture | [`docs/operativo.md`](docs/operativo.md) |
 | come si costruisce e cosa si esegue | [`README.md`](README.md) |
-| la qualifica MariaDB in corso | [`docs/mariadb/`](docs/mariadb/EVIDENCE.md) |
+| la qualifica MariaDB in corso | [`docs/mariadb/`](docs/mariadb/ARCHITETTURA.md) |
 | perche una decisione e stata presa | `git log` |
 
 ## Prima di dire "fatto"
 
 Prima di consegnare una modifica si esegue
-`python scripts/ci_locale.py --esegui --profilo pr` e si allega la ricevuta JSON
-prodotta in `target/ci-locale/`. Dichiarare verde solo cio che la ricevuta dice
-`PASS`. Per leggere il piano senza eseguire: `python scripts/ci_locale.py --piano`.
-`--job` restringe la corsa, non certifica il profilo completo. I servizi live
-richiedono `--servizi-live`; release e pubblicazioni restano vietate.
-Il profilo PR include tutti i filtri PR potenziali: non consulta GitHub ne
-deduce i required checks della branch protection. Conserva shell, ambiente e
-piattaforma dei workflow; un prerequisito assente resta `NON ESEGUITO`.
-L'exit code 1 indica fallimenti, 2 copertura incompleta. Le toolchain richieste
-devono essere gia installate; la rete e abilitata salvo `--offline` esplicito.
+`python scripts/qualifica.py --solo-verifica`: un solo comando per suite,
+controlli statici, contratti e SDK, con un verbale JSON in `target/qualifica/`.
+Dichiarare verde solo cio che il verbale dice `verde`; i gate che richiedono
+fixture live, Docker o un altro sistema restano `da CI/VM`, con il workflow
+che li esegue scritto accanto. `--gruppo` restringe la corsa (`rust`,
+`statici`, `windows`), `--gate` esegue un gate per nome; `--rigenera` aggiorna
+i derivati ammessi (avvisi dei crate, manifesto delle dipendenze) e non e' una
+verifica. Release e pubblicazioni passano solo dal tag (`release.yml`).
 
 I comandi stanno in [`README.md`](README.md), sezione «Cosa fa girare le
 prove», e nei workflow sotto `.github/workflows/`: sono la fonte, e ricopiarli

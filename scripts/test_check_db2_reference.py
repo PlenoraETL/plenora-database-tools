@@ -11,7 +11,6 @@ from pathlib import Path
 import check_db2_reference as gate
 
 
-WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "db2-assurance.yml"
 
 
 FIDELITY_TESTS = {
@@ -213,26 +212,6 @@ class Db2ReferenceGateTests(unittest.TestCase):
             invalid[surface]["provider"] = "postgres"
             with self.assertRaisesRegex(RuntimeError, surface):
                 gate.validate_cli_probe(invalid)
-
-    def test_workflow_executes_self_test_gate_and_cleanup(self) -> None:
-        workflow = WORKFLOW.read_text(encoding="utf-8")
-        workflow += WORKFLOW.with_name("db2-assurance-long.yml").read_text(encoding="utf-8")
-        for expected in (
-            "python3 scripts/test_check_db2_reference.py",
-            "python3 scripts/test_name_db2_wheel.py",
-            "python3 scripts/check_db2_reference.py",
-            "docker-compose.db2.yml",
-            "db2-windows-build:",
-            "--features db2",
-            "PLENORA_EXPECT_DB2_RUNTIME",
-            '".github/scripts/verify_wheel.py"',
-            '"rust-toolchain.toml"',
-            '"vendor/odbc-api/**"',
-            '"requirements-self-tests.txt"',
-            "down --volumes",
-        ):
-            self.assertIn(expected, workflow)
-
 
 if __name__ == "__main__":
     unittest.main()

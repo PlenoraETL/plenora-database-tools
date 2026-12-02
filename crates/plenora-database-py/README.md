@@ -957,11 +957,11 @@ registrato dal runner, non copiato qui come se valesse per ogni macchina.
 
 ## Compatibilità
 
-Versioni, crate e capability dichiarate sono generati in
-[`docs/STATO.md`](../../docs/STATO.md). Le piattaforme realmente distribuite si
-leggono dagli asset della release e dal
-[`python-wheel.yml`](../../.github/workflows/python-wheel.yml) che li costruisce
-e li verifica; un artefatto assente non è supporto implicito.
+Versioni e crate si leggono dal `Cargo.toml` del workspace, le capability a
+runtime da `session.provider_capabilities`. Le piattaforme realmente distribuite
+si leggono dagli asset della release e dal
+[`release.yml`](../../.github/workflows/release.yml) che li costruisce e li
+verifica; un artefatto assente non è supporto implicito.
 
 ## Limitazioni
 
@@ -977,7 +977,7 @@ e li verifica; un artefatto assente non è supporto implicito.
   la normalizzazione di `USER_SDO_GEOM_METADATA`. Pool configurabile, identita
   generate, geography e bind timestamp con timezone restano chiusi
   e falliscono prima di promettere una semantica non provata. La matrice
-  esatta delle capability aperte e generata in `docs/STATO.md`. TCPS e
+  esatta delle capability aperte la dichiara il provider a runtime. TCPS e
   qualificato con CA privata e rifiuto del server non attendibile; la fixture
   non qualifica autenticazione mutua del client.
 - **Selezione del prodotto** — il prodotto è dichiarato nell'URL o in
@@ -1137,10 +1137,9 @@ PyArrow: e indistinguibile da un produttore terzo. La formula «anche passati
 tramite la loro capsule» vale solo se l'oggetto passato e esso stesso un
 Table, RecordBatch, RecordBatchReader, ChunkedArray o Array di PyArrow.
 
-L'inventario dichiarativo delle firme e delle prove e in
-[`arrow_ingress_registry.json`](../../scripts/arrow_ingress_registry.json).
-Distingue le prove dinamiche dei confini comuni dalle deleghe verificate
-staticamente; queste ultime non costituiscono una prova live dei provider.
+Le firme degli ingressi Arrow sono quelle del binding in
+`crates/plenora-database-py/src`; le prove dinamiche dei confini comuni stanno
+nella suite SDK offline e non costituiscono una prova live dei provider.
 
 ### Stato degli stream Arrow (11.0.0)
 

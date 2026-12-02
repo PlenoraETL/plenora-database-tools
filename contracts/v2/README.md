@@ -37,8 +37,8 @@ profilo transazionale disponibile.
 
 I riferimenti agli oggetti usano catalogo, schema e nome. Le operazioni sono
 `database.*`, i profili descrivono transazioni SQL e gli esiti di scrittura
-contano righe. Le dichiarazioni dei provider sono generate in
-[`docs/STATO.md`](../../docs/STATO.md).
+contano righe. Le dichiarazioni dei provider si leggono a runtime da
+`session.provider_capabilities` e `database-probe`.
 
 ## Validazione
 

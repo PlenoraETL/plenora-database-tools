@@ -1,0 +1,588 @@
+name: Controlli settimanali
+concurrency:
+  group: notturno-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_BUILD_JOBS: '4'
+  CARGO_INCREMENTAL: '0'
+  CANDIDATE_SHA: ${{ inputs.candidate_sha || github.sha }}
+jobs:
+  coverage-python:
+    name: coverage SDK Python + binding nativo dalla wheel
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: Dipendenze del gate e della suite SDK
+      run: >-
+        python3 -m pip install
+        -r requirements-self-tests.txt
+        -r requirements-coverage.txt
+    - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
+      with:
+        toolchain: '1.98.1'
+        components: llvm-tools-preview
+    - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      with:
+        workspaces: '. -> target'
+    - name: Installa cargo-llvm-cov 0.9.1
+      run: cargo install cargo-llvm-cov --version 0.9.1 --locked
+    - name: Costruisce la wheel instrumentata e misura SDK e binding
+      env:
+        BINDING_COVERAGE_IGNORE: '(^|/)vendor/'
+      run: |
+        mkdir -p coverage/python-binding/dist coverage/python-sdk
+        source <(cargo llvm-cov show-env --sh)
+        cargo llvm-cov clean --workspace
+        cargo test --locked -p plenora-database-py -- --skip live_
+        maturin build --locked \
+          --out coverage/python-binding/dist \
+          --manifest-path crates/plenora-database-py/Cargo.toml
+        python -m pip install --force-reinstall --no-deps coverage/python-binding/dist/*.whl
+        export COVERAGE_FILE="$GITHUB_WORKSPACE/coverage/python-sdk/.coverage"
+        export PYTEST_ADDOPTS="--cov=plenora_database --cov-branch --cov-report="
+        bash .github/scripts/offline_suite.sh
+        python -m coverage json --pretty-print -o coverage/python-sdk/summary.json
+        python -m coverage xml -o coverage/python-sdk/coverage.xml
+        python -m coverage html -d coverage/python-sdk/html
+        cargo llvm-cov report -p plenora-database-py \
+          --json --summary-only \
+          --output-path coverage/python-binding/summary.json \
+          --ignore-filename-regex "$BINDING_COVERAGE_IGNORE"
+        cargo llvm-cov report -p plenora-database-py \
+          --lcov --output-path coverage/python-binding/lcov.info \
+          --ignore-filename-regex "$BINDING_COVERAGE_IGNORE"
+    - name: Budget coverage SDK Python
+      run: >-
+        python3 scripts/check_coverage.py
+        --summary coverage/python-sdk/summary.json
+        --surface python_sdk
+    - name: Budget coverage binding Python
+      run: >-
+        python3 scripts/check_coverage.py
+        --summary coverage/python-binding/summary.json
+        --surface python_binding
+    - name: Report coverage SDK e binding Python
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: coverage-python
+        path: |
+          coverage/python-sdk
+          coverage/python-binding
+        if-no-files-found: error
+        retention-days: 14
+  coverage-rust:
+    name: coverage prodotto Rust
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: Dipendenze del gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: unixODBC development files
+      run: sudo apt-get update -qq && sudo apt-get install -y -qq unixodbc-dev
+    - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
+      with:
+        toolchain: '1.98.1'
+        components: llvm-tools-preview
+    - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      with:
+        workspaces: '. -> target'
+    - name: Installa cargo-llvm-cov 0.9.1
+      run: cargo install cargo-llvm-cov --version 0.9.1 --locked
+    - name: Misura e genera i report
+      env:
+        RUST_COVERAGE_IGNORE: '(^|/)(vendor/|crates/(plenora-database-py|plenora-database-testkit)/|(test_suite|evidence|mariadb_evidence|session_evidence)\.rs$)'
+      run: |
+        mkdir -p coverage/rust
+        cargo llvm-cov --locked --workspace --all-features \
+          --json --summary-only \
+          --output-path coverage/rust/summary.json \
+          --ignore-filename-regex "$RUST_COVERAGE_IGNORE" \
+          -- --skip live_
+        cargo llvm-cov report \
+          --lcov --output-path coverage/rust/lcov.info \
+          --ignore-filename-regex "$RUST_COVERAGE_IGNORE"
+    - name: Budget coverage Rust
+      run: >-
+        python3 scripts/check_coverage.py
+        --summary coverage/rust/summary.json
+        --surface rust_product
+    - name: Report coverage Rust
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: coverage-rust
+        path: coverage/rust
+        if-no-files-found: error
+        retention-days: 14
+  fuzz:
+    name: fuzz ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      NIGHTLY: nightly-2026-07-27
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+        - ewkb_parser
+        - plan_contract
+        - field_contract
+        - query_ast_render
+        - sql_select_render
+        - mysql_read_plan
+        - mysql_query_render
+        - sqlserver_read_plan
+        - sqlserver_recovery
+        - postgres_tls_pem
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - name: Rust nightly
+      run: rustup toolchain install "$NIGHTLY" --profile minimal
+    - name: cargo-fuzz 0.13.2
+      run: cargo +"$NIGHTLY" install cargo-fuzz --version 0.13.2 --locked
+    - name: campagna
+      env:
+        TARGET: ${{ matrix.target }}
+        SECONDS_PER_TARGET: ${{ github.event.inputs.seconds || '600' }}
+      run: |
+        extra=""
+        if [ "$TARGET" = postgres_tls_pem ]; then
+          extra="-max_len=8192"
+        fi
+        mkdir -p "fuzz/corpus/$TARGET" "fuzz/artifacts/$TARGET"
+        cp fuzz/seeds/"$TARGET"/* "fuzz/corpus/$TARGET/"
+        cargo +"$NIGHTLY" fuzz run "$TARGET" "fuzz/corpus/$TARGET" -- \
+          -max_total_time="$SECONDS_PER_TARGET" -rss_limit_mb=2048 -timeout=30 \
+          -artifact_prefix="fuzz/artifacts/$TARGET/" -print_final_stats=1 $extra
+    - name: reperti
+      if: failure()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: fuzz-${{ matrix.target }}
+        path: fuzz/artifacts/${{ matrix.target }}
+        if-no-files-found: ignore
+        retention-days: 30
+  # Misura e pubblica: le superfici offline non hanno un budget, vedi
+  # benchmarks/README.md.
+  microbench:
+    name: microbenchmark Rust offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
+      with:
+        toolchain: '1.98.1'
+    - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      with:
+        workspaces: '. -> target'
+    - name: Compila gli harness in release
+      run: >-
+        cargo build --release --locked --examples
+        --package plenora-database-core
+        --package plenora-database-sql
+        --package plenora-database-engine
+        --package plenora-db-mysql
+        --package plenora-db-sqlserver
+    - name: Misura le superfici offline
+      run: |
+        mkdir -p benchmark-results
+        : > benchmark-results/offline-rust-microbench.jsonl
+        for bench in \
+          bench_ewkb \
+          bench_arrow_contract \
+          bench_sql_render \
+          bench_plan_pipeline \
+          bench_core_application \
+          bench_mysql_read_plan \
+          bench_sqlserver_read_plan
+        do
+          "target/release/examples/$bench" 2000 7 \
+            >> benchmark-results/offline-rust-microbench.jsonl
+        done
+        rustc -Vv > benchmark-results/environment.txt
+        cargo -V >> benchmark-results/environment.txt
+        uname -a >> benchmark-results/environment.txt
+        lscpu >> benchmark-results/environment.txt
+        printf 'commit=%s\n' "$CANDIDATE_SHA" >> benchmark-results/environment.txt
+    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: rust-microbench-${{ env.CANDIDATE_SHA }}
+        path: benchmark-results/
+        if-no-files-found: error
+        retention-days: 30
+  supply-chain:
+    name: cargo deny (Docker)
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: advisories, licenses, bans e sources sui due grafi
+      run: python scripts/check_cargo_deny.py
+  dipendenze:
+    name: politica comune delle dipendenze
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
+      with:
+        toolchain: '1.98.1'
+    - name: Integrita snapshot di famiglia
+      run: |
+        cd .ci/plenora-dependencies
+        echo 'cc291cd9fa36bf7f6c5edefd8b9b22e0ab21e9a24fa2629cf7660e248d22b256  plenora-dependencies.toml' | sha256sum -c -
+        sha256sum -c snapshot.sha256
+    - name: Dipendenze dei guardiani Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: politica comune delle dipendenze
+      env:
+        PLENORA_REPO: plenora-database-tools
+      run: |
+        mkdir -p target
+        python3 .ci/plenora-dependencies/controlla_dipendenze.py \
+          --repo . --nome "$PLENORA_REPO" --json target/dipendenze-report.json
+    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      if: always()
+      with:
+        name: dipendenze-report
+        path: target/dipendenze-report.json
+        if-no-files-found: error
+  # Le campagne live dei provider: ogni gate avvia le proprie fixture
+  # Compose e vale per il provider che nomina.
+  age:
+    name: Apache AGE 1.7.0 / PostgreSQL 18
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: self-test del gate
+      run: python3 scripts/test_check_age_reference.py
+    - name: avvia AGE pinnato per digest
+      run: |
+        mkdir -p assurance-results
+        docker compose -f docker-compose.age.yml config --quiet
+        docker compose -f docker-compose.age.yml up -d --wait
+        mkdir -p "$(dirname "$GITHUB_WORKSPACE")/plenora-cargo-cache"
+    - name: prova live AGE
+      run: python3 scripts/check_age_reference.py 2>&1 | tee assurance-results/age-reference.log
+    - name: il candidato non e cambiato
+      run: test -z "$(git status --porcelain=v1 -uall)"
+    - name: diagnostica
+      if: failure()
+      run: docker compose -f docker-compose.age.yml logs --no-color > assurance-results/age-compose.log 2>&1 || true
+    - name: verdetto
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: age-assurance-${{ env.CANDIDATE_SHA }}
+        path: assurance-results/
+        if-no-files-found: error
+        retention-days: 90
+    - name: ferma AGE
+      if: always()
+      run: docker compose -f docker-compose.age.yml down --volumes || true
+  mysql:
+    name: gate riferimento MySQL baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: check_mysql_reference.py
+      run: python3 scripts/check_mysql_reference.py | tee "$RUNNER_TEMP/mysql-reference.log"
+    - name: verdetto
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: mysql-reference
+        path: ${{ runner.temp }}/mysql-reference.log
+        if-no-files-found: error
+  mariadb:
+    name: evidenza del driver MariaDB sui tre riferimenti
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: self-test del runner e della campagna
+      run: python3 scripts/test_check_mariadb_reference.py
+    - name: directory di diagnostica
+      run: mkdir -p "$RUNNER_TEMP/mariadb-evidence"
+    - name: campagna live sui tre riferimenti
+      run: |
+        python3 scripts/check_mariadb_campaign.py \
+          --diagnostics "$RUNNER_TEMP/mariadb-evidence" 2>&1 \
+          | tee "$RUNNER_TEMP/mariadb-evidence/mariadb-evidence.log"
+    - name: diagnostica
+      if: failure()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: mariadb-evidence-results
+        path: ${{ runner.temp }}/mariadb-evidence/
+        retention-days: 7
+  postgres-matrix:
+    name: matrice major PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: check_postgres_matrix.py
+      run: python3 scripts/check_postgres_matrix.py | tee "$RUNNER_TEMP/postgres-version-matrix.log"
+    - name: verdetto
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: postgres-version-matrix
+        path: ${{ runner.temp }}/postgres-version-matrix.log
+        if-no-files-found: error
+  sqlserver-matrix:
+    name: matrice major SQL Server
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: check_sqlserver_matrix.py
+      run: python3 scripts/check_sqlserver_matrix.py | tee "$RUNNER_TEMP/sqlserver-version-matrix.log"
+    - name: verdetto
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: sqlserver-version-matrix
+        path: ${{ runner.temp }}/sqlserver-version-matrix.log
+        if-no-files-found: error
+  session-matrix:
+    name: matrice della semantica di sessione
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: self-test del runner
+      run: python3 scripts/test_check_session_matrix.py
+    - name: directory di diagnostica
+      run: mkdir -p "$RUNNER_TEMP/session-matrix"
+    - name: campagna live sui riferimenti
+      run: |
+        python3 scripts/check_session_campaign.py \
+          --diagnostics "$RUNNER_TEMP/session-matrix" 2>&1 \
+          | tee "$RUNNER_TEMP/session-matrix/session-matrix.log"
+    - name: la matrice registrata e ancora quella osservata
+      run: git diff --exit-code -- docs/mariadb/SESSION-MATRIX.md
+    - name: diagnostica
+      if: failure()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: session-matrix-results
+        path: ${{ runner.temp }}/session-matrix/
+        retention-days: 7
+  sonde-srid:
+    name: sonde SRID (${{ matrix.server }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [postgres, mysql, mariadb, sqlserver]
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: sonde_srid_server.py
+      run: >-
+        python3 scripts/sonde_srid_server.py
+        --server ${{ matrix.server }}
+        --riferimenti
+        --referto "$RUNNER_TEMP/sonde-srid-${{ matrix.server }}.json"
+    - name: referto
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: sonde-srid-${{ matrix.server }}
+        path: ${{ runner.temp }}/sonde-srid-${{ matrix.server }}.json
+        if-no-files-found: error
+  sonde-operandi:
+    name: sonde operandi (${{ matrix.server }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [oracle, db2]
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: scripts/test_sonde_operandi_server.py
+      run: python3 scripts/test_sonde_operandi_server.py
+    - name: sonde_operandi_server.py
+      run: >-
+        python3 scripts/sonde_operandi_server.py
+        --server ${{ matrix.server }}
+        --riferimenti
+        --referto "$RUNNER_TEMP/sonde-operandi-${{ matrix.server }}.json"
+    - name: referto
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: sonde-operandi-${{ matrix.server }}
+        path: ${{ runner.temp }}/sonde-operandi-${{ matrix.server }}.json
+        if-no-files-found: error
+  sonde-scritture:
+    name: sonde scritture (${{ matrix.server }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [postgres, mysql, mariadb]
+    steps:
+    - name: spazio disco del runner
+      run: |
+        df -h /
+        sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+        df -h /
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: sonde_scritture_server.py
+      run: >-
+        python3 scripts/sonde_scritture_server.py
+        --server ${{ matrix.server }}
+        --riferimenti
+        --referto "$RUNNER_TEMP/sonde-scritture-${{ matrix.server }}.json"
+    - name: referto
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: sonde-scritture-${{ matrix.server }}
+        path: ${{ runner.temp }}/sonde-scritture-${{ matrix.server }}.json
+        if-no-files-found: error
+  sdk-campaign:
+    name: suite SDK relazionale e AGE
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - name: dipendenze dei gate Python
+      run: python3 -m pip install -r requirements-self-tests.txt
+    - name: enumerazione e architettura DB-b
+      run: python3 -m unittest discover -s scripts -p test_postgres_surface_matrix.py
+    - name: directory di diagnostica
+      run: mkdir -p "$RUNNER_TEMP/sdk-assurance"
+    - name: campagna live del SDK
+      run: |
+        python3 scripts/check_sdk_campaign.py \
+          --diagnostics "$RUNNER_TEMP/sdk-assurance" 2>&1 \
+          | tee "$RUNNER_TEMP/sdk-assurance/sdk-assurance.log"
+    - name: diagnostica
+      if: always()
+      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: sdk-assurance-results
+        path: ${{ runner.temp }}/sdk-assurance/
+        retention-days: 7
+'on':
+  schedule:
+  - cron: 17 5 * * 1
+  workflow_dispatch:
+    inputs:
+      seconds:
+        description: secondi per target fuzz
+        required: false
+        default: '600'
+  workflow_call:
+    inputs:
+      candidate_sha:
+        type: string
+        required: false

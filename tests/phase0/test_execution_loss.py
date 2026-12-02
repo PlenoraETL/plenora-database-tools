@@ -69,7 +69,7 @@ class ExecutionLossTests(unittest.TestCase):
                     execution_loss_semantics.validate(doc)
 
     def test_all_migrated_writer_paths_share_ledger_finalization(self):
-        # Eseguito dal job public-contract e da unittest discover in rust-ci.
+        # Eseguito dalla qualifica, fra i self-test di tests/phase0.
         paths = {
             'plenora-db-sqlserver/src/write/mod.rs': (
                 'execute_prepared_batch(', 'execute_bulk_batch(',

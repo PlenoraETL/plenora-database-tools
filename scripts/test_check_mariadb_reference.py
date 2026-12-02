@@ -853,8 +853,6 @@ class MariadbDriverRunnerTests(unittest.TestCase):
 class MariadbEvidenceCampaignTests(unittest.TestCase):
     """La campagna governa trigger, preflight, avvio delle fixture, verdetto e pulizia."""
 
-    WORKFLOW = ROOT / ".github" / "workflows" / "mariadb-evidence.yml"
-
     def campaign(self):
         import importlib
 
@@ -864,55 +862,6 @@ class MariadbEvidenceCampaignTests(unittest.TestCase):
         import importlib
 
         return importlib.import_module("scripts.fixture_campaign")
-
-    def test_the_campaign_runs_on_a_schedule_and_never_on_push(self) -> None:
-        """Settantasei sonde e tre server non stanno su ogni commit.
-
-        E l'altra meta della stessa frase: se non girasse mai da sola, non
-        sarebbe una garanzia. Quindi cadenza fissa piu esecuzione a mano, e
-        nessun trigger su push.
-        """
-
-        workflow = self.WORKFLOW.read_text(encoding="utf-8")
-
-        # I trigger si leggono nel blocco `on:`, non nel file: il commento che
-        # spiega perche la campagna **non** gira su push contiene la parola
-        # "push", ed e giusto che la contenga. Cercarla ovunque faceva fallire
-        # la guardia sulla spiegazione invece che sulla configurazione.
-        triggers = workflow.split(chr(10) + "on:" + chr(10), 1)[1]
-        triggers = triggers.split(chr(10) + "permissions:", 1)[0]
-        self.assertIn("schedule:", triggers)
-        self.assertIn("workflow_dispatch:", triggers)
-        self.assertIn("cron:", triggers)
-        self.assertNotIn("push:", triggers)
-        self.assertNotIn("pull_request:", triggers)
-
-        # Cio che esegue, e cio che raccoglie quando va male.
-        self.assertIn("scripts/check_mariadb_campaign.py", workflow)
-        self.assertIn("scripts/test_check_mariadb_reference.py", workflow)
-        self.assertIn("if: failure()", workflow)
-        self.assertIn("upload-artifact", workflow)
-
-        # Il ciclo di vita non sta nello YAML: uno YAML che accende container
-        # e una decisione senza test.
-        self.assertNotIn("docker compose", workflow)
-        self.assertNotIn("docker run", workflow)
-
-        # E niente scritture nell'albero: il preflight pretende un albero
-        # pulito, e un log scritto dentro lo sporcherebbe — un gate che non
-        # puo passare per costruzione.
-        for line in workflow.splitlines():
-            stripped = line.strip()
-            neutral = stripped.replace("$RUNNER_TEMP", "").replace(
-                "${{ runner.temp }}", ""
-            )
-            if not any(writer in neutral for writer in ("tee ", "> ", ">> ", "mkdir ")):
-                continue
-            self.assertIn(
-                "RUNNER_TEMP",
-                stripped,
-                f"il workflow scrive nell'albero di lavoro: {stripped}",
-            )
 
     def test_the_preflight_refuses_a_dirty_tree_before_docker(self) -> None:
         """Il commit registrato deve descrivere il codice misurato.

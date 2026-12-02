@@ -193,10 +193,9 @@ su VM PostgreSQL B2 **5/5** e SQL Server B3 **6/6** verdi. La campagna SDK live
 è in corso a cura del titolare. Questi risultati non attestano la chiusura B6
 né la qualifica completa delle superfici SDK/CLI/runtime.
 
-Le [schede CLI](cli-write.md) descrivono le invocazioni; il
-[registro](loss-registry.md) è generato da `loss_registry.rs` con
-`scripts/render_loss_registry.py`, che genera anche il vocabolario dello schema.
-Phase0 e self-test ne controllano l'allineamento nei workflow esistenti.
-`docs/STATO.md` si aggiorna esclusivamente con `scripts/render_state.py`.
+Le [schede CLI](cli-write.md) descrivono le invocazioni; il registro delle
+perdite vive in `loss_registry.rs`, letto da `scripts/render_loss_registry.py`
+per il vocabolario dello schema. Phase0 e self-test ne controllano
+l'allineamento in `scripts/qualifica.py`.
 Il binding `database.write@2` richiede adozione lato runtime-tools di catalogo,
 `accept_loss` e WriteOutcome v3: la sola release database non aggiorna il consumer.
