@@ -654,9 +654,8 @@ async fn assign_session_rules<C: tokio_postgres::GenericClient + Sync>(
 
 /// La regola K dal catalogo, prima di ogni statement sulle chiavi, nella
 /// transazione della scrittura e nel dry run con la DSN: una chiave con una
-/// collation non deterministica si rifiuta
-/// (`visibility::refuse_nondeterministic_keys`), poi come l'indice che prova
-/// le chiavi tratta i `NULL` (`visibility::null_keys`).
+/// collation non deterministica si rifiuta, poi come l'indice che prova
+/// le chiavi tratta i `NULL`: una lettura sola (`visibility::key_facts`).
 ///
 /// # Errors
 ///
@@ -666,8 +665,7 @@ pub async fn key_facts<C: tokio_postgres::GenericClient + Sync>(
     client: &C,
     operation: &WriteOperation,
 ) -> Result<plenora_database_core::write_keys::NullKeys> {
-    visibility::refuse_nondeterministic_keys(client, operation, ErrorPhase::Write).await?;
-    visibility::null_keys(client, operation).await
+    visibility::key_facts(client, operation, ErrorPhase::Write).await
 }
 
 /// La regola V per il dry run: dal catalogo se c'e una sessione e il target

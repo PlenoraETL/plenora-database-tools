@@ -2,7 +2,7 @@ use crate::profile::ServerCodeVerdict;
 use mysql_async::Error;
 use plenora_database_core::{
     interruption_category, CancellationToken, DatabaseError, ErrorCategory, ErrorPhase,
-    RemoteEffect, RetryDisposition,
+    RemoteEffect, RetryDisposition, Verdict,
 };
 
 pub fn driver_error(
@@ -120,22 +120,20 @@ pub fn timeout_error(
 ) -> DatabaseError {
     let product = profile.product();
     // Gli assi delle fasi mutanti vengono dalla regola unica del core.
-    DatabaseError {
-        read_loss: None,
-        category: ErrorCategory::Timeout,
+    DatabaseError::classified(
+        Some(profile.kind()),
         phase,
-        remote_effect: effect,
-        retry: RetryDisposition::Never,
-        provider: Some(profile.kind()),
-        execution_id: None,
-        message: if phase == ErrorPhase::Connect {
-            format!("timeout connessione {product} prima della creazione della sessione")
-        } else {
-            format!("timeout operazione {product}; connessione quarantinata")
-        },
-        loss_report: None,
-        diagnostics: None,
-    }
+        Verdict::new(
+            ErrorCategory::Timeout,
+            RetryDisposition::Never,
+            effect,
+            if phase == ErrorPhase::Connect {
+                format!("timeout connessione {product} prima della creazione della sessione")
+            } else {
+                format!("timeout operazione {product}; connessione quarantinata")
+            },
+        ),
+    )
     .after_interrupted_send()
 }
 
@@ -146,22 +144,20 @@ pub fn cancellation_error(
 ) -> DatabaseError {
     let product = profile.product();
     // Gli assi delle fasi mutanti vengono dalla regola unica del core.
-    DatabaseError {
-        read_loss: None,
-        category: ErrorCategory::Cancelled,
+    DatabaseError::classified(
+        Some(profile.kind()),
         phase,
-        remote_effect: effect,
-        retry: RetryDisposition::Never,
-        provider: Some(profile.kind()),
-        execution_id: None,
-        message: if phase == ErrorPhase::Connect {
-            format!("connessione {product} cancellata prima della creazione della sessione")
-        } else {
-            format!("operazione {product} cancellata; connessione quarantinata")
-        },
-        loss_report: None,
-        diagnostics: None,
-    }
+        Verdict::new(
+            ErrorCategory::Cancelled,
+            RetryDisposition::Never,
+            effect,
+            if phase == ErrorPhase::Connect {
+                format!("connessione {product} cancellata prima della creazione della sessione")
+            } else {
+                format!("operazione {product} cancellata; connessione quarantinata")
+            },
+        ),
+    )
     .after_interrupted_send()
 }
 

@@ -158,12 +158,7 @@ pub async fn write_on<C: tokio_postgres::GenericClient + Sync>(
     // La regola K sotto collation: una chiave con una collation non
     // deterministica si rifiuta prima di ogni effetto.
     if exists && operation.mode != WriteMode::Create {
-        crate::write::visibility::refuse_nondeterministic_keys(
-            client,
-            operation,
-            ErrorPhase::Prepare,
-        )
-        .await?;
+        crate::write::visibility::key_facts(client, operation, ErrorPhase::Prepare).await?;
     }
     // Le perdite delle foglie del tipo di ogni colonna (domini, array, range,
     // multirange, composti), lo stesso cammino con cui `Strict` rifiuta i

@@ -2,7 +2,7 @@ use odbc_api::Error as OdbcError;
 use plenora_database_core::plan::ProviderKind;
 use plenora_database_core::{
     interruption_category, CancellationToken, DatabaseError, ErrorCategory, ErrorPhase,
-    RemoteEffect, RetryDisposition,
+    RemoteEffect, RetryDisposition, Verdict,
 };
 
 pub fn driver_error(error: &OdbcError, phase: ErrorPhase) -> DatabaseError {
@@ -77,18 +77,11 @@ pub fn driver_error(error: &OdbcError, phase: ErrorPhase) -> DatabaseError {
     if remote_effect == RemoteEffect::Unknown {
         retry = RetryDisposition::RequiresRecovery;
     }
-    DatabaseError {
-        read_loss: None,
-        category,
+    DatabaseError::classified(
+        Some(ProviderKind::Db2),
         phase,
-        remote_effect,
-        retry,
-        provider: Some(ProviderKind::Db2),
-        execution_id: None,
-        message,
-        loss_report: None,
-        diagnostics: None,
-    }
+        Verdict::new(category, retry, remote_effect, message),
+    )
 }
 
 /// L'interruzione rilevata **prima** dell'invio: nessun effetto. Con il
@@ -97,46 +90,42 @@ pub fn driver_error(error: &OdbcError, phase: ErrorPhase) -> DatabaseError {
 /// rollback tentato).
 pub fn interruption_error(cancellation: &CancellationToken, phase: ErrorPhase) -> DatabaseError {
     let category = interruption_category(cancellation);
-    DatabaseError {
-        read_loss: None,
-        category,
+    DatabaseError::classified(
+        Some(ProviderKind::Db2),
         phase,
-        remote_effect: RemoteEffect::None,
-        retry: RetryDisposition::Never,
-        provider: Some(ProviderKind::Db2),
-        execution_id: None,
-        message: if category == ErrorCategory::Timeout {
-            "timeout operazione Db2".to_owned()
-        } else {
-            "operazione Db2 cancellata".to_owned()
-        },
-        loss_report: None,
-        diagnostics: None,
-    }
+        Verdict::new(
+            category,
+            RetryDisposition::Never,
+            RemoteEffect::None,
+            if category == ErrorCategory::Timeout {
+                "timeout operazione Db2".to_owned()
+            } else {
+                "operazione Db2 cancellata".to_owned()
+            },
+        ),
+    )
 }
 
 pub fn task_error(phase: ErrorPhase) -> DatabaseError {
     let ambiguous = mutating_phase(phase);
-    DatabaseError {
-        read_loss: None,
-        category: ErrorCategory::Protocol,
+    DatabaseError::classified(
+        Some(ProviderKind::Db2),
         phase,
-        remote_effect: if ambiguous {
-            RemoteEffect::Unknown
-        } else {
-            RemoteEffect::None
-        },
-        retry: if ambiguous {
-            RetryDisposition::RequiresRecovery
-        } else {
-            RetryDisposition::Never
-        },
-        provider: Some(ProviderKind::Db2),
-        execution_id: None,
-        message: "worker ODBC Db2 terminato in modo anomalo".to_owned(),
-        loss_report: None,
-        diagnostics: None,
-    }
+        Verdict::new(
+            ErrorCategory::Protocol,
+            if ambiguous {
+                RetryDisposition::RequiresRecovery
+            } else {
+                RetryDisposition::Never
+            },
+            if ambiguous {
+                RemoteEffect::Unknown
+            } else {
+                RemoteEffect::None
+            },
+            "worker ODBC Db2 terminato in modo anomalo".to_owned(),
+        ),
+    )
 }
 
 const fn mutating_phase(phase: ErrorPhase) -> bool {

@@ -1,5 +1,6 @@
 //! Esiti portabili delle scritture e informazioni necessarie al recupero.
 
+use crate::error::Verdict;
 use crate::plan::ProviderKind;
 use crate::{DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, RetryDisposition};
 use serde::{Deserialize, Serialize};
@@ -248,20 +249,18 @@ impl WriteOutcome {
     pub fn settle(self) -> std::result::Result<Self, Box<UnsettledWrite>> {
         if self.validate().is_err() {
             return Err(Box::new(UnsettledWrite {
-                error: DatabaseError {
-                    read_loss: None,
-                    category: ErrorCategory::Internal,
-                    phase: self.last_phase(),
-                    remote_effect: RemoteEffect::Unknown,
-                    retry: RetryDisposition::RequiresRecovery,
-                    provider: Some(self.provider),
-                    execution_id: None,
-                    message: "esito di scrittura fuori contratto: verificare lo stato remoto \
+                error: DatabaseError::classified(
+                    Some(self.provider),
+                    self.last_phase(),
+                    Verdict::new(
+                        ErrorCategory::Internal,
+                        RetryDisposition::RequiresRecovery,
+                        RemoteEffect::Unknown,
+                        "esito di scrittura fuori contratto: verificare lo stato remoto \
                               prima di ogni nuovo tentativo"
-                        .to_owned(),
-                    loss_report: None,
-                    diagnostics: None,
-                },
+                            .to_owned(),
+                    ),
+                ),
                 outcome: None,
             }));
         }

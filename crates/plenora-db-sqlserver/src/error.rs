@@ -1,7 +1,7 @@
 use plenora_database_core::plan::ProviderKind;
 use plenora_database_core::{
     interruption_category, CancellationToken, DatabaseError, ErrorCategory, ErrorPhase,
-    RemoteEffect, RetryDisposition,
+    RemoteEffect, RetryDisposition, Verdict,
 };
 use tiberius::error::Error;
 
@@ -66,28 +66,26 @@ pub fn driver_error(
 
     let transport_effect_unknown = code.is_none()
         && (phase == ErrorPhase::Commit || requested_effect == RemoteEffect::Unknown);
-    DatabaseError {
-        read_loss: None,
-        category,
+    DatabaseError::classified(
+        Some(ProviderKind::Sqlserver),
         phase,
-        remote_effect: if transport_effect_unknown {
-            RemoteEffect::Unknown
-        } else if code == Some(1_205) {
-            RemoteEffect::RolledBack
-        } else {
-            requested_effect
-        },
-        retry: if transport_effect_unknown {
-            RetryDisposition::RequiresRecovery
-        } else {
-            retry
-        },
-        provider: Some(ProviderKind::Sqlserver),
-        execution_id: None,
-        message,
-        loss_report: None,
-        diagnostics: None,
-    }
+        Verdict::new(
+            category,
+            if transport_effect_unknown {
+                RetryDisposition::RequiresRecovery
+            } else {
+                retry
+            },
+            if transport_effect_unknown {
+                RemoteEffect::Unknown
+            } else if code == Some(1_205) {
+                RemoteEffect::RolledBack
+            } else {
+                requested_effect
+            },
+            message,
+        ),
+    )
 }
 
 fn classify_transport(
@@ -149,18 +147,16 @@ fn classify_transport(
 
 pub fn timeout_error(phase: ErrorPhase, remote_effect: RemoteEffect) -> DatabaseError {
     // Gli assi delle fasi mutanti vengono dalla regola unica del core.
-    DatabaseError {
-        read_loss: None,
-        category: ErrorCategory::Timeout,
+    DatabaseError::classified(
+        Some(ProviderKind::Sqlserver),
         phase,
-        remote_effect,
-        retry: RetryDisposition::Never,
-        provider: Some(ProviderKind::Sqlserver),
-        execution_id: None,
-        message: "timeout operazione SQL Server".to_owned(),
-        loss_report: None,
-        diagnostics: None,
-    }
+        Verdict::new(
+            ErrorCategory::Timeout,
+            RetryDisposition::Never,
+            remote_effect,
+            "timeout operazione SQL Server".to_owned(),
+        ),
+    )
     .after_interrupted_send()
 }
 
@@ -189,18 +185,16 @@ pub fn interruption_error(
 
 pub fn cancellation_error(phase: ErrorPhase, remote_effect: RemoteEffect) -> DatabaseError {
     // Gli assi delle fasi mutanti vengono dalla regola unica del core.
-    DatabaseError {
-        read_loss: None,
-        category: ErrorCategory::Cancelled,
+    DatabaseError::classified(
+        Some(ProviderKind::Sqlserver),
         phase,
-        remote_effect,
-        retry: RetryDisposition::Never,
-        provider: Some(ProviderKind::Sqlserver),
-        execution_id: None,
-        message: "operazione SQL Server cancellata; connessione quarantinata".to_owned(),
-        loss_report: None,
-        diagnostics: None,
-    }
+        Verdict::new(
+            ErrorCategory::Cancelled,
+            RetryDisposition::Never,
+            remote_effect,
+            "operazione SQL Server cancellata; connessione quarantinata".to_owned(),
+        ),
+    )
     .after_interrupted_send()
 }
 

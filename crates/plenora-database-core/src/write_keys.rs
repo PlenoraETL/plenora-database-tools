@@ -98,7 +98,7 @@
 //!   PostgreSQL confronta per byte sotto ogni collation deterministica (dopo
 //!   l'ordinamento, l'uguaglianza e quella dei byte: la condizione 2 e esatta
 //!   o piu stretta) e rifiuta (`unsupported`, `plenora_db_postgres`
-//!   `refuse_nondeterministic_keys`) ogni mode per chiavi con una chiave sotto
+//!   `key_facts`) ogni mode per chiavi con una chiave sotto
 //!   una collation non deterministica (`pg_collation.collisdeterministic`
 //!   falso, ICU), della colonna o di un indice unico che la comprende: nel
 //!   preflight, nella transazione della scrittura prima di ogni statement sul

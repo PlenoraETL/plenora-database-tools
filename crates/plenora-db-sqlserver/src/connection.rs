@@ -25,6 +25,10 @@ pub struct SqlServerSession {
     client: Option<TdsClient>,
     transaction: TransactionState,
     operation_timeout: std::time::Duration,
+    /// Le colonne di catalogo di cui il replace ha bisogno (`sys.tables.ledger_type`,
+    /// `sys.partitions.xml_compression`): dipendono dalla versione del server,
+    /// si leggono una volta per sessione.
+    pub(crate) replace_catalog_features: Option<(bool, bool)>,
 }
 
 impl std::fmt::Debug for SqlServerSession {
@@ -99,6 +103,7 @@ impl SqlServerSession {
             client: Some(client),
             transaction: TransactionState::default(),
             operation_timeout: config.operation_timeout(),
+            replace_catalog_features: None,
         };
         session
             .run_control(

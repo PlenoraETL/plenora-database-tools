@@ -2,7 +2,7 @@ use crate::error::{driver_error, interruption_error, timeout_error};
 use crate::{MysqlConfig, MysqlSession};
 use mysql_async::Pool;
 use plenora_database_core::{
-    CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result,
+    CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result, Verdict,
 };
 use std::sync::Arc;
 use tokio::sync::Semaphore;
@@ -59,18 +59,16 @@ impl MysqlPool {
         profile: &'static dyn crate::profile::ProductProfile,
     ) -> Result<Self> {
         if max_connections == 0 {
-            return Err(plenora_database_core::DatabaseError {
-                read_loss: None,
-                category: plenora_database_core::ErrorCategory::InvalidConfiguration,
-                phase: ErrorPhase::Validate,
-                remote_effect: RemoteEffect::None,
-                retry: plenora_database_core::RetryDisposition::Never,
-                provider: Some(profile.kind()),
-                execution_id: None,
-                message: format!("pool {} con capacita zero", profile.product()),
-                loss_report: None,
-                diagnostics: None,
-            });
+            return Err(plenora_database_core::DatabaseError::classified(
+                Some(profile.kind()),
+                ErrorPhase::Validate,
+                Verdict::new(
+                    plenora_database_core::ErrorCategory::InvalidConfiguration,
+                    plenora_database_core::RetryDisposition::Never,
+                    RemoteEffect::None,
+                    format!("pool {} con capacita zero", profile.product()),
+                ),
+            ));
         }
         Ok(Self {
             profile,

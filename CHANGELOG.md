@@ -1,5 +1,24 @@
 # Changelog
 
+## 13.2.0 — Non rilasciata
+
+- Lotto libreria, seconda parte (classi 3 e 6 della raccolta del 03/12):
+  - **Una forma per gli errori classificati.** In core `Verdict` (categoria, retry, effetto
+    remoto, messaggio) e `DatabaseError::classified(provider, fase, verdetto)`; i classificatori
+    di PostgreSQL, Oracle, SQL Server, MySQL/MariaDB e Db2 costruiscono l'errore cosi' invece che
+    con il letterale a dieci campi. Esiti pubblici identici (codici, categorie, assi, messaggi).
+  - **Fatti delle chiavi in una lettura (PostgreSQL).** La collation non deterministica e il
+    `NULLS NOT DISTINCT` dell'indice che prova le chiavi (regola K) si leggono con una query
+    (`visibility::key_facts`) invece di due, nel preflight e nella transazione della scrittura.
+  - **Feature del catalogo per il replace una volta per sessione (SQL Server).** La presenza di
+    `sys.tables.ledger_type` e `sys.partitions.xml_compression` dipende dal server: si legge alla
+    prima `Replace` della sessione e si riusa.
+  - Dichiarati, non corretti: le riletture della regola R per batch (decisione contro il DDL
+    concorrente), le letture del catalogo MySQL (colonne, indici, SRS, privilegi: cataloghi
+    diversi) e Db2 (SYSCAT per tipo di operando), i predicati di fase mutante dei provider
+    (PostgreSQL comprende `Finalize`, gli altri no: semantica propria), i letterali d'errore
+    fuori dai classificatori.
+
 ## 13.1.0 — 2026-12-03
 
 - Lotto libreria, prima parte (raccolta in C:/pg/piani/db-raccolta-libreria-03-12.md):

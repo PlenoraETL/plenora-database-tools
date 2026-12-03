@@ -25,7 +25,7 @@ use plenora_database_core::provider::ParameterBag;
 use plenora_database_core::outcome::UnsettledWrite;
 use plenora_database_core::resource::{ResourceBudget, ResourceLimits};
 use plenora_database_core::transaction::CommitOutcome;
-use plenora_database_core::{CancellationToken, DatabaseError, ErrorPhase};
+use plenora_database_core::{CancellationToken, DatabaseError, ErrorPhase, Verdict};
 // Il giudizio sul commit incerto e comune a tutti i provider.
 use plenora_database_core::{ErrorCategory, RemoteEffect, RetryDisposition};
 use plenora_database_engine::public_ops::{
@@ -2244,18 +2244,11 @@ fn local_artifact_error(
     retry: RetryDisposition,
     message: impl Into<String>,
 ) -> CliError {
-    CliError::Fatal(DatabaseError {
-        read_loss: None,
-        category,
+    CliError::Fatal(DatabaseError::classified(
+        None,
         phase,
-        remote_effect,
-        retry,
-        provider: None,
-        execution_id: None,
-        message: message.into(),
-        loss_report: None,
-        diagnostics: None,
-    })
+        Verdict::new(category, retry, remote_effect, message.into()),
+    ))
 }
 
 #[cfg(feature = "postgres")]

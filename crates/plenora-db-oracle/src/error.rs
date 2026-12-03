@@ -2,7 +2,7 @@ use oracle_rs::Error;
 use plenora_database_core::plan::ProviderKind;
 use plenora_database_core::{
     interruption_category, CancellationToken, DatabaseError, ErrorCategory, ErrorPhase,
-    RemoteEffect, RetryDisposition,
+    RemoteEffect, RetryDisposition, Verdict,
 };
 
 /// Traduce gli errori del driver senza copiarne il testo: i messaggi Oracle
@@ -17,22 +17,20 @@ pub fn driver_error(phase: ErrorPhase, error: &Error) -> DatabaseError {
     code.map_or_else(
         || {
             let (category, message) = classify_driver_error(error);
-            DatabaseError {
-                read_loss: None,
-                category,
+            DatabaseError::classified(
+                Some(ProviderKind::Oracle),
                 phase,
-                remote_effect: RemoteEffect::None,
-                retry: if category == ErrorCategory::Io {
-                    RetryDisposition::Safe
-                } else {
-                    RetryDisposition::Never
-                },
-                provider: Some(ProviderKind::Oracle),
-                execution_id: None,
-                message: message.to_owned(),
-                loss_report: None,
-                diagnostics: None,
-            }
+                Verdict::new(
+                    category,
+                    if category == ErrorCategory::Io {
+                        RetryDisposition::Safe
+                    } else {
+                        RetryDisposition::Never
+                    },
+                    RemoteEffect::None,
+                    message.to_owned(),
+                ),
+            )
         },
         |code| oracle_code_error(phase, code),
     )
@@ -248,18 +246,16 @@ pub fn oracle_code_error(phase: ErrorPhase, code: u32) -> DatabaseError {
         }
         _ => RetryDisposition::Never,
     };
-    DatabaseError {
-        read_loss: None,
-        category,
+    DatabaseError::classified(
+        Some(ProviderKind::Oracle),
         phase,
-        remote_effect: RemoteEffect::None,
-        retry,
-        provider: Some(ProviderKind::Oracle),
-        execution_id: None,
-        message: format!("Oracle ha rifiutato l'operazione (codice ORA-{code:05})"),
-        loss_report: None,
-        diagnostics: None,
-    }
+        Verdict::new(
+            category,
+            retry,
+            RemoteEffect::None,
+            format!("Oracle ha rifiutato l'operazione (codice ORA-{code:05})"),
+        ),
+    )
 }
 
 /// L'interruzione rilevata **prima** dell'invio: nessun effetto. Con il
@@ -268,18 +264,16 @@ pub fn oracle_code_error(phase: ErrorPhase, code: u32) -> DatabaseError {
 /// rollback tentato).
 /// `connection::with_timeout_duration` applica la regola al comando in volo.
 pub fn interruption_error(cancellation: &CancellationToken, phase: ErrorPhase) -> DatabaseError {
-    DatabaseError {
-        read_loss: None,
-        category: interruption_category(cancellation),
+    DatabaseError::classified(
+        Some(ProviderKind::Oracle),
         phase,
-        remote_effect: RemoteEffect::None,
-        retry: RetryDisposition::Never,
-        provider: Some(ProviderKind::Oracle),
-        execution_id: None,
-        message: "operazione Oracle interrotta".to_owned(),
-        loss_report: None,
-        diagnostics: None,
-    }
+        Verdict::new(
+            interruption_category(cancellation),
+            RetryDisposition::Never,
+            RemoteEffect::None,
+            "operazione Oracle interrotta".to_owned(),
+        ),
+    )
 }
 
 /// Un rifiuto in fase di preparazione, attribuito a Oracle.

@@ -513,61 +513,13 @@ pub struct KeyEquality {
 /// tratta sempre i `NULL` come distinti: la riga di `pg_index` letta come
 /// `jsonb` la nomina soltanto dove esiste. Gira con il percorso chiuso
 /// (regola Q2).
-const NULL_KEYS_SQL: &str = concat!(
+/// I due fatti della regola K sulle chiavi in una lettura: una chiave con
+/// una collation non deterministica (colonna o indice unico che la comprende,
+/// `pg_index.indcollation`), e se l'indice unico sulle chiavi e `NULLS NOT
+/// DISTINCT`. Gira con il percorso chiuso (regola Q2).
+const KEY_FACTS_SQL: &str = concat!(
     "\
-SELECT EXISTS (
-    SELECT 1 FROM pg_catalog.pg_class c
-      JOIN pg_catalog.pg_namespace n ON n.oid OPERATOR(pg_catalog.=) c.relnamespace
-      JOIN pg_catalog.pg_index i ON i.indrelid OPERATOR(pg_catalog.=) c.oid
-     WHERE n.nspname OPERATOR(pg_catalog.=) $1::pg_catalog.text AND c.relname OPERATOR(pg_catalog.=) $2::pg_catalog.text
-       AND coalesce((pg_catalog.to_jsonb(i) OPERATOR(pg_catalog.->>) 'indnullsnotdistinct')::pg_catalog.bool, false)
-       AND ",
-    keys_index!("$3"),
-    ")"
-);
-
-/// Come l'indice che prova le chiavi tratta i `NULL`
-/// (`plenora_database_core::write_keys::NullKeys`): `Equal` se un indice
-/// unico sulle chiavi e `NULLS NOT DISTINCT`, `Distinct` altrimenti. Fino al
-/// 25/10 (quinta rilettura) due chiavi `NULL` non si confrontavano mai, e con
-/// `UNIQUE NULLS NOT DISTINCT (k)` l'Upsert di `[(NULL,'uno'),(NULL,'due')]`
-/// dava `confirmed 2` con una sola riga.
-///
-/// # Errors
-///
-/// L'errore classificato della lettura.
-pub async fn null_keys<C: GenericClient + Sync>(
-    client: &C,
-    operation: &WriteOperation,
-) -> Result<plenora_database_core::write_keys::NullKeys> {
-    use plenora_database_core::write_keys::{keyed_mode, NullKeys};
-    if !keyed_mode(operation.mode) || operation.keys.is_empty() {
-        return Ok(NullKeys::Distinct);
-    }
-    let equal: bool = client
-        .query_one(
-            NULL_KEYS_SQL,
-            &[
-                &crate::target_schema::schema_of(&operation.target)?,
-                &operation.target.object,
-                &operation.keys,
-            ],
-        )
-        .await
-        .map_err(|error| classify_error(ErrorPhase::Write, &error))?
-        .get(0);
-    Ok(if equal {
-        NullKeys::Equal
-    } else {
-        NullKeys::Distinct
-    })
-}
-
-/// Una chiave con una collation non deterministica: della colonna, o di un
-/// indice unico che comprende una colonna chiave (`pg_index.indcollation`).
-/// Gira con il percorso chiuso (regola Q2).
-const NONDETERMINISTIC_KEYS_SQL: &str = "\
-SELECT EXISTS (
+SELECT (EXISTS (
     SELECT 1 FROM pg_catalog.pg_class c
       JOIN pg_catalog.pg_namespace n ON n.oid OPERATOR(pg_catalog.=) c.relnamespace
       JOIN pg_catalog.pg_attribute a ON a.attrelid OPERATOR(pg_catalog.=) c.oid
@@ -588,44 +540,41 @@ SELECT EXISTS (
        AND i.indisunique
        AND a.attname::pg_catalog.text OPERATOR(pg_catalog.=) ANY ($3::pg_catalog.text[])
        AND NOT k.collisdeterministic
-)";
+)),
+       EXISTS (
+    SELECT 1 FROM pg_catalog.pg_class c
+      JOIN pg_catalog.pg_namespace n ON n.oid OPERATOR(pg_catalog.=) c.relnamespace
+      JOIN pg_catalog.pg_index i ON i.indrelid OPERATOR(pg_catalog.=) c.oid
+     WHERE n.nspname OPERATOR(pg_catalog.=) $1::pg_catalog.text AND c.relname OPERATOR(pg_catalog.=) $2::pg_catalog.text
+       AND coalesce((pg_catalog.to_jsonb(i) OPERATOR(pg_catalog.->>) 'indnullsnotdistinct')::pg_catalog.bool, false)
+       AND ",
+    keys_index!("$3"),
+    ")"
+);
 
-/// Il motivo pubblico del rifiuto di una chiave con una collation non
-/// deterministica.
-pub const NONDETERMINISTIC_KEY: &str = "scrittura rifiutata: una chiave ha una collation non \
-     deterministica, sotto cui il server confronta uguali valori diversi: l'unicita delle chiavi \
-     dell'ingresso (regola K) non e provata";
-
-/// La regola K sotto collation: le mode per chiavi rifiutano una chiave con
-/// una collation non deterministica ([`NONDETERMINISTIC_KEYS_SQL`]).
-///
-/// La condizione 2 della regola K confronta i valori Arrow
-/// (`plenora_database_core::write_keys`), con un'uguaglianza esatta o piu
-/// stretta di quella del server sotto ogni collation deterministica (che
-/// confronta per byte dopo l'ordinamento). Sotto una collation non
-/// deterministica (ICU, `deterministic = false`) il server confronta uguali
-/// valori diversi: fino al 25/10 l'Upsert `Strict` di `'a'` e `'A'` su una
-/// chiave `COLLATE` `und-u-ks-level2` confermava due righe e ne lasciava una
-/// sola, con il `LossReport` vuoto. Si rifiuta invece di indovinare
-/// l'uguaglianza del server: decide la collation della colonna e di ogni
-/// indice unico che ne comprende una (`ON CONFLICT` arbitra con quello).
+/// La regola K dal catalogo in una lettura: rifiuta una chiave con una
+/// collation non deterministica (`unsupported`), poi dice come l'indice che
+/// prova le chiavi tratta i `NULL` (`plenora_database_core::write_keys::NullKeys`):
+/// `Equal` se e `NULLS NOT DISTINCT`, `Distinct` altrimenti. Fino al
+/// 25/10 (quinta rilettura) due chiavi `NULL` non si confrontavano mai, e con
+/// `UNIQUE NULLS NOT DISTINCT (k)` l'Upsert di `[(NULL,'uno'),(NULL,'due')]`
+/// dava `confirmed 2` con una sola riga.
 ///
 /// # Errors
 ///
-/// `unsupported` con [`NONDETERMINISTIC_KEY`] in `phase`; l'errore
-/// classificato della lettura.
-pub async fn refuse_nondeterministic_keys<C: GenericClient + Sync>(
+/// L'errore classificato della lettura.
+pub async fn key_facts<C: GenericClient + Sync>(
     client: &C,
     operation: &WriteOperation,
     phase: ErrorPhase,
-) -> Result<()> {
-    use plenora_database_core::write_keys::keyed_mode;
+) -> Result<plenora_database_core::write_keys::NullKeys> {
+    use plenora_database_core::write_keys::{keyed_mode, NullKeys};
     if !keyed_mode(operation.mode) || operation.keys.is_empty() {
-        return Ok(());
+        return Ok(NullKeys::Distinct);
     }
-    let nondeterministic: bool = client
+    let row = client
         .query_one(
-            NONDETERMINISTIC_KEYS_SQL,
+            KEY_FACTS_SQL,
             &[
                 &crate::target_schema::schema_of(&operation.target)?,
                 &operation.target.object,
@@ -633,8 +582,8 @@ pub async fn refuse_nondeterministic_keys<C: GenericClient + Sync>(
             ],
         )
         .await
-        .map_err(|error| classify_error(phase, &error))?
-        .get(0);
+        .map_err(|error| classify_error(phase, &error))?;
+    let nondeterministic: bool = row.get(0);
     if nondeterministic {
         return Err(crate::error::public_error(
             plenora_database_core::ErrorCategory::Unsupported,
@@ -643,8 +592,19 @@ pub async fn refuse_nondeterministic_keys<C: GenericClient + Sync>(
             NONDETERMINISTIC_KEY,
         ));
     }
-    Ok(())
+    let equal: bool = row.get(1);
+    Ok(if equal {
+        NullKeys::Equal
+    } else {
+        NullKeys::Distinct
+    })
 }
+
+/// Il motivo pubblico del rifiuto di una chiave con una collation non
+/// deterministica.
+pub const NONDETERMINISTIC_KEY: &str = "scrittura rifiutata: una chiave ha una collation non \
+     deterministica, sotto cui il server confronta uguali valori diversi: l'unicita delle chiavi \
+     dell'ingresso (regola K) non e provata";
 
 /// La regola K2 negli statement: per ogni chiave, l'uguaglianza dell'indice
 /// che ne prova l'unicita ([`KEY_EQUALITY_SQL`]), per nome di colonna.

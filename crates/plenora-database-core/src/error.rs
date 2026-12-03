@@ -197,7 +197,74 @@ pub fn interruption_category(cancellation: &crate::CancellationToken) -> ErrorCa
     }
 }
 
+/// Le quattro coordinate pubbliche che un classificatore assegna a un errore
+/// del driver, prima che la regola di fase le completi: la forma unica dei
+/// cinque provider. Il messaggio e' gia' redatto.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Verdict {
+    /// La categoria pubblica.
+    pub category: ErrorCategory,
+    /// La disposizione sul retry.
+    pub retry: RetryDisposition,
+    /// L'effetto remoto provato.
+    pub remote_effect: RemoteEffect,
+    /// Il messaggio pubblico, gia' redatto.
+    pub message: String,
+}
+
+impl Verdict {
+    /// Un verdetto con le quattro coordinate.
+    pub fn new(
+        category: ErrorCategory,
+        retry: RetryDisposition,
+        remote_effect: RemoteEffect,
+        message: impl Into<String>,
+    ) -> Self {
+        Self {
+            category,
+            retry,
+            remote_effect,
+            message: message.into(),
+        }
+    }
+
+    /// Un canale compromesso in una fase mutante: l'effetto resta ignoto e il
+    /// retry richiede recovery (ERR-004, ERR-014). Categoria e messaggio restano.
+    #[must_use]
+    pub const fn ambiguous(mut self) -> Self {
+        self.remote_effect = RemoteEffect::Unknown;
+        self.retry = RetryDisposition::RequiresRecovery;
+        self
+    }
+}
+
 impl DatabaseError {
+    /// L'errore pubblico di un verdetto, attribuito a un provider e a una
+    /// fase: la sola forma con cui i classificatori costruiscono un errore.
+    #[must_use]
+    #[allow(
+        clippy::missing_const_for_fn,
+        reason = "il distruttore di Verdict (String) non si valuta a compile-time"
+    )]
+    pub fn classified(
+        provider: Option<crate::plan::ProviderKind>,
+        phase: ErrorPhase,
+        verdict: Verdict,
+    ) -> Self {
+        Self {
+            read_loss: None,
+            category: verdict.category,
+            phase,
+            remote_effect: verdict.remote_effect,
+            retry: verdict.retry,
+            provider,
+            execution_id: None,
+            message: verdict.message,
+            loss_report: None,
+            diagnostics: None,
+        }
+    }
+
     /// Costruisce un errore locale non ritentabile e senza effetto remoto.
     ///
     /// `message` deve essere gia redatto secondo il contratto di

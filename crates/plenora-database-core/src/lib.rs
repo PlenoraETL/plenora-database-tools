@@ -74,7 +74,7 @@ pub use conformance::{
 };
 pub use error::{
     interruption_category, DatabaseError, ErrorCategory, ErrorPhase, PublicDatabaseError,
-    PublicErrorDetails, RemoteEffect, Result, RetryDisposition,
+    PublicErrorDetails, RemoteEffect, Result, RetryDisposition, Verdict,
 };
 pub use facade::{
     at_most_one_row, exactly_one_row, exactly_one_value, execute_portable,

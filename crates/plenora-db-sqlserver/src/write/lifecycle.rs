@@ -51,24 +51,35 @@ pub(super) async fn validate_replace_external_state(
     phase: ErrorPhase,
     cancellation: &CancellationToken,
 ) -> Result<()> {
-    let feature_row = one_row(
-        session
-            .execute_query(
-                Query::new(
-                    "SELECT CAST(CASE WHEN COL_LENGTH('sys.tables', 'ledger_type') IS NULL \
-                     THEN 0 ELSE 1 END AS bit), \
-                     CAST(CASE WHEN COL_LENGTH('sys.partitions', 'xml_compression') IS NULL \
-                     THEN 0 ELSE 1 END AS bit);",
-                ),
+    let (has_ledger, has_xml_compression) = if let Some(features) = session.replace_catalog_features
+    {
+        features
+    } else {
+        // Le colonne dipendono dalla versione del server, non dal target:
+        // una lettura per sessione.
+        let feature_row = one_row(
+                session
+                    .execute_query(
+                        Query::new(
+                            "SELECT CAST(CASE WHEN COL_LENGTH('sys.tables', 'ledger_type') IS NULL \
+                             THEN 0 ELSE 1 END AS bit), \
+                             CAST(CASE WHEN COL_LENGTH('sys.partitions', 'xml_compression') IS NULL \
+                             THEN 0 ELSE 1 END AS bit);",
+                        ),
+                        phase,
+                        cancellation,
+                    )
+                    .await?,
+                "feature catalogo replace",
                 phase,
-                cancellation,
-            )
-            .await?,
-        "feature catalogo replace",
-        phase,
-    )?;
-    let has_ledger = required::<bool>(&feature_row, 0, "ledger_type", phase)?;
-    let has_xml_compression = required::<bool>(&feature_row, 1, "xml_compression", phase)?;
+            )?;
+        let features = (
+            required::<bool>(&feature_row, 0, "ledger_type", phase)?,
+            required::<bool>(&feature_row, 1, "xml_compression", phase)?,
+        );
+        session.replace_catalog_features = Some(features);
+        features
+    };
     let mut query = Query::new(replace_external_state_sql(has_ledger, has_xml_compression));
     query.bind(schema.to_owned());
     query.bind(object.to_owned());

@@ -1435,7 +1435,7 @@ checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
 name = "plenora-database-cli"
-version = "13.1.0"
+version = "13.2.0"
 dependencies = [
  "arrow-array",
  "arrow-ipc",
@@ -1457,7 +1457,7 @@ dependencies = [
 
 [[package]]
 name = "plenora-database-core"
-version = "13.1.0"
+version = "13.2.0"
 dependencies = [
  "arrow-array",
  "arrow-schema",
@@ -1470,7 +1470,7 @@ dependencies = [
 
 [[package]]
 name = "plenora-database-engine"
-version = "13.1.0"
+version = "13.2.0"
 dependencies = [
  "arrow-ipc",
  "chrono",
@@ -1483,7 +1483,7 @@ dependencies = [
 
 [[package]]
 name = "plenora-database-py"
-version = "13.1.0"
+version = "13.2.0"
 dependencies = [
  "arrow-ipc",
  "arrow-pyarrow",
@@ -1504,7 +1504,7 @@ dependencies = [
 
 [[package]]
 name = "plenora-database-sql"
-version = "13.1.0"
+version = "13.2.0"
 dependencies = [
  "plenora-database-core",
  "serde",
@@ -1514,7 +1514,7 @@ dependencies = [
 
 [[package]]
 name = "plenora-database-testkit"
-version = "13.1.0"
+version = "13.2.0"
 dependencies = [
  "chrono",
  "plenora-database-core",
@@ -1525,7 +1525,7 @@ dependencies = [
 
 [[package]]
 name = "plenora-db-db2"
-version = "13.1.0"
+version = "13.2.0"
 dependencies = [
  "chrono",
  "odbc-api",
@@ -1541,7 +1541,7 @@ dependencies = [
 
 [[package]]
 name = "plenora-db-mysql"
-version = "13.1.0"
+version = "13.2.0"
 dependencies = [
  "chrono",
  "futures-util",
@@ -1559,7 +1559,7 @@ dependencies = [
 
 [[package]]
 name = "plenora-db-oracle"
-version = "13.1.0"
+version = "13.2.0"
 dependencies = [
  "chrono",
  "plenora-database-core",
@@ -1576,7 +1576,7 @@ dependencies = [
 
 [[package]]
 name = "plenora-db-postgres"
-version = "13.1.0"
+version = "13.2.0"
 dependencies = [
  "arrow-array",
  "arrow-schema",
@@ -1599,7 +1599,7 @@ dependencies = [
 
 [[package]]
 name = "plenora-db-sqlserver"
-version = "13.1.0"
+version = "13.2.0"
 dependencies = [
  "chrono",
  "futures-util",

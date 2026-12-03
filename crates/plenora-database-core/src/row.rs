@@ -3,6 +3,7 @@
 //! Tuple di valori canonici accompagnata dai nomi delle colonne, così il
 //! consumer può accedere ai campi per nome (`row["id"]`) o per posizione.
 
+use crate::error::Verdict;
 use crate::provider::ParameterValue;
 use std::ops::Index;
 use std::sync::Arc;
@@ -59,22 +60,20 @@ impl Row {
     /// dello schema remoto, e un errore pubblico non li trasporta.
     pub fn try_new(columns: Arc<[String]>, values: Vec<ParameterValue>) -> crate::Result<Self> {
         if columns.len() != values.len() {
-            return Err(crate::DatabaseError {
-                read_loss: None,
-                category: crate::ErrorCategory::DataMapping,
-                phase: crate::ErrorPhase::Read,
-                remote_effect: crate::RemoteEffect::None,
-                retry: crate::RetryDisposition::Never,
-                provider: None,
-                execution_id: None,
-                message: format!(
-                    "riga malformata: {} nomi di colonna e {} valori",
-                    columns.len(),
-                    values.len()
+            return Err(crate::DatabaseError::classified(
+                None,
+                crate::ErrorPhase::Read,
+                Verdict::new(
+                    crate::ErrorCategory::DataMapping,
+                    crate::RetryDisposition::Never,
+                    crate::RemoteEffect::None,
+                    format!(
+                        "riga malformata: {} nomi di colonna e {} valori",
+                        columns.len(),
+                        values.len()
+                    ),
                 ),
-                loss_report: None,
-                diagnostics: None,
-            });
+            ));
         }
         Ok(Self { columns, values })
     }

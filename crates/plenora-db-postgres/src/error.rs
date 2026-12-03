@@ -1,7 +1,7 @@
 use plenora_database_core::plan::ProviderKind;
 use plenora_database_core::{
     CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result,
-    RetryDisposition,
+    RetryDisposition, Verdict,
 };
 
 /// La categoria pubblica di un'interruzione, secondo la causa che l'ha
@@ -272,18 +272,11 @@ pub fn public_error_envelope(
     retry: RetryDisposition,
     message: &str,
 ) -> DatabaseError {
-    DatabaseError {
-        read_loss: None,
-        category,
+    DatabaseError::classified(
+        Some(ProviderKind::Postgres),
         phase,
-        remote_effect,
-        retry,
-        provider: Some(ProviderKind::Postgres),
-        execution_id: None,
-        message: message.to_owned(),
-        loss_report: None,
-        diagnostics: None,
-    }
+        Verdict::new(category, retry, remote_effect, message.to_owned()),
+    )
 }
 
 struct Mapping {
