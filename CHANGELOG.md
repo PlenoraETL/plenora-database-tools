@@ -1,6 +1,6 @@
 # Changelog
 
-## 13.2.0 — Non rilasciata
+## 13.2.0 — 2026-12-03
 
 - Lotto libreria, seconda parte (classi 3 e 6 della raccolta del 03/12):
   - **Una forma per gli errori classificati.** In core `Verdict` (categoria, retry, effetto
