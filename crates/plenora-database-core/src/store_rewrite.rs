@@ -477,8 +477,8 @@ pub struct RewriteGuard {
 }
 
 impl RewriteGuard {
-    /// Guardia strutturale per i consumer che applicano le regole per valore.
-    /// Anche senza regole di riscrittura, `check` valida integralmente il batch.
+    /// Guardia senza regole, per i consumer che applicano le regole per
+    /// valore: [`guard_input`] la riconosce vuota e lascia l'ingresso com'e'.
     #[must_use]
     pub fn validation_only(provider: ProviderKind) -> Self {
         Self {
@@ -552,7 +552,8 @@ impl RewriteGuard {
         self.columns.is_empty()
     }
 
-    /// Verifica ogni valore non nullo di `batch`.
+    /// Verifica ogni valore non nullo di `batch`, gia' validato all'ingresso
+    /// della scrittura.
     ///
     /// # Errors
     ///
@@ -561,7 +562,6 @@ impl RewriteGuard {
     /// riscritto in un'altra colonna con `Strict`. Il messaggio non porta il
     /// valore.
     pub fn check(&self, batch: &RecordBatch) -> Result<()> {
-        crate::arrow_validation::validate_batch(batch, crate::ErrorPhase::Write)?;
         for (column, key) in &self.columns {
             if !*key && !self.strict {
                 continue;
@@ -661,16 +661,16 @@ impl BatchStream for RewriteStream {
         cancellation: &'a CancellationToken,
     ) -> ProviderFuture<'a, Option<RecordBatch>> {
         Box::pin(async move {
-            let batch = crate::arrow_validation::validated_batch(
-                self.inner.next_batch(cancellation),
-                crate::ErrorPhase::Write,
-            )
-            .await?;
+            let batch = self.inner.next_batch(cancellation).await?;
             if let Some(batch) = &batch {
                 self.guard.check(batch)?;
             }
             Ok(batch)
         })
+    }
+
+    fn validated(&self) -> bool {
+        self.inner.validated()
     }
 
     fn declared_input_rows(&self) -> Option<u64> {

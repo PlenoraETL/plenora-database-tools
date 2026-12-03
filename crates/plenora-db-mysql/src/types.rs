@@ -51,6 +51,12 @@ pub struct MysqlColumnSpec {
     pub spatial_srid_declared: bool,
 }
 
+impl plenora_database_core::row_diagnostics::NamedColumn for MysqlColumnSpec {
+    fn name(&self) -> &str {
+        &self.name
+    }
+}
+
 /// Un controllo di CRS da eseguire riga per riga.
 ///
 /// Il valore arriva in una colonna che il chiamante non ha chiesto e che non

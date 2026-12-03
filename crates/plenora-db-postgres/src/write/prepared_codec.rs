@@ -14,7 +14,7 @@ use arrow_schema::{DataType, IntervalUnit, TimeUnit};
 use bytes::BytesMut;
 use chrono::{DateTime, Duration, NaiveDate, Utc};
 use plenora_database_core::Result;
-use tokio_postgres::types::{Format, IsNull, Kind, ToSql, Type};
+use tokio_postgres::types::{Format, IsNull, ToSql, Type};
 
 /// Il parametro di uno statement preparato per il valore di `array` alla riga
 /// `row`, che attraversa i domini ([`ThroughDomains`]).
@@ -41,13 +41,7 @@ pub(super) fn arrow_value(
 #[derive(Debug)]
 struct ThroughDomains(Box<dyn ToSql + Sync + Send>);
 
-fn base_type(target_type: &Type) -> &Type {
-    let mut current = target_type;
-    while let Kind::Domain(base) = current.kind() {
-        current = base;
-    }
-    current
-}
+use super::binary_codec::through_domains as base_type;
 
 impl ToSql for ThroughDomains {
     fn to_sql(

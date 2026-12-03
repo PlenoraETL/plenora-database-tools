@@ -21006,7 +21006,7 @@ license = "Apache-2.0 AND MIT"
 features = ["ffi"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["arrow-cmp@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-pyarrow@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-cli@13.0.0: =60.1.0", "plenora-database-core@13.0.0: =60.1.0", "plenora-db-postgres@13.0.0: =60.1.0"]
+parents = ["arrow-cmp@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-pyarrow@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-cli@13.1.0: =60.1.0", "plenora-database-core@13.1.0: =60.1.0", "plenora-db-postgres@13.1.0: =60.1.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -21066,7 +21066,7 @@ license = "Apache-2.0"
 features = ["default"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["plenora-database-cli@13.0.0: =60.1.0", "plenora-database-engine@13.0.0: =60.1.0", "plenora-database-py@13.0.0: =60.1.0"]
+parents = ["plenora-database-cli@13.1.0: =60.1.0", "plenora-database-engine@13.1.0: =60.1.0", "plenora-database-py@13.1.0: =60.1.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -21081,7 +21081,7 @@ license = "Apache-2.0"
 features = []
 license_allowed = true
 drivers = []
-parents = ["plenora-database-py@13.0.0: =60.1.0"]
+parents = ["plenora-database-py@13.1.0: =60.1.0"]
 reason = "Supporto workspace/test/fuzz; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -21096,7 +21096,7 @@ license = "Apache-2.0"
 features = ["bitflags", "ffi", "serde"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["arrow-array@60.1.0: ^60.1.0", "arrow-cmp@60.1.0: ^60.1.0", "arrow-data@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-pyarrow@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-cli@13.0.0: =60.1.0", "plenora-database-core@13.0.0: =60.1.0", "plenora-db-postgres@13.0.0: =60.1.0"]
+parents = ["arrow-array@60.1.0: ^60.1.0", "arrow-cmp@60.1.0: ^60.1.0", "arrow-data@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-pyarrow@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-cli@13.1.0: =60.1.0", "plenora-database-core@13.1.0: =60.1.0", "plenora-db-postgres@13.1.0: =60.1.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -21231,7 +21231,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "default", "simd-unsafe", "std"]
 license_allowed = true
 drivers = []
-parents = ["plenora-database-cli@13.0.0: =0.23.1"]
+parents = ["plenora-database-cli@13.1.0: =0.23.1"]
 reason = "Supporto workspace/test/fuzz; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -21366,7 +21366,7 @@ license = "MIT"
 features = ["default", "std"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["arrow-buffer@60.1.0: ^1.4", "asynchronous-codec@0.7.0: ^1", "mysql_async@0.37.1: ^1.4", "mysql_common@0.37.3: ^1.0", "plenora-db-postgres@13.0.0: =1.12.1", "plenora-oracle-rs@0.1.7: ^1", "postgres-protocol@0.6.12: ^1.11", "postgres-types@0.2.14: ^1.11", "tiberius-ng@0.13.1: ^1.0", "tokio-postgres@0.7.18: ^1.11", "tokio-util@0.7.19: ^1.5.0", "tokio@1.53.3: ^1.2.1"]
+parents = ["arrow-buffer@60.1.0: ^1.4", "asynchronous-codec@0.7.0: ^1", "mysql_async@0.37.1: ^1.4", "mysql_common@0.37.3: ^1.0", "plenora-db-postgres@13.1.0: =1.12.1", "plenora-oracle-rs@0.1.7: ^1", "postgres-protocol@0.6.12: ^1.11", "postgres-types@0.2.14: ^1.11", "tiberius-ng@0.13.1: ^1.0", "tokio-postgres@0.7.18: ^1.11", "tokio-util@0.7.19: ^1.5.0", "tokio@1.53.3: ^1.2.1"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -21441,7 +21441,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "clock", "default", "iana-time-zone", "js-sys", "now", "oldtime", "serde", "std", "wasm-bindgen", "wasmbind", "winapi", "windows-link"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["arrow-array@60.1.0: ^0.4.40", "mysql_common@0.37.3: ^0.4.20", "plenora-database-engine@13.0.0: =0.4.45", "plenora-database-testkit@13.0.0: =0.4.45", "plenora-db-db2@13.0.0: =0.4.45", "plenora-db-mysql@13.0.0: =0.4.45", "plenora-db-oracle@13.0.0: =0.4.45", "plenora-db-postgres@13.0.0: =0.4.45", "plenora-db-sqlserver@13.0.0: =0.4.45", "plenora-oracle-rs@0.1.7: ^0.4", "postgres-types@0.2.14: ^0.4.33", "tiberius-ng@0.13.1: ^0.4, ^0.4.38"]
+parents = ["arrow-array@60.1.0: ^0.4.40", "mysql_common@0.37.3: ^0.4.20", "plenora-database-engine@13.1.0: =0.4.45", "plenora-database-testkit@13.1.0: =0.4.45", "plenora-db-db2@13.1.0: =0.4.45", "plenora-db-mysql@13.1.0: =0.4.45", "plenora-db-oracle@13.1.0: =0.4.45", "plenora-db-postgres@13.1.0: =0.4.45", "plenora-db-sqlserver@13.1.0: =0.4.45", "plenora-oracle-rs@0.1.7: ^0.4", "postgres-types@0.2.14: ^0.4.33", "tiberius-ng@0.13.1: ^0.4, ^0.4.38"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -22116,7 +22116,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "async-await", "async-await-macro", "default", "futures-io", "futures-macro", "futures-sink", "io", "memchr", "sink", "slab", "std"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["asynchronous-codec@0.7.0: ^0.3", "js-sys@0.3.105: ^0.3.31", "mysql_async@0.37.1: ^0.3", "plenora-db-mysql@13.0.0: =0.3.34", "plenora-db-postgres@13.0.0: =0.3.34", "plenora-db-sqlserver@13.0.0: =0.3.34", "pyo3-async-runtimes@0.29.0: ^0.3", "tiberius-ng@0.13.1: ^0.3", "tokio-postgres@0.7.18: ^0.3"]
+parents = ["asynchronous-codec@0.7.0: ^0.3", "js-sys@0.3.105: ^0.3.31", "mysql_async@0.37.1: ^0.3", "plenora-db-mysql@13.1.0: =0.3.34", "plenora-db-postgres@13.1.0: =0.3.34", "plenora-db-sqlserver@13.1.0: =0.3.34", "pyo3-async-runtimes@0.29.0: ^0.3", "tiberius-ng@0.13.1: ^0.3", "tokio-postgres@0.7.18: ^0.3"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -22791,7 +22791,7 @@ license = "MIT OR Apache-2.0"
 features = ["chrono", "minimal-rust", "ring", "rustls", "rustls-tls", "tls12", "tokio-rustls", "webpki-roots"]
 license_allowed = true
 drivers = ["mariadb", "mysql"]
-parents = ["plenora-db-mysql@13.0.0: *"]
+parents = ["plenora-db-mysql@13.1.0: *"]
 reason = "Supporto driver mariadb, mysql; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -22806,7 +22806,7 @@ license = "MIT OR Apache-2.0"
 features = ["chrono"]
 license_allowed = true
 drivers = ["mariadb", "mysql"]
-parents = ["mysql_async@0.37.1: =0.37.3", "plenora-db-mysql@13.0.0: *"]
+parents = ["mysql_async@0.37.1: =0.37.3", "plenora-db-mysql@13.1.0: *"]
 reason = "Supporto driver mariadb, mysql; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -22926,7 +22926,7 @@ license = "MIT"
 features = ["odbc_version_3_80"]
 license_allowed = true
 drivers = ["db2"]
-parents = ["plenora-db-db2@13.0.0: =29.0.0"]
+parents = ["plenora-db-db2@13.1.0: =29.0.0"]
 reason = "Supporto driver db2; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23151,7 +23151,7 @@ license = "MIT OR Apache-2.0"
 features = []
 license_allowed = true
 drivers = ["oracle"]
-parents = ["plenora-db-oracle@13.0.0: *"]
+parents = ["plenora-db-oracle@13.1.0: *"]
 reason = "Supporto driver oracle; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23271,7 +23271,7 @@ license = "MIT OR Apache-2.0"
 features = ["abi3", "abi3-py314", "abi3-py315", "default", "extension-module", "macros", "pyo3-macros", "serde"]
 license_allowed = true
 drivers = []
-parents = ["arrow-pyarrow@60.1.0: ^0.29.0", "plenora-database-py@13.0.0: =0.29.2", "pyo3-async-runtimes@0.29.0: ^0.29"]
+parents = ["arrow-pyarrow@60.1.0: ^0.29.0", "plenora-database-py@13.1.0: =0.29.2", "pyo3-async-runtimes@0.29.0: ^0.29"]
 reason = "Supporto workspace/test/fuzz; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23286,7 +23286,7 @@ license = "Apache-2.0"
 features = ["default", "tokio", "tokio-runtime"]
 license_allowed = true
 drivers = []
-parents = ["plenora-database-py@13.0.0: =0.29.0"]
+parents = ["plenora-database-py@13.1.0: =0.29.0"]
 reason = "Supporto workspace/test/fuzz; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23571,7 +23571,7 @@ license = "Apache-2.0 OR ISC OR MIT"
 features = ["aws-lc-rs", "aws_lc_rs", "log", "logging", "ring", "std", "tls12"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^0.23.14", "plenora-database-cli@13.0.0: =0.23.46", "plenora-database-py@13.0.0: =0.23.46", "plenora-db-oracle@13.0.0: =0.23.46", "plenora-db-postgres@13.0.0: =0.23.46", "plenora-oracle-rs@0.1.7: ^0.23", "tokio-postgres-rustls@0.14.0: ^0.23", "tokio-rustls@0.26.5: ^0.23.27"]
+parents = ["mysql_async@0.37.1: ^0.23.14", "plenora-database-cli@13.1.0: =0.23.46", "plenora-database-py@13.1.0: =0.23.46", "plenora-db-oracle@13.1.0: =0.23.46", "plenora-db-postgres@13.1.0: =0.23.46", "plenora-oracle-rs@0.1.7: ^0.23", "tokio-postgres-rustls@0.14.0: ^0.23", "tokio-rustls@0.26.5: ^0.23.27"]
 reason = "Supporto driver mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23766,7 +23766,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "derive", "serde_derive", "std"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["arrow-schema@60.1.0: ^1.0", "chrono@0.4.45: ^1.0.99", "mysql_async@0.37.1: ^1", "mysql_common@0.37.3: ^1", "phf@0.13.1: ^1.0", "plenora-database-cli@13.0.0: =1.0.229", "plenora-database-core@13.0.0: =1.0.229", "plenora-database-engine@13.0.0: =1.0.229", "plenora-database-sql@13.0.0: =1.0.229", "plenora-database-testkit@13.0.0: =1.0.229", "plenora-db-db2@13.0.0: =1.0.229", "plenora-db-mysql@13.0.0: =1.0.229", "plenora-db-oracle@13.0.0: =1.0.229", "plenora-db-postgres@13.0.0: =1.0.229", "plenora-db-sqlserver@13.0.0: =1.0.229", "plenora-oracle-rs@0.1.7: ^1", "pyo3@0.29.2: ^1.0", "serde_json@1.0.154: ^1.0.194, ^1.0.220", "url@2.5.9: ^1.0"]
+parents = ["arrow-schema@60.1.0: ^1.0", "chrono@0.4.45: ^1.0.99", "mysql_async@0.37.1: ^1", "mysql_common@0.37.3: ^1", "phf@0.13.1: ^1.0", "plenora-database-cli@13.1.0: =1.0.229", "plenora-database-core@13.1.0: =1.0.229", "plenora-database-engine@13.1.0: =1.0.229", "plenora-database-sql@13.1.0: =1.0.229", "plenora-database-testkit@13.1.0: =1.0.229", "plenora-db-db2@13.1.0: =1.0.229", "plenora-db-mysql@13.1.0: =1.0.229", "plenora-db-oracle@13.1.0: =1.0.229", "plenora-db-postgres@13.1.0: =1.0.229", "plenora-db-sqlserver@13.1.0: =1.0.229", "plenora-oracle-rs@0.1.7: ^1", "pyo3@0.29.2: ^1.0", "serde_json@1.0.154: ^1.0.194, ^1.0.220", "url@2.5.9: ^1.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23811,7 +23811,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "float_roundtrip", "std"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["mysql_common@0.37.3: ^1", "plenora-database-cli@13.0.0: =1.0.154", "plenora-database-core@13.0.0: =1.0.154", "plenora-database-engine@13.0.0: =1.0.154", "plenora-database-py@13.0.0: =1.0.154", "plenora-database-sql@13.0.0: =1.0.154", "plenora-database-testkit@13.0.0: =1.0.154", "plenora-db-db2@13.0.0: =1.0.154", "plenora-db-mysql@13.0.0: =1.0.154", "plenora-db-oracle@13.0.0: =1.0.154", "plenora-db-postgres@13.0.0: =1.0.154", "plenora-db-sqlserver@13.0.0: =1.0.154", "plenora-oracle-rs@0.1.7: ^1", "postgres-types@0.2.14: ^1.0.144"]
+parents = ["mysql_common@0.37.3: ^1", "plenora-database-cli@13.1.0: =1.0.154", "plenora-database-core@13.1.0: =1.0.154", "plenora-database-engine@13.1.0: =1.0.154", "plenora-database-py@13.1.0: =1.0.154", "plenora-database-sql@13.1.0: =1.0.154", "plenora-database-testkit@13.1.0: =1.0.154", "plenora-db-db2@13.1.0: =1.0.154", "plenora-db-mysql@13.1.0: =1.0.154", "plenora-db-oracle@13.1.0: =1.0.154", "plenora-db-postgres@13.1.0: =1.0.154", "plenora-db-sqlserver@13.1.0: =1.0.154", "plenora-oracle-rs@0.1.7: ^1", "postgres-types@0.2.14: ^1.0.144"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23856,7 +23856,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "default", "oid"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["plenora-database-cli@13.0.0: =0.11.0", "plenora-database-core@13.0.0: =0.11.0", "plenora-database-engine@13.0.0: =0.11.0", "plenora-database-sql@13.0.0: =0.11.0", "plenora-db-mysql@13.0.0: =0.11.0", "plenora-db-oracle@13.0.0: =0.11.0", "plenora-db-postgres@13.0.0: =0.11.0", "plenora-db-sqlserver@13.0.0: =0.11.0", "postgres-protocol@0.6.12: ^0.11", "tokio-postgres-rustls@0.14.0: ^0.11"]
+parents = ["plenora-database-cli@13.1.0: =0.11.0", "plenora-database-core@13.1.0: =0.11.0", "plenora-database-engine@13.1.0: =0.11.0", "plenora-database-sql@13.1.0: =0.11.0", "plenora-db-mysql@13.1.0: =0.11.0", "plenora-db-oracle@13.1.0: =0.11.0", "plenora-db-postgres@13.1.0: =0.11.0", "plenora-db-sqlserver@13.1.0: =0.11.0", "postgres-protocol@0.6.12: ^0.11", "tokio-postgres-rustls@0.14.0: ^0.11"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23991,7 +23991,7 @@ license = "Apache-2.0"
 features = ["std"]
 license_allowed = true
 drivers = ["db2", "sqlserver"]
-parents = ["plenora-db-db2@13.0.0: =0.63.0", "plenora-db-sqlserver@13.0.0: =0.63.0"]
+parents = ["plenora-db-db2@13.1.0: =0.63.0", "plenora-db-sqlserver@13.1.0: =0.63.0"]
 reason = "Supporto driver db2, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24066,7 +24066,7 @@ license = "MIT OR Apache-2.0"
 features = ["clone-impls", "default", "derive", "extra-traits", "fold", "full", "parsing", "printing", "proc-macro", "visit", "visit-mut"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["async-trait@0.1.92: ^3", "displaydoc@0.2.7: ^3.0", "futures-macro@0.3.34: ^3.0", "multiversion-macros@0.9.0: ^3", "plenora-database-core@13.0.0: =3.0.6", "serde_derive@1.0.229: ^3", "synstructure@0.14.0: ^3", "thiserror-impl@2.0.21: ^3", "tokio-macros@2.7.2: ^3.0", "wasm-bindgen-macro-support@0.2.128: ^3.0", "yoke-derive@0.8.4: ^3.0", "zerofrom-derive@0.1.8: ^3.0", "zerovec-derive@0.11.6: ^3.0"]
+parents = ["async-trait@0.1.92: ^3", "displaydoc@0.2.7: ^3.0", "futures-macro@0.3.34: ^3.0", "multiversion-macros@0.9.0: ^3", "plenora-database-core@13.1.0: =3.0.6", "serde_derive@1.0.229: ^3", "synstructure@0.14.0: ^3", "thiserror-impl@2.0.21: ^3", "tokio-macros@2.7.2: ^3.0", "wasm-bindgen-macro-support@0.2.128: ^3.0", "yoke-derive@0.8.4: ^3.0", "zerofrom-derive@0.1.8: ^3.0", "zerovec-derive@0.11.6: ^3.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24126,7 +24126,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "std"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^2", "mysql_common@0.37.3: ^2", "odbc-api@29.0.0: ^2.0.18", "plenora-database-core@13.0.0: =2.0.21", "tiberius-ng@0.13.1: ^2"]
+parents = ["mysql_async@0.37.1: ^2", "mysql_common@0.37.3: ^2", "odbc-api@29.0.0: ^2.0.18", "plenora-database-core@13.1.0: =2.0.21", "tiberius-ng@0.13.1: ^2"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24171,7 +24171,7 @@ license = "MIT OR Apache-2.0"
 features = ["chrono", "rustls", "rustls-native-certs", "tds73", "tokio-rustls", "tokio-util"]
 license_allowed = true
 drivers = ["sqlserver"]
-parents = ["plenora-db-sqlserver@13.0.0: =0.13.1"]
+parents = ["plenora-db-sqlserver@13.1.0: =0.13.1"]
 reason = "Supporto driver sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24276,7 +24276,7 @@ license = "MIT"
 features = ["bytes", "default", "fs", "io-util", "libc", "macros", "mio", "net", "rt", "rt-multi-thread", "socket2", "sync", "time", "tokio-macros", "windows-sys"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^1.0", "plenora-database-cli@13.0.0: =1.53.3", "plenora-database-engine@13.0.0: =1.53.3", "plenora-database-py@13.0.0: =1.53.3", "plenora-database-testkit@13.0.0: =1.53.3", "plenora-db-db2@13.0.0: =1.53.3", "plenora-db-mysql@13.0.0: =1.53.3", "plenora-db-oracle@13.0.0: =1.53.3", "plenora-db-postgres@13.0.0: =1.53.3", "plenora-db-sqlserver@13.0.0: =1.53.3", "plenora-oracle-rs@0.1.7: ^1", "pyo3-async-runtimes@0.29.0: ^1.13", "tokio-postgres-rustls@0.14.0: ^1", "tokio-postgres@0.7.18: ^1.0, ^1.27", "tokio-rustls@0.26.5: ^1.0", "tokio-util@0.7.19: ^1.0.0, ^1.47.0"]
+parents = ["mysql_async@0.37.1: ^1.0", "plenora-database-cli@13.1.0: =1.53.3", "plenora-database-engine@13.1.0: =1.53.3", "plenora-database-py@13.1.0: =1.53.3", "plenora-database-testkit@13.1.0: =1.53.3", "plenora-db-db2@13.1.0: =1.53.3", "plenora-db-mysql@13.1.0: =1.53.3", "plenora-db-oracle@13.1.0: =1.53.3", "plenora-db-postgres@13.1.0: =1.53.3", "plenora-db-sqlserver@13.1.0: =1.53.3", "plenora-oracle-rs@0.1.7: ^1", "pyo3-async-runtimes@0.29.0: ^1.13", "tokio-postgres-rustls@0.14.0: ^1", "tokio-postgres@0.7.18: ^1.0, ^1.27", "tokio-rustls@0.26.5: ^1.0", "tokio-util@0.7.19: ^1.0.0, ^1.47.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24306,7 +24306,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "runtime", "with-chrono-0_4", "with-serde_json-1"]
 license_allowed = true
 drivers = ["postgres"]
-parents = ["plenora-db-postgres@13.0.0: =0.7.18", "tokio-postgres-rustls@0.14.0: ^0.7"]
+parents = ["plenora-db-postgres@13.1.0: =0.7.18", "tokio-postgres-rustls@0.14.0: ^0.7"]
 reason = "Supporto driver postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24321,7 +24321,7 @@ license = "MIT"
 features = ["default", "ring", "webpki-roots"]
 license_allowed = true
 drivers = ["postgres"]
-parents = ["plenora-db-postgres@13.0.0: =0.14.0"]
+parents = ["plenora-db-postgres@13.1.0: =0.14.0"]
 reason = "Supporto driver postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24351,7 +24351,7 @@ license = "MIT"
 features = ["codec", "compat", "default", "futures-io", "io", "libc"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^0.7.2", "plenora-db-sqlserver@13.0.0: =0.7.19", "tiberius-ng@0.13.1: ^0.7", "tokio-postgres@0.7.18: ^0.7"]
+parents = ["mysql_async@0.37.1: ^0.7.2", "plenora-db-sqlserver@13.1.0: =0.7.19", "tiberius-ng@0.13.1: ^0.7", "tokio-postgres@0.7.18: ^0.7"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24726,7 +24726,7 @@ license = "CDLA-Permissive-2.0"
 features = []
 license_allowed = true
 drivers = ["mariadb", "mysql", "oracle", "postgres"]
-parents = ["mysql_async@0.37.1: ^1", "plenora-db-postgres@13.0.0: =1.0.10", "tokio-postgres-rustls@0.14.0: ^1", "webpki-roots@0.26.11: ^1"]
+parents = ["mysql_async@0.37.1: ^1", "plenora-db-postgres@13.1.0: =1.0.10", "tokio-postgres-rustls@0.14.0: ^1", "webpki-roots@0.26.11: ^1"]
 reason = "Supporto driver mariadb, mysql, oracle, postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -25356,7 +25356,7 @@ license = "Apache-2.0 AND MIT"
 features = []
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["arrow-cmp@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-core@13.0.0: =60.1.0", "plenora-db-postgres@13.0.0: =60.1.0"]
+parents = ["arrow-cmp@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-core@13.1.0: =60.1.0", "plenora-db-postgres@13.1.0: =60.1.0"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -25416,7 +25416,7 @@ license = "Apache-2.0"
 features = ["default"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["plenora-database-engine@13.0.0: =60.1.0"]
+parents = ["plenora-database-engine@13.1.0: =60.1.0"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -25431,7 +25431,7 @@ license = "Apache-2.0"
 features = ["serde"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["arrow-array@60.1.0: ^60.1.0", "arrow-cmp@60.1.0: ^60.1.0", "arrow-data@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-core@13.0.0: =60.1.0", "plenora-database-tools-fuzz@0.0.0: =60.1.0", "plenora-db-postgres@13.0.0: =60.1.0"]
+parents = ["arrow-array@60.1.0: ^60.1.0", "arrow-cmp@60.1.0: ^60.1.0", "arrow-data@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-core@13.1.0: =60.1.0", "plenora-database-tools-fuzz@0.0.0: =60.1.0", "plenora-db-postgres@13.1.0: =60.1.0"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -25656,7 +25656,7 @@ license = "MIT"
 features = ["default", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["arrow-buffer@60.1.0: ^1.4", "asynchronous-codec@0.7.0: ^1", "mysql_async@0.37.1: ^1.4", "mysql_common@0.37.3: ^1.0", "plenora-db-postgres@13.0.0: =1.12.1", "postgres-protocol@0.6.12: ^1.11", "postgres-types@0.2.14: ^1.11", "tiberius-ng@0.13.1: ^1.0", "tokio-postgres@0.7.18: ^1.11", "tokio-util@0.7.19: ^1.5.0", "tokio@1.53.3: ^1.2.1"]
+parents = ["arrow-buffer@60.1.0: ^1.4", "asynchronous-codec@0.7.0: ^1", "mysql_async@0.37.1: ^1.4", "mysql_common@0.37.3: ^1.0", "plenora-db-postgres@13.1.0: =1.12.1", "postgres-protocol@0.6.12: ^1.11", "postgres-types@0.2.14: ^1.11", "tiberius-ng@0.13.1: ^1.0", "tokio-postgres@0.7.18: ^1.11", "tokio-util@0.7.19: ^1.5.0", "tokio@1.53.3: ^1.2.1"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -25716,7 +25716,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "clock", "iana-time-zone", "now", "serde", "std", "winapi", "windows-link"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["arrow-array@60.1.0: ^0.4.40", "mysql_common@0.37.3: ^0.4.20", "plenora-database-engine@13.0.0: =0.4.45", "plenora-db-mysql@13.0.0: =0.4.45", "plenora-db-postgres@13.0.0: =0.4.45", "plenora-db-sqlserver@13.0.0: =0.4.45", "postgres-types@0.2.14: ^0.4.33", "tiberius-ng@0.13.1: ^0.4, ^0.4.38"]
+parents = ["arrow-array@60.1.0: ^0.4.40", "mysql_common@0.37.3: ^0.4.20", "plenora-database-engine@13.1.0: =0.4.45", "plenora-db-mysql@13.1.0: =0.4.45", "plenora-db-postgres@13.1.0: =0.4.45", "plenora-db-sqlserver@13.1.0: =0.4.45", "postgres-types@0.2.14: ^0.4.33", "tiberius-ng@0.13.1: ^0.4, ^0.4.38"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -26376,7 +26376,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "async-await", "async-await-macro", "default", "futures-io", "futures-macro", "futures-sink", "io", "memchr", "sink", "slab", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["asynchronous-codec@0.7.0: ^0.3", "js-sys@0.3.105: ^0.3.31", "mysql_async@0.37.1: ^0.3", "plenora-db-mysql@13.0.0: =0.3.34", "plenora-db-postgres@13.0.0: =0.3.34", "plenora-db-sqlserver@13.0.0: =0.3.34", "tiberius-ng@0.13.1: ^0.3", "tokio-postgres@0.7.18: ^0.3"]
+parents = ["asynchronous-codec@0.7.0: ^0.3", "js-sys@0.3.105: ^0.3.31", "mysql_async@0.37.1: ^0.3", "plenora-db-mysql@13.1.0: =0.3.34", "plenora-db-postgres@13.1.0: =0.3.34", "plenora-db-sqlserver@13.1.0: =0.3.34", "tiberius-ng@0.13.1: ^0.3", "tokio-postgres@0.7.18: ^0.3"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -26976,7 +26976,7 @@ license = "MIT OR Apache-2.0"
 features = ["chrono", "minimal-rust", "ring", "rustls", "rustls-tls", "tls12", "tokio-rustls", "webpki-roots"]
 license_allowed = true
 drivers = ["mariadb", "mysql"]
-parents = ["plenora-db-mysql@13.0.0: *"]
+parents = ["plenora-db-mysql@13.1.0: *"]
 reason = "Supporto driver mariadb, mysql; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27486,7 +27486,7 @@ license = "Apache-2.0 OR ISC OR MIT"
 features = ["aws-lc-rs", "aws_lc_rs", "log", "logging", "ring", "std", "tls12"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^0.23.14", "plenora-db-postgres@13.0.0: =0.23.46", "tokio-postgres-rustls@0.14.0: ^0.23", "tokio-rustls@0.26.5: ^0.23.27"]
+parents = ["mysql_async@0.37.1: ^0.23.14", "plenora-db-postgres@13.1.0: =0.23.46", "tokio-postgres-rustls@0.14.0: ^0.23", "tokio-rustls@0.26.5: ^0.23.27"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27651,7 +27651,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "derive", "serde_derive", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["arrow-schema@60.1.0: ^1.0", "chrono@0.4.45: ^1.0.99", "mysql_async@0.37.1: ^1", "mysql_common@0.37.3: ^1", "phf@0.13.1: ^1.0", "plenora-database-core@13.0.0: =1.0.229", "plenora-database-engine@13.0.0: =1.0.229", "plenora-database-sql@13.0.0: =1.0.229", "plenora-db-mysql@13.0.0: =1.0.229", "plenora-db-postgres@13.0.0: =1.0.229", "plenora-db-sqlserver@13.0.0: =1.0.229", "serde_json@1.0.154: ^1.0.194, ^1.0.220", "url@2.5.9: ^1.0"]
+parents = ["arrow-schema@60.1.0: ^1.0", "chrono@0.4.45: ^1.0.99", "mysql_async@0.37.1: ^1", "mysql_common@0.37.3: ^1", "phf@0.13.1: ^1.0", "plenora-database-core@13.1.0: =1.0.229", "plenora-database-engine@13.1.0: =1.0.229", "plenora-database-sql@13.1.0: =1.0.229", "plenora-db-mysql@13.1.0: =1.0.229", "plenora-db-postgres@13.1.0: =1.0.229", "plenora-db-sqlserver@13.1.0: =1.0.229", "serde_json@1.0.154: ^1.0.194, ^1.0.220", "url@2.5.9: ^1.0"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27696,7 +27696,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "float_roundtrip", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["mysql_common@0.37.3: ^1", "plenora-database-core@13.0.0: =1.0.154", "plenora-database-engine@13.0.0: =1.0.154", "plenora-database-tools-fuzz@0.0.0: =1.0.154", "plenora-db-mysql@13.0.0: =1.0.154", "plenora-db-postgres@13.0.0: =1.0.154", "plenora-db-sqlserver@13.0.0: =1.0.154", "postgres-types@0.2.14: ^1.0.144"]
+parents = ["mysql_common@0.37.3: ^1", "plenora-database-core@13.1.0: =1.0.154", "plenora-database-engine@13.1.0: =1.0.154", "plenora-database-tools-fuzz@0.0.0: =1.0.154", "plenora-db-mysql@13.1.0: =1.0.154", "plenora-db-postgres@13.1.0: =1.0.154", "plenora-db-sqlserver@13.1.0: =1.0.154", "postgres-types@0.2.14: ^1.0.144"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27741,7 +27741,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "default", "oid"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["plenora-database-core@13.0.0: =0.11.0", "plenora-database-engine@13.0.0: =0.11.0", "plenora-database-sql@13.0.0: =0.11.0", "plenora-db-mysql@13.0.0: =0.11.0", "plenora-db-postgres@13.0.0: =0.11.0", "plenora-db-sqlserver@13.0.0: =0.11.0", "postgres-protocol@0.6.12: ^0.11", "tokio-postgres-rustls@0.14.0: ^0.11"]
+parents = ["plenora-database-core@13.1.0: =0.11.0", "plenora-database-engine@13.1.0: =0.11.0", "plenora-database-sql@13.1.0: =0.11.0", "plenora-db-mysql@13.1.0: =0.11.0", "plenora-db-postgres@13.1.0: =0.11.0", "plenora-db-sqlserver@13.1.0: =0.11.0", "postgres-protocol@0.6.12: ^0.11", "tokio-postgres-rustls@0.14.0: ^0.11"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27876,7 +27876,7 @@ license = "Apache-2.0"
 features = ["std"]
 license_allowed = true
 drivers = ["sqlserver"]
-parents = ["plenora-db-sqlserver@13.0.0: =0.63.0"]
+parents = ["plenora-db-sqlserver@13.1.0: =0.63.0"]
 reason = "Supporto driver sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27981,7 +27981,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^2", "mysql_common@0.37.3: ^2", "plenora-database-core@13.0.0: =2.0.21", "tiberius-ng@0.13.1: ^2"]
+parents = ["mysql_async@0.37.1: ^2", "mysql_common@0.37.3: ^2", "plenora-database-core@13.1.0: =2.0.21", "tiberius-ng@0.13.1: ^2"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28011,7 +28011,7 @@ license = "MIT OR Apache-2.0"
 features = ["chrono", "rustls", "rustls-native-certs", "tds73", "tokio-rustls", "tokio-util"]
 license_allowed = true
 drivers = ["sqlserver"]
-parents = ["plenora-db-sqlserver@13.0.0: =0.13.1"]
+parents = ["plenora-db-sqlserver@13.1.0: =0.13.1"]
 reason = "Supporto driver sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28116,7 +28116,7 @@ license = "MIT"
 features = ["bytes", "default", "fs", "io-util", "libc", "macros", "mio", "net", "rt", "rt-multi-thread", "socket2", "sync", "time", "tokio-macros", "windows-sys"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^1.0", "plenora-database-engine@13.0.0: =1.53.3", "plenora-db-mysql@13.0.0: =1.53.3", "plenora-db-postgres@13.0.0: =1.53.3", "plenora-db-sqlserver@13.0.0: =1.53.3", "tokio-postgres-rustls@0.14.0: ^1", "tokio-postgres@0.7.18: ^1.0, ^1.27", "tokio-rustls@0.26.5: ^1.0", "tokio-util@0.7.19: ^1.0.0, ^1.47.0"]
+parents = ["mysql_async@0.37.1: ^1.0", "plenora-database-engine@13.1.0: =1.53.3", "plenora-db-mysql@13.1.0: =1.53.3", "plenora-db-postgres@13.1.0: =1.53.3", "plenora-db-sqlserver@13.1.0: =1.53.3", "tokio-postgres-rustls@0.14.0: ^1", "tokio-postgres@0.7.18: ^1.0, ^1.27", "tokio-rustls@0.26.5: ^1.0", "tokio-util@0.7.19: ^1.0.0, ^1.47.0"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28146,7 +28146,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "runtime", "with-chrono-0_4", "with-serde_json-1"]
 license_allowed = true
 drivers = ["postgres"]
-parents = ["plenora-db-postgres@13.0.0: =0.7.18", "tokio-postgres-rustls@0.14.0: ^0.7"]
+parents = ["plenora-db-postgres@13.1.0: =0.7.18", "tokio-postgres-rustls@0.14.0: ^0.7"]
 reason = "Supporto driver postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28161,7 +28161,7 @@ license = "MIT"
 features = ["default", "ring", "webpki-roots"]
 license_allowed = true
 drivers = ["postgres"]
-parents = ["plenora-db-postgres@13.0.0: =0.14.0"]
+parents = ["plenora-db-postgres@13.1.0: =0.14.0"]
 reason = "Supporto driver postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28191,7 +28191,7 @@ license = "MIT"
 features = ["codec", "compat", "default", "futures-io", "io", "libc"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^0.7.2", "plenora-db-sqlserver@13.0.0: =0.7.19", "tiberius-ng@0.13.1: ^0.7", "tokio-postgres@0.7.18: ^0.7"]
+parents = ["mysql_async@0.37.1: ^0.7.2", "plenora-db-sqlserver@13.1.0: =0.7.19", "tiberius-ng@0.13.1: ^0.7", "tokio-postgres@0.7.18: ^0.7"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28551,7 +28551,7 @@ license = "CDLA-Permissive-2.0"
 features = []
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres"]
-parents = ["mysql_async@0.37.1: ^1", "plenora-db-postgres@13.0.0: =1.0.10", "tokio-postgres-rustls@0.14.0: ^1"]
+parents = ["mysql_async@0.37.1: ^1", "plenora-db-postgres@13.1.0: =1.0.10", "tokio-postgres-rustls@0.14.0: ^1"]
 reason = "Supporto driver mariadb, mysql, postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]

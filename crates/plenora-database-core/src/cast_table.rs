@@ -890,7 +890,8 @@ const fn decimal_fits(digits: DecimalDigits, precision: u32, scale: u32) -> bool
     digits.fraction <= scale && digits.integer <= precision.saturating_sub(scale)
 }
 
-fn integer_digits(value: i128) -> u32 {
+#[must_use]
+pub fn integer_digits(value: i128) -> u32 {
     value
         .unsigned_abs()
         .checked_ilog10()

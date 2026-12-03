@@ -33,7 +33,6 @@ use plenora_database_core::arrow::RecordBatch;
 use plenora_database_core::plan::{ProviderKind, WriteMode};
 use plenora_database_core::write_keys::DUPLICATE_INPUT_KEYS;
 use plenora_database_core::{CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, Result};
-use plenora_database_sql::{Dialect, DialectCapabilities, Renderer};
 use tiberius::Query;
 
 /// La tabella temporanea delle chiavi.
@@ -68,14 +67,7 @@ fn key_columns(plan: &WritePlan) -> Result<Vec<&WriteColumnPlan>> {
         .collect()
 }
 
-const fn renderer() -> Renderer {
-    Renderer::new(
-        Dialect::SqlServer,
-        DialectCapabilities {
-            spatial_intersects: false,
-        },
-    )
-}
+use crate::types::sql_server_renderer as renderer;
 
 /// Lo SQL che crea `#plenora_keys`.
 ///

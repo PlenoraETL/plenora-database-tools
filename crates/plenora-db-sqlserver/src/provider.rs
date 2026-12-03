@@ -497,6 +497,8 @@ impl Provider for SqlServerProvider {
                     validate_prepared_budget(&prepared.budget, budget)?;
                     ensure_not_cancelled(cancellation, ErrorPhase::Write)?;
                     self.validate_source(&prepared.operation.target)?;
+                    // La validazione integrale dei batch, una volta, all'ingresso.
+                    let input = plenora_database_core::arrow_validation::validated_input(input);
                     let input_schema = input.schema();
                     if input_schema.as_ref() != prepared.input_schema.as_ref() {
                         return Err(DatabaseError::invalid_plan(

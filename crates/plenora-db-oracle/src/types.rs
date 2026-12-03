@@ -448,11 +448,4 @@ fn decimal_kind(column: &OracleColumn) -> Result<OracleColumnKind> {
     Ok(OracleColumnKind::Decimal { precision, scale })
 }
 
-fn prepare_error(category: ErrorCategory, message: &'static str) -> DatabaseError {
-    DatabaseError::new(
-        category,
-        ErrorPhase::Prepare,
-        Some(ProviderKind::Oracle),
-        message,
-    )
-}
+use crate::error::prepare_error;

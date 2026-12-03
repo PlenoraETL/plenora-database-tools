@@ -184,3 +184,23 @@ pub fn interruption_error(
 #[cfg(test)]
 #[path = "error_tests.rs"]
 mod tests;
+
+/// Un errore del provider nella fase data, attribuito al prodotto provvisorio.
+#[must_use]
+pub fn provider_error(
+    category: ErrorCategory,
+    phase: ErrorPhase,
+    message: impl Into<String>,
+) -> DatabaseError {
+    DatabaseError::new(
+        category,
+        phase,
+        Some(crate::profile::PROVISIONAL_KIND),
+        message,
+    )
+}
+
+/// Un rifiuto in fase di preparazione dei parametri.
+pub fn parameter_error(category: ErrorCategory, message: impl Into<String>) -> DatabaseError {
+    provider_error(category, ErrorPhase::Prepare, message)
+}

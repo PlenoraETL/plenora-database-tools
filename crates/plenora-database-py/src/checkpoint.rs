@@ -138,15 +138,4 @@ fn parse_provider(provider: &str) -> PyResult<ProviderKind> {
     }
 }
 
-const fn provider_name(provider: ProviderKind) -> &'static str {
-    match provider {
-        ProviderKind::Postgres => "postgres",
-        ProviderKind::Mysql => "mysql",
-        ProviderKind::Mariadb => "mariadb",
-        ProviderKind::Sqlserver => "sqlserver",
-        ProviderKind::Db2 => "db2",
-        ProviderKind::Oracle => "oracle",
-        ProviderKind::Sqlite => "sqlite",
-        ProviderKind::Duckdb => "duckdb",
-    }
-}
+use plenora_database_core::write_admission::provider_name;

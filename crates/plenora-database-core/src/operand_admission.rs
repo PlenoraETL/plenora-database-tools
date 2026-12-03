@@ -85,7 +85,8 @@ fn scaled_float_exact(exact: &ExactDecimal, precision: u32, scale: u32) -> bool 
     fits_decimal(exact, precision, scale) && integer.saturating_add(scale) <= SCALED_FLOAT_DIGITS
 }
 
-fn refusal(provider: ProviderKind, message: &'static str) -> DatabaseError {
+#[must_use]
+pub fn refusal(provider: ProviderKind, message: &'static str) -> DatabaseError {
     DatabaseError::new(
         ErrorCategory::DataMapping,
         ErrorPhase::Prepare,
@@ -231,12 +232,7 @@ fn parse_decimal(provider: ProviderKind, value: &str) -> Result<ExactDecimal> {
     ))
 }
 
-fn integer_digits(value: i128) -> u32 {
-    value
-        .unsigned_abs()
-        .checked_ilog10()
-        .map_or(0, |log| log + 1)
-}
+use crate::cast_table::integer_digits;
 
 fn fits_decimal(value: &ExactDecimal, precision: u32, scale: u32) -> bool {
     let fraction = u32::try_from(value.fraction.len()).unwrap_or(u32::MAX);

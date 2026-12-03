@@ -1333,7 +1333,8 @@ pub(crate) fn unsupported(message: impl Into<String>) -> DatabaseError {
 }
 
 #[allow(clippy::redundant_pub_crate)]
-pub(crate) fn prepare_error(category: ErrorCategory, message: impl Into<String>) -> DatabaseError {
+#[must_use]
+pub fn prepare_error(category: ErrorCategory, message: impl Into<String>) -> DatabaseError {
     DatabaseError::new(
         category,
         ErrorPhase::Prepare,

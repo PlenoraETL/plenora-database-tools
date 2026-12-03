@@ -447,16 +447,7 @@ pub fn admit(
     Ok(rewrites)
 }
 
-fn keep_interruption(error: DatabaseError, replacement: DatabaseError) -> DatabaseError {
-    if matches!(
-        error.category,
-        ErrorCategory::Cancelled | ErrorCategory::Timeout
-    ) {
-        error
-    } else {
-        replacement
-    }
-}
+use plenora_database_core::write_admission::keep_interruption;
 
 fn unproven_facts(kind: ProviderKind) -> DatabaseError {
     DatabaseError::new(

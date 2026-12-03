@@ -286,8 +286,7 @@ impl PostgresBatchStream {
                                 Ok(_) => {}
                                 Err(error) => {
                                     self.invalidate();
-                                    return Err(attribute_conversion_defect(
-                                        &self.read_diagnostics,
+                                    return Err(self.read_diagnostics.reject_conversion_defect_at(
                                         &self.columns,
                                         error,
                                         Some(row_count),
@@ -498,26 +497,6 @@ fn deadline_read_error() -> DatabaseError {
     )
 }
 
-/// Attribuisce un difetto di conversione alla riga sorgente e alla colonna del
-/// piano che il percorso ha potuto osservare.
-///
-/// L'indice del batch e l'indice di colonna sono posizioni provate dal
-/// percorso, non deduzioni: quando una delle due manca, il documento dichiara
-/// il limite invece di completarlo. Il nome della colonna arriva dal piano
-/// compilato, mai dal messaggio del server.
-fn attribute_conversion_defect(
-    diagnostics: &ReadDiagnosticsTracker,
-    columns: &[ColumnSpec],
-    error: DatabaseError,
-    row: Option<usize>,
-    column: Option<usize>,
-) -> DatabaseError {
-    let column = column
-        .and_then(|index| columns.get(index))
-        .map(|column| column.name.as_str());
-    diagnostics.reject_conversion_defect(error, row.and_then(|row| u64::try_from(row).ok()), column)
-}
-
 fn enforce_batch_limits(
     batch: &RecordBatch,
     columns: &[ColumnSpec],
@@ -559,8 +538,7 @@ fn enforce_batch_limits(
                             ErrorPhase::Read,
                         )
                         .map_err(|error| {
-                            attribute_conversion_defect(
-                                diagnostics,
+                            diagnostics.reject_conversion_defect_at(
                                 columns,
                                 error,
                                 Some(row),
@@ -579,7 +557,7 @@ fn enforce_batch_limits(
         max_wkb_cell_bytes,
         max_geometry_depth,
         |error, row, column| {
-            attribute_conversion_defect(diagnostics, columns, error, Some(row), Some(column))
+            diagnostics.reject_conversion_defect_at(columns, error, Some(row), Some(column))
         },
         |inspection, _, column| published_srid_conforms(columns, inspection, column),
     )

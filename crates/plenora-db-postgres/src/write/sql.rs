@@ -3,7 +3,7 @@ use crate::field_contract::FieldContract;
 use arrow_schema::{DataType, IntervalUnit, SchemaRef, TimeUnit};
 use plenora_database_core::plan::{ObjectRef, WriteMode, WriteOperation};
 use plenora_database_core::{DatabaseError, Result};
-use plenora_database_sql::{Dialect, DialectCapabilities, Identifier, ObjectName, Renderer};
+use plenora_database_sql::{Identifier, ObjectName, Renderer};
 
 // Keeping all statement shapes together makes placeholder ordering and field
 // indexing auditable across the supported write modes.
@@ -348,11 +348,4 @@ pub(super) fn quote_object(target: &ObjectRef) -> Result<String> {
     })
 }
 
-pub(super) const fn renderer() -> Renderer {
-    Renderer::new(
-        Dialect::Postgres,
-        DialectCapabilities {
-            spatial_intersects: true,
-        },
-    )
-}
+pub(super) use crate::field_identity::renderer;

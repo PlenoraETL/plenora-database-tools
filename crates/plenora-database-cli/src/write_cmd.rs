@@ -5,7 +5,7 @@
 
 use crate::ipc_input::IpcFileBatchStream;
 use crate::pfm::{pfm_budget, postgres_provider_for_pfm};
-use crate::{ensure_end, print_json, secret_from_env, CliError, CliResult};
+use crate::{print_json, secret_from_env, CliError, CliResult};
 use plenora_database_core::loss::MappingPolicy;
 use plenora_database_core::plan::ProviderKind;
 use plenora_database_core::plan::{ObjectRef, TransactionProfile, WriteMode, WriteOperation};
@@ -323,13 +323,6 @@ fn parse_dry_run(args: &mut impl Iterator<Item = String>) -> CliResult<DryRun> {
         rest.len()
     )
     .into())
-}
-
-/// Ensure `ensure_end` compatibility: consume l'iteratore. Definita qui per
-/// avere una firma equivalente all'attesa del dispatcher.
-#[allow(dead_code)]
-fn ensure_end_local(args: &mut impl Iterator<Item = String>) -> CliResult<()> {
-    ensure_end(args)
 }
 
 #[cfg(test)]

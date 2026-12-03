@@ -566,3 +566,17 @@ fn invalid_fixture(provider: ProviderKind) -> DatabaseError {
 #[cfg(test)]
 #[path = "write_admission_tests.rs"]
 mod tests;
+
+/// Un'interruzione (annullamento o timeout) resta tale; ogni altro errore
+/// della misura diventa `replacement`.
+#[must_use]
+pub fn keep_interruption(error: DatabaseError, replacement: DatabaseError) -> DatabaseError {
+    if matches!(
+        error.category,
+        ErrorCategory::Cancelled | ErrorCategory::Timeout
+    ) {
+        error
+    } else {
+        replacement
+    }
+}

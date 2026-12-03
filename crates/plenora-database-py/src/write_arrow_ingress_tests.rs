@@ -27,6 +27,23 @@ impl BatchStream for Input {
     }
 }
 
+/// Uno stream che dichiara di avere gia' validato i suoi batch.
+struct Trusted(Option<RecordBatch>, SchemaRef);
+impl BatchStream for Trusted {
+    fn schema(&self) -> SchemaRef {
+        self.1.clone()
+    }
+    fn next_batch<'a>(
+        &'a mut self,
+        _: &'a CancellationToken,
+    ) -> ProviderFuture<'a, Option<RecordBatch>> {
+        Box::pin(std::future::ready(Ok(self.0.take())))
+    }
+    fn validated(&self) -> bool {
+        true
+    }
+}
+
 fn assert_redacted(error: plenora_database_core::DatabaseError, phase: ErrorPhase) {
     assert_eq!(error.category, ErrorCategory::DataMapping);
     assert_eq!(error.phase, phase);
@@ -129,60 +146,16 @@ def corrupt():
                     .expect_err("callback host"),
                 ErrorPhase::Write,
             );
-            let guard = plenora_database_core::store_rewrite::RewriteGuard::validation_only(
-                ProviderKind::Postgres,
-            );
-            assert_redacted(guard.check(&batch).expect_err("rewrite"), ErrorPhase::Write);
-            let budget = plenora_database_core::resource::ResourceBudget::new(
-                plenora_database_core::resource::ResourceLimits::default(),
-            )
-            .expect("budget");
-            let mut keys = plenora_database_core::write_keys::UniqueInputKeys::new(
-                &batch.schema(),
-                &[],
-                plenora_database_core::write_keys::NullKeys::Distinct,
-            )
-            .expect("tracker");
-            assert_redacted(
-                keys.admit(&batch, &budget).expect_err("chiavi"),
-                ErrorPhase::Write,
-            );
-            assert_redacted(
-                plenora_database_engine::ValidatedWriteArray::new(array)
-                    .err()
-                    .expect("codec"),
-                ErrorPhase::Write,
-            );
-            assert_redacted(
-                plenora_database_engine::arrow_parameter_value(
-                    array,
-                    batch.schema().field(0),
-                    0,
-                    ' ',
-                )
-                .expect_err("parametro"),
-                ErrorPhase::Write,
-            );
-            assert_redacted(
-                plenora_database_engine::arrow_binary_value(array, array.data_type(), 0)
-                    .expect_err("binario"),
-                ErrorPhase::Write,
-            );
-            if kind == "binary" {
-                let binary = array
-                    .as_any()
-                    .downcast_ref::<plenora_database_core::arrow::array::BinaryArray>()
-                    .expect("binary");
-                let result = plenora_database_engine::runtime::inspect_spatial_arrays(
-                    [(0, binary)],
-                    100,
-                    1000,
-                    10,
-                    |error, _, _| error,
-                    |_, _, _| Ok(()),
-                );
-                assert_redacted(result.expect_err("helper spatial"), ErrorPhase::Write);
-            }
+            // A valle dell'ingresso nessuno rivalida: uno stream che dichiara
+            // `validated()` passa com'e' e la facciata non lo riavvolge. E' il
+            // contratto che rende unica la validazione lungo la scrittura.
+            let mut trusted =
+                validated_input(Box::new(Trusted(Some(batch.clone()), batch.schema())));
+            assert!(trusted.validated(), "l'ingresso fidato resta tale");
+            assert!(runtime
+                .block_on(trusted.next_batch(&cancellation))
+                .expect("nessuna rivalidazione a valle")
+                .is_some());
             assert_redacted(
                 runtime
                     .block_on(plenora_database_engine::public_ops::summarize_stream(

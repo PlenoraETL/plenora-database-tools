@@ -2,19 +2,48 @@
 
 Only harness identifiers and fixed diagnostics enter the machine-readable ledger.
 Raw exception messages and test payloads are deliberately never copied there.
+
+A failed stage still has to be diagnosable from CI: the ledger names the
+exception class and the harness location (`scripts/<file>.py:<line>`), and
+`write_diagnostics` saves the captured command output, redacted of
+credentials, next to the server logs.
 """
 from __future__ import annotations
 
 from contextlib import contextmanager
 from contextvars import ContextVar
 import json
+from pathlib import Path
 import re
 import subprocess
+import traceback
 
 _active = ContextVar("campaign_stage", default=None)
 _collection = ContextVar("campaign_collection", default=None)
 ERRORS = (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired)
 RUST_RESULT = re.compile(r"^test ([\w:]+) \.\.\. (ok|FAILED|ignored)\s*$", re.MULTILINE)
+HARNESS_FRAME = re.compile(r"[\\/]scripts[\\/]([\w.-]+\.py)$")
+# Credenziali e URL con password, in qualunque forma le scrivano i driver.
+SECRETS = (
+    re.compile(r"(://[^/\s:]+:)[^@\s]+(?=@)"),
+    re.compile(r"((?:password|passwd|pwd|secret|token)\s*[=:]\s*)\S+", re.IGNORECASE),
+)
+
+
+def error_location(error: BaseException) -> str:
+    """`ClassName at scripts/file.py:line`: the innermost harness frame, no message."""
+    location = ""
+    for frame in traceback.extract_tb(error.__traceback__):
+        match = HARNESS_FRAME.search(frame.filename)
+        if match:
+            location = f"scripts/{match[1]}:{frame.lineno}"
+    return type(error).__name__ + (f" at {location}" if location else "")
+
+
+def redact(text: str) -> str:
+    for pattern in SECRETS:
+        text = pattern.sub(lambda match: match[1] + "<redatto>", text)
+    return text
 
 
 def failure_message(name: str, output: str) -> str:
@@ -54,6 +83,8 @@ class Collection:
     def __init__(self, gate: str):
         self.gate = gate
         self.results: list[dict[str, str]] = []
+        # Captured output and error of each failed stage, for `write_diagnostics`.
+        self.captured: dict[tuple[str, str], tuple[str, str]] = {}
 
     @property
     def failed(self) -> bool:
@@ -100,15 +131,38 @@ class Collection:
         for name in sorted(set(expected) - seen):
             self.results.append(dict(version=version, stage=stage, test=name,
                                      outcome="blocked", message="no test result observed"))
+        if error is not None:
+            where = error_location(error)
+            self.captured[(version, stage)] = (where, redact(output))
+            message = ("timeout" if isinstance(error, subprocess.TimeoutExpired) else "stage failed")
+            message += f"; {where}; diagnostic redacted"
+        else:
+            message = ""
         self.results.append(dict(version=version, stage=stage, test=stage,
-                                 outcome="failed" if error else "passed",
-                                 message=("timeout; diagnostic redacted" if isinstance(error, subprocess.TimeoutExpired)
-                                          else "stage failed; diagnostic redacted") if error else ""))
+                                 outcome="failed" if error else "passed", message=message))
+
+    def write_diagnostics(self, directory: Path) -> list[Path]:
+        """One `<version>-<stage>.log` per failed stage: the error location and
+        the captured command output, with credentials redacted. Best effort."""
+        written = []
+        try:
+            directory.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            return written
+        for (version, stage), (where, output) in self.captured.items():
+            name = re.sub(r"[^\w.-]+", "_", f"{version}-{stage}") + ".log"
+            try:
+                (directory / name).write_text(f"{where}\n\n{output}", encoding="utf-8")
+                written.append(directory / name)
+            except OSError:
+                continue
+        return written
 
     def finish(self) -> None:
         parent = _collection.get()
         if parent is not None and parent is not self:
             parent.results.extend(self.results)
+            parent.captured.update(self.captured)
         print(json.dumps(dict(schema_version=1, gate=self.gate,
                               status="failed" if self.failed else "passed",
                               collection=self.results), sort_keys=True))

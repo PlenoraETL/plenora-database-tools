@@ -233,7 +233,9 @@ fn push_sql(sql: &mut String, args: std::fmt::Arguments<'_>) -> Result<()> {
 }
 
 /// L'esadecimale maiuscolo che `HEXTORAW` di Db2 legge.
-fn hex_upper(bytes: &[u8]) -> String {
+/// L'esadecimale maiuscolo di `bytes`, come lo leggono `HEXTORAW` e i segnaposto spatial.
+#[must_use]
+pub fn hex_upper(bytes: &[u8]) -> String {
     const HEX: &[u8; 16] = b"0123456789ABCDEF";
     let mut encoded = String::with_capacity(bytes.len().saturating_mul(2));
     for byte in bytes {

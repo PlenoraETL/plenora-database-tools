@@ -234,6 +234,8 @@ impl Provider for OracleProvider {
                 consent,
                 move |prepared, _consent| async move {
                     let pool = self.pool_for(secret)?;
+                    // La validazione integrale dei batch, una volta, all'ingresso.
+                    let input = plenora_database_core::arrow_validation::validated_input(input);
                     // La regola K: una chiave ripetuta nell'ingresso di una mode per
                     // chiavi rifiuta la scrittura prima del COMMIT.
                     let input = plenora_database_core::write_keys::guard_input_keys(

@@ -212,7 +212,8 @@ async fn check_legacy_adoption<C: tokio_postgres::GenericClient + Sync>(
     Ok(())
 }
 
-const fn renderer() -> Renderer {
+#[must_use]
+pub const fn renderer() -> Renderer {
     Renderer::new(
         Dialect::Postgres,
         DialectCapabilities {

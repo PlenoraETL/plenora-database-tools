@@ -253,6 +253,8 @@ impl PostgresProvider {
                 (state, None, None, operation.clone(), offline)
             };
             let operation = &resolved;
+            // La validazione integrale dei batch, una volta, all'ingresso.
+            let input = plenora_database_core::arrow_validation::validated_input(input);
             // La regola K come la scrittura, con i `NULL` dell'indice che prova le
             // chiavi (senza la DSN `NULLS DISTINCT`: limite di `write_keys`).
             let mut input = plenora_database_core::write_keys::guard_input_keys(
@@ -1236,6 +1238,8 @@ impl Provider for PostgresProvider {
                 consent,
                 move |prepared, consent| async move {
                     validate_prepared_budget(&prepared.budget, budget)?;
+                    // La validazione integrale dei batch, una volta, all'ingresso.
+                    let input = plenora_database_core::arrow_validation::validated_input(input);
                     let control = BudgetCancellation::new(cancellation, budget)?;
                     let target = prepared.operation.target.clone();
                     // La regola K: una chiave ripetuta nell'ingresso di una mode per

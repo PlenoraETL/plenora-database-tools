@@ -90,7 +90,7 @@ impl ToSql for VerbatimBinary {
 }
 
 /// Il tipo attraverso i domini.
-fn through_domains(target_type: &Type) -> &Type {
+pub(super) fn through_domains(target_type: &Type) -> &Type {
     let mut current = target_type;
     while let Kind::Domain(base) = current.kind() {
         current = base;

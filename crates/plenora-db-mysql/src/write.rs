@@ -1305,16 +1305,7 @@ pub(crate) async fn verify_write_session(
         .await
 }
 
-pub fn validate_batch_schema(batch: &RecordBatch, declared: &SchemaRef) -> Result<()> {
-    if batch.schema().as_ref() == declared.as_ref() {
-        Ok(())
-    } else {
-        Err(write_error(
-            ErrorCategory::InvalidPlan,
-            "schema del batch diverso dallo schema dichiarato",
-        ))
-    }
-}
+pub use plenora_database_core::write_support::validate_batch_schema;
 
 pub fn committed_outcome(
     execution_id: String,

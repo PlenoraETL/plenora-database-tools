@@ -44,6 +44,12 @@ pub struct ColumnSpec {
     pub kind: ColumnKind,
 }
 
+impl plenora_database_core::row_diagnostics::NamedColumn for ColumnSpec {
+    fn name(&self) -> &str {
+        &self.name
+    }
+}
+
 #[derive(Debug, Clone, Copy)]
 pub enum ColumnKind {
     Bool,

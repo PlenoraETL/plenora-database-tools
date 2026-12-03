@@ -193,12 +193,7 @@ pub async fn prepare(
     }
     let mut batches = VecDeque::new();
     let mut total = 0u64;
-    while let Some(batch) = plenora_database_core::arrow_validation::validated_batch(
-        input.next_batch(token),
-        ErrorPhase::Write,
-    )
-    .await?
-    {
+    while let Some(batch) = input.next_batch(token).await? {
         budget.ensure_active()?;
         crate::write::validate_batch_schema(&batch, &schema)?;
         if batch.num_rows() == 0 {

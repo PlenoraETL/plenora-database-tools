@@ -84,6 +84,12 @@ pub struct SqlServerColumnSpec {
     pub wire_encoding: SqlServerWireEncoding,
 }
 
+impl plenora_database_core::row_diagnostics::NamedColumn for SqlServerColumnSpec {
+    fn name(&self) -> &str {
+        &self.name
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct SqlServerReadPlan {
     pub columns: Vec<SqlServerColumnSpec>,
@@ -338,7 +344,8 @@ impl SqlServerReadPlan {
     }
 }
 
-const fn sql_server_renderer() -> Renderer {
+#[must_use]
+pub const fn sql_server_renderer() -> Renderer {
     Renderer::new(
         Dialect::SqlServer,
         DialectCapabilities {

@@ -86,6 +86,16 @@ pub trait BatchStream: Send {
     fn row_diagnostics_policy(&self) -> crate::row_diagnostics::RowDiagnosticsPolicy {
         crate::row_diagnostics::RowDiagnosticsPolicy::default()
     }
+
+    /// `true` se ogni batch prodotto ha gia' passato
+    /// [`crate::arrow_validation::validate_batch`]: lo dichiara chi valida
+    /// all'ingresso (host IPC, binding Python, [`crate::arrow_validation::validated_input`])
+    /// e lo propagano gli stream che incapsulano un ingresso validato. La
+    /// facciata di scrittura dei provider avvolge solo gli stream che non lo
+    /// dichiarano: un batch si valida una volta sola lungo il percorso.
+    fn validated(&self) -> bool {
+        false
+    }
 }
 
 /// Valore bindato.

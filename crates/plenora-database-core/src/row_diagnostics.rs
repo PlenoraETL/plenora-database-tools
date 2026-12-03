@@ -971,6 +971,12 @@ impl Default for ReadDiagnosticsPolicy {
     }
 }
 
+/// Una colonna letta, per nome: cio' che la diagnostica di lettura cita.
+pub trait NamedColumn {
+    /// Il nome della colonna come lo vede il consumer.
+    fn name(&self) -> &str;
+}
+
 /// Contabilità row-scoped di una lettura a batch.
 ///
 /// Il tracker conosce soltanto quante righe sono già state consegnate al
@@ -1095,6 +1101,22 @@ impl ReadDiagnosticsTracker {
         };
         report.validate()?;
         Ok(report)
+    }
+
+    /// [`Self::reject_conversion_defect`] con la riga e la colonna per indice:
+    /// la colonna si cita per nome, se l'indice e' nello schema.
+    #[must_use]
+    pub fn reject_conversion_defect_at<C: NamedColumn>(
+        &self,
+        columns: &[C],
+        error: DatabaseError,
+        row: Option<usize>,
+        column: Option<usize>,
+    ) -> DatabaseError {
+        let column = column
+            .and_then(|index| columns.get(index))
+            .map(NamedColumn::name);
+        self.reject_conversion_defect(error, row.and_then(|row| u64::try_from(row).ok()), column)
     }
 
     /// Chiude un difetto di conversione osservato mentre il batch è in

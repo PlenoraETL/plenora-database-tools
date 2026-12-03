@@ -377,8 +377,7 @@ fn a_read_conversion_defect_publishes_the_absolute_source_index() {
         .expect("primo batch pubblicato");
     let columns = [spatial_column("shape"), spatial_column("footprint")];
 
-    let error = attribute_conversion_defect(
-        &tracker,
+    let error = tracker.reject_conversion_defect_at(
         &columns,
         read_error(
             ErrorCategory::DataMapping,
@@ -424,8 +423,7 @@ fn unattributable_read_failures_never_invent_provenance() {
     let tracker = ReadDiagnosticsTracker::new(ReadDiagnosticsPolicy::default()).expect("tracker");
     let columns = [spatial_column("shape")];
 
-    let error = attribute_conversion_defect(
-        &tracker,
+    let error = tracker.reject_conversion_defect_at(
         &columns,
         read_error(ErrorCategory::DataMapping, ErrorPhase::Read, "difetto"),
         Some(3),
@@ -435,8 +433,7 @@ fn unattributable_read_failures_never_invent_provenance() {
     assert_eq!(report.examples[0].source_index, 3);
     assert!(report.examples[0].column.is_none());
 
-    let unknown_row = attribute_conversion_defect(
-        &tracker,
+    let unknown_row = tracker.reject_conversion_defect_at(
         &columns,
         read_error(ErrorCategory::DataMapping, ErrorPhase::Read, "difetto"),
         None,
@@ -449,8 +446,7 @@ fn unattributable_read_failures_never_invent_provenance() {
     );
     assert!(report.examples.is_empty(), "nessun indice inventato");
 
-    let budget = attribute_conversion_defect(
-        &tracker,
+    let budget = tracker.reject_conversion_defect_at(
         &columns,
         DatabaseError::resource_limit("budget MySQL esaurito"),
         Some(3),

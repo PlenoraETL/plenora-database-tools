@@ -189,10 +189,10 @@ def campaign(
     started_at = preflight()
 
     started: list[str] = []
+    collection = Collection("fixture-campaign")
     try:
         # L'avvio sta dentro il tentativo: se il secondo compose fallisce, il
         # primo e gia acceso e va spento.
-        collection = Collection("fixture-campaign")
         with collection.stage("fixtures", "startup"):
             start_fixtures(compose_files, started)
         with collection.stage("fixtures", "measurement"):
@@ -208,6 +208,9 @@ def campaign(
     except BaseException:
         if diagnostics_directory is not None:
             diagnostics(diagnostics_directory, started)
+            # La causa: classe e posizione dell'eccezione, e l'output catturato
+            # (redatto), accanto ai log dei server.
+            collection.write_diagnostics(diagnostics_directory)
         if not keep_fixtures:
             for failure in stop_fixtures(started):
                 print(f"pulizia incompleta: {failure}", file=sys.stderr)

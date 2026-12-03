@@ -404,8 +404,7 @@ impl SqlServerBatchStream {
             buffer
                 .append(row, index, self.budget.limits().cell_bytes)
                 .map_err(|error| {
-                    attribute_conversion_defect(
-                        &self.read_diagnostics,
+                    self.read_diagnostics.reject_conversion_defect_at(
                         &self.columns,
                         error,
                         Some(row_count),
@@ -545,26 +544,6 @@ fn reserve_batch(
     ReadBatchReservation::acquire(budget, batch_rows, None, has_spatial)
 }
 
-/// Attribuisce un difetto di conversione alla riga sorgente e alla colonna del
-/// piano che il percorso ha potuto osservare.
-///
-/// L'indice del batch e l'indice di colonna sono posizioni provate dal
-/// percorso, non deduzioni: quando una delle due manca, il documento dichiara
-/// il limite invece di completarlo. Il nome della colonna arriva dal piano
-/// compilato, mai dal messaggio del server.
-fn attribute_conversion_defect(
-    diagnostics: &ReadDiagnosticsTracker,
-    columns: &[crate::SqlServerColumnSpec],
-    error: DatabaseError,
-    row: Option<usize>,
-    column: Option<usize>,
-) -> DatabaseError {
-    let column = column
-        .and_then(|index| columns.get(index))
-        .map(|column| column.name.as_str());
-    diagnostics.reject_conversion_defect(error, row.and_then(|row| u64::try_from(row).ok()), column)
-}
-
 fn validate_spatial_batch(
     batch: &RecordBatch,
     columns: &[crate::SqlServerColumnSpec],
@@ -597,7 +576,7 @@ fn validate_spatial_batch(
         cell_limit,
         nesting_depth,
         |error, row, column| {
-            attribute_conversion_defect(diagnostics, columns, error, Some(row), Some(column))
+            diagnostics.reject_conversion_defect_at(columns, error, Some(row), Some(column))
         },
         |_, _, _| Ok(()),
     )

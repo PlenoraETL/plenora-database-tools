@@ -1,5 +1,43 @@
 # Changelog
 
+## 13.1.0 — Non rilasciata
+
+- Lotto libreria, prima parte (raccolta in C:/pg/piani/db-raccolta-libreria-03-12.md):
+  - **Verifica unica dei batch Arrow.** Un batch di scrittura si valida per
+    intero una volta sola, all'ingresso della facciata `write` di ogni
+    provider (`arrow_validation::validated_input`, idempotente: gli stream che
+    dichiarano `BatchStream::validated`, come l'host IPC, il binding Python e
+    il runtime, non si riavvolgono). Spariscono le rivalidazioni a valle: negli
+    stream di guardia (`RewriteStream`, `UniqueKeyStream`), in
+    `RewriteGuard::check` e `UniqueInputKeys::admit`, nei cicli dei provider e
+    nei percorsi diagnostici, in `ValidatedWriteArray::new` e nell'ispezione
+    EWKB. Prima erano da cinque a sette per batch, piu' una per colonna. Il
+    controllo d'uscita per consumer (CLI, Python, runtime) resta uno.
+    `RewriteGuard::validation_only` e' ora una guardia vuota. Il rifiuto di
+    uno schema diverso da quello dichiarato ha una sola casa
+    (`write_support::validate_batch_schema`): fase `write`, stesso messaggio
+    per ogni provider, senza l'attribuzione al provider.
+  - **Una casa per ogni corpo doppio.** In core `write_support`
+    (`create_table_sql` con il tratto `DdlColumn`, `target_has_unique_key`,
+    `geometry_type_is_writable`, `mutation_kind`, `committed_outcome`),
+    `write_admission::keep_interruption`, `portable::hex_upper`,
+    `ReadDiagnosticsTracker::reject_conversion_defect_at` con il tratto
+    `NamedColumn`; nei provider gli errori di preparazione e di provider in
+    `error.rs` (MySQL, Oracle), il renderer una volta (PostgreSQL, SQL Server),
+    `through_domains` una volta; `provider_name` quella di core in CLI e
+    binding. Tolte le copie morte (`parameter_error` in MySQL, `prepare_error`
+    in SQL Server, `ensure_end_local` nella CLI).
+  - **Testkit fuori dal prodotto.** `plenora-database-testkit` e' una
+    dev-dependency dei cinque provider: i suoi soli usi nel prodotto stanno
+    sotto `cfg(test)`.
+  - **La campagna SDK dice la causa.** Uno stage fallito registra classe e
+    posizione dell'eccezione nel verdetto (`RuntimeError at scripts/...:riga`)
+    e salva l'output catturato, con le credenziali redatte, nella cartella di
+    diagnostica caricata dall'artifact.
+  - Dichiarati e non corretti in questo lotto: le riletture del catalogo per
+    sessione (decisioni di correttezza sul DDL concorrente) e i classificatori
+    degli errori per provider (semantica pubblica provata dalle sonde live).
+
 ## 13.0.0 — 2026-12-02
 
 - Processo di famiglia: un solo comando di qualifica

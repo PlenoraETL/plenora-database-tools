@@ -693,19 +693,7 @@ fn canonical_operation_arguments(
     Ok(arguments)
 }
 
-/// Il nome con cui la riga di comando nomina il provider.
-const fn provider_name(kind: ProviderKind) -> &'static str {
-    match kind {
-        ProviderKind::Postgres => "postgres",
-        ProviderKind::Mysql => "mysql",
-        ProviderKind::Mariadb => "mariadb",
-        ProviderKind::Sqlserver => "sqlserver",
-        ProviderKind::Oracle => "oracle",
-        ProviderKind::Db2 => "db2",
-        ProviderKind::Sqlite => "sqlite",
-        ProviderKind::Duckdb => "duckdb",
-    }
-}
+use plenora_database_core::write_admission::provider_name;
 
 async fn canonical_test_connection(args: &mut impl Iterator<Item = String>) -> CliResult<()> {
     let target: TargetRequest = canonical_request(args)?;

@@ -18,6 +18,9 @@ use plenora_database_core::provider::{BatchStream, ParameterValue, PreparedWrite
 use plenora_database_core::resource::{ResourceBudget, ResourceKind};
 use plenora_database_core::store_rewrite::{ColumnRewrites, RewriteGuard};
 use plenora_database_core::transaction::{CommitOutcome, Statement, TransactionScope};
+use plenora_database_core::write_support::{
+    create_table_sql, geometry_type_is_writable, target_has_unique_key, DdlColumn,
+};
 use plenora_database_core::{
     CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result,
     RetryDisposition,
@@ -249,8 +252,14 @@ impl OracleWritePlan {
         if matches!(
             self.mode,
             WriteMode::Update | WriteMode::Upsert | WriteMode::DeleteByKeys
-        ) && !target_has_unique_key(target, &self.keys, &self.columns)
-        {
+        ) && !target_has_unique_key(
+            target
+                .indexes
+                .iter()
+                .map(|index| (index.unique, index.columns.as_slice())),
+            &self.keys,
+            &self.columns,
+        ) {
             // La regola K (`plenora_database_core::write_keys`), con la
             // categoria di SQL Server e degli altri provider (`schema`; fino
             // al 25/10 qui era `unsupported`).
@@ -513,14 +522,23 @@ impl OracleWritePlan {
         ))
         .with_params(row.to_vec()))
     }
+}
 
-    const fn mutation_kind(&self) -> &'static str {
-        match self.mode {
-            WriteMode::Update => "updated",
-            WriteMode::DeleteByKeys => "deleted",
-            WriteMode::Append | WriteMode::Create | WriteMode::Replace => "inserted",
-            WriteMode::Upsert | WriteMode::TruncateInsert => "mixed",
-        }
+impl DdlColumn for WriteColumn {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn quoted(&self) -> &str {
+        &self.quoted
+    }
+
+    fn native_type(&self) -> Result<String> {
+        Self::native_type(self)
+    }
+
+    fn nullable(&self) -> bool {
+        self.nullable
     }
 }
 
@@ -1029,12 +1047,7 @@ async fn execute_input(
     }
     let mut received = 0_u64;
     let mut affected = 0_u64;
-    while let Some(batch) = plenora_database_core::arrow_validation::validated_batch(
-        input.next_batch(cancellation),
-        plenora_database_core::ErrorPhase::Write,
-    )
-    .await?
-    {
+    while let Some(batch) = input.next_batch(cancellation).await? {
         validate_batch_schema(&batch, schema)?;
         let rows = u64::try_from(batch.num_rows()).unwrap_or(u64::MAX);
         let bytes = u64::try_from(batch.get_array_memory_size()).unwrap_or(u64::MAX);
@@ -1236,16 +1249,7 @@ impl OracleWritePlan {
     }
 }
 
-fn validate_batch_schema(batch: &RecordBatch, declared: &SchemaRef) -> Result<()> {
-    if batch.schema().as_ref() == declared.as_ref() {
-        Ok(())
-    } else {
-        Err(write_error(
-            ErrorCategory::InvalidPlan,
-            "schema del batch diverso dallo schema dichiarato",
-        ))
-    }
-}
+pub use plenora_database_core::write_support::validate_batch_schema;
 
 fn batch_values(batch: &RecordBatch, plan: &OracleWritePlan) -> Result<Vec<Vec<ParameterValue>>> {
     let columns = batch
@@ -1568,47 +1572,6 @@ fn compile_spatial_column(
     })
 }
 
-fn geometry_type_is_writable(value: &str) -> bool {
-    [
-        "Point",
-        "LineString",
-        "Polygon",
-        "MultiPoint",
-        "MultiLineString",
-        "MultiPolygon",
-        "GeometryCollection",
-    ]
-    .iter()
-    .any(|candidate| candidate.eq_ignore_ascii_case(value))
-}
-
-fn create_table_sql(target: &str, columns: &[WriteColumn], keys: &[usize]) -> Result<String> {
-    let mut definitions = columns
-        .iter()
-        .map(|column| {
-            Ok(format!(
-                "{} {}{}",
-                column.quoted,
-                column.native_type()?,
-                if column.nullable { "" } else { " NOT NULL" }
-            ))
-        })
-        .collect::<Result<Vec<_>>>()?;
-    if !keys.is_empty() {
-        definitions.push(format!(
-            "PRIMARY KEY ({})",
-            keys.iter()
-                .map(|index| columns[*index].quoted.as_str())
-                .collect::<Vec<_>>()
-                .join(", ")
-        ));
-    }
-    Ok(format!(
-        "CREATE TABLE {target} ({})",
-        definitions.join(", ")
-    ))
-}
-
 fn native_type(data_type: &DataType) -> Result<String> {
     match data_type {
         DataType::Boolean => Ok("BOOLEAN".to_owned()),
@@ -1672,26 +1635,6 @@ fn native_type_matches(column: &WriteColumn, server: &crate::OracleColumn) -> bo
         }
         _ => false,
     }
-}
-
-fn target_has_unique_key(
-    target: &OracleObjectDescription,
-    keys: &[usize],
-    columns: &[WriteColumn],
-) -> bool {
-    let expected = keys
-        .iter()
-        .map(|index| columns[*index].name.as_str())
-        .collect::<BTreeSet<_>>();
-    target.indexes.iter().any(|index| {
-        index.unique
-            && index
-                .columns
-                .iter()
-                .map(String::as_str)
-                .collect::<BTreeSet<_>>()
-                == expected
-    })
 }
 
 fn spatial_index_name(table: &str, column: &str) -> String {
@@ -1767,36 +1710,13 @@ fn committed_outcome(
     received: u64,
     affected: u64,
 ) -> Result<WriteOutcome> {
-    let skipped = received.saturating_sub(affected.min(received));
-    let (confirmed, inserted, updated, deleted) = match plan.mutation_kind() {
-        // Replace svuota il target con un DELETE le cui righe non sono
-        // dell'ingresso: il conteggio delle cancellate non si pubblica, come
-        // su SQL Server, PostgreSQL e MySQL. Fino al 25/10 era `Some(0)`.
-        "inserted" if plan.mode == WriteMode::Replace => (received, Some(received), Some(0), None),
-        "inserted" => (received, Some(received), Some(0), Some(0)),
-        "updated" => (affected, Some(0), Some(affected), Some(0)),
-        "deleted" => (affected, Some(0), Some(0), Some(affected)),
-        _ => (received, None, None, None),
-    };
-    let outcome = WriteOutcome {
-        schema_version: 2,
-        loss_report: None,
-        status: WriteStatus::Committed,
+    plenora_database_core::write_support::committed_outcome(
+        ProviderKind::Oracle,
+        plan.mode,
         execution_id,
-        provider: ProviderKind::Oracle,
-        rows: RowCounts {
-            received,
-            confirmed,
-            inserted,
-            updated,
-            deleted,
-            failed: 0,
-            skipped,
-        },
-        recovery: None,
-    };
-    outcome.validate()?;
-    Ok(outcome)
+        received,
+        affected,
+    )
 }
 
 const fn renderer() -> Renderer {
@@ -1808,14 +1728,7 @@ const fn renderer() -> Renderer {
     )
 }
 
-fn prepare_error(category: ErrorCategory, message: impl Into<String>) -> DatabaseError {
-    DatabaseError::new(
-        category,
-        ErrorPhase::Prepare,
-        Some(ProviderKind::Oracle),
-        message,
-    )
-}
+use crate::error::prepare_error;
 
 fn write_error(category: ErrorCategory, message: &'static str) -> DatabaseError {
     DatabaseError::new(

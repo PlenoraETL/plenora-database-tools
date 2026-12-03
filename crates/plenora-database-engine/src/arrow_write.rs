@@ -9,17 +9,18 @@ use plenora_database_core::arrow::schema::{DataType, Field, TimeUnit};
 use plenora_database_core::provider::ParameterValue;
 use plenora_database_core::{DatabaseError, ErrorCategory, ErrorPhase, Result};
 
-/// Prova di validazione completa conservata durante la conversione delle righe.
-/// Il riferimento impedisce di sostituire l'array fra controllo e lettura.
+/// Una colonna di un batch validato all'ingresso, letta per riga.
+///
+/// Il controllo dell'indice resta qui; il riferimento impedisce di sostituire
+/// l'array fra la validazione dell'ingresso e la lettura.
 pub struct ValidatedWriteArray<'a>(&'a dyn Array);
 
 impl<'a> ValidatedWriteArray<'a> {
-    /// Valida una volta l'array originale, anche per conversioni di molte righe.
+    /// L'array di un batch gia' validato dalla facciata di scrittura.
     ///
     /// # Errors
-    /// `data_mapping/write` per buffer o figli malformati.
+    /// Nessuno: la firma resta `Result` per i chiamanti che raccolgono colonne.
     pub fn new(array: &'a dyn Array) -> Result<Self> {
-        plenora_database_core::arrow_validation::validate_array(array, ErrorPhase::Write)?;
         Ok(Self(array))
     }
 

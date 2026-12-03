@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.campaign_collection import Collection, collect_all, complete_command, failure_message, observe
+from scripts.campaign_collection import Collection, collect_all, complete_command, failure_message, observe, redact
 from scripts import check_mysql_matrix as matrix, check_mysql_reference as reference
 
 
@@ -37,6 +37,29 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual({r["test"]: r["outcome"] for r in rows if r["test"] != "live"},
                          dict(a="passed", b="failed", c="blocked", d="blocked", e="passed", later="passed"))
         self.assertNotIn("secret", output.getvalue())
+
+    def test_failed_stage_names_the_exception_and_its_harness_location(self):
+        collection = Collection("test")
+        with collection.stage("fixtures", "measurement"):
+            observe("comando: mysql --user=root --password=secret\nERROR 2002: Can't connect\n")
+            raise RuntimeError("comando fallito: mysql://root:secret@db")
+        row = next(r for r in collection.results if r["test"] == "measurement")
+        self.assertEqual(row["outcome"], "failed")
+        self.assertIn("RuntimeError at scripts/test_campaign_collection.py:", row["message"])
+        self.assertIn("diagnostic redacted", row["message"])
+        self.assertNotIn("secret", row["message"])
+        with tempfile.TemporaryDirectory() as directory:
+            written = collection.write_diagnostics(Path(directory))
+            self.assertEqual([p.name for p in written], ["fixtures-measurement.log"])
+            text = written[0].read_text(encoding="utf-8")
+            self.assertIn("RuntimeError at scripts/", text)
+            self.assertIn("ERROR 2002: Can't connect", text)
+            self.assertNotIn("secret", text)
+            self.assertIn("--password=<redatto>", text)
+
+    def test_redaction_keeps_the_shape_and_hides_every_credential(self):
+        text = redact("mysql://root:pw@db/x PASSWORD=abc token: t1 pwd = zz")
+        self.assertEqual(text, "mysql://root:<redatto>@db/x PASSWORD=<redatto> token: <redatto> pwd = <redatto>")
 
     def test_nested_results_reach_the_final_ledger(self):
         parent = Collection("parent")

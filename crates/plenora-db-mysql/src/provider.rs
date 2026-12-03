@@ -590,6 +590,8 @@ impl Provider for MysqlProvider {
                 prepared,
                 consent,
                 move |prepared, consent| async move {
+                    // La validazione integrale dei batch, una volta, all'ingresso.
+                    let input = plenora_database_core::arrow_validation::validated_input(input);
                     // Bordo: l'esito della scrittura porta l'attribuzione del
                     // profilo, sia quando riesce sia quando fallisce. Un outcome
                     // committato che dichiarasse il prodotto sbagliato sarebbe una
@@ -1861,12 +1863,7 @@ async fn write_input_batches(
     let product = session.profile().product();
     let mut progress = WriteProgress::default();
     loop {
-        let batch = match plenora_database_core::arrow_validation::validated_batch(
-            input.next_batch(cancellation),
-            plenora_database_core::ErrorPhase::Write,
-        )
-        .await
-        {
+        let batch = match input.next_batch(cancellation).await {
             Ok(Some(batch)) => batch,
             Ok(None) => break,
             Err(mut error) => {
@@ -2145,18 +2142,7 @@ fn unsupported(message: impl Into<String>) -> DatabaseError {
     provider_error(ErrorCategory::Unsupported, ErrorPhase::Prepare, message)
 }
 
-fn provider_error(
-    category: ErrorCategory,
-    phase: ErrorPhase,
-    message: impl Into<String>,
-) -> DatabaseError {
-    DatabaseError::new(
-        category,
-        phase,
-        Some(crate::profile::PROVISIONAL_KIND),
-        message,
-    )
-}
+use crate::error::provider_error;
 
 fn lock_recover<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
     mutex.lock().unwrap_or_else(PoisonError::into_inner)

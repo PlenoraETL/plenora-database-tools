@@ -220,14 +220,7 @@ fn temporal_value(value: &ParameterValue, kind: ProviderKind) -> Result<Value> {
     }
 }
 
-fn parameter_error(category: ErrorCategory, message: impl Into<String>) -> DatabaseError {
-    DatabaseError::new(
-        category,
-        ErrorPhase::Prepare,
-        Some(crate::profile::PROVISIONAL_KIND),
-        message,
-    )
-}
+use crate::error::parameter_error;
 
 #[cfg(test)]
 #[path = "parameter_tests.rs"]

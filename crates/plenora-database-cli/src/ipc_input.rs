@@ -965,6 +965,11 @@ impl BatchStream for IpcFileBatchStream {
     fn declared_input_rows(&self) -> Option<u64> {
         Some(self.declared_rows)
     }
+
+    /// Ogni batch passa da `validate_batch` nel lettore IPC (`ipc_batches`).
+    fn validated(&self) -> bool {
+        true
+    }
 }
 
 #[cfg(test)]

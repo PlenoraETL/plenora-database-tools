@@ -1,4 +1,13 @@
-//! Validazione integrale al confine, prima di leggere o esportare gli array.
+//! Validazione integrale al confine, una volta per batch.
+//!
+//! In ingresso la facciata di scrittura di ogni provider avvolge lo stream con
+//! [`validated_input`]; gli stream che dichiarano [`BatchStream::validated`]
+//! (host IPC, binding Python, un ingresso gia' avvolto) non si riavvolgono, e
+//! nessun passo a valle (stream di guardia, cicli dei provider, conversione
+//! delle colonne) rivalida. In uscita ogni consumer valida una volta i batch
+//! che esporta ([`validated_batch`]).
+//!
+//! [`BatchStream::validated`]: crate::provider::BatchStream::validated
 
 use crate::arrow::{array::Array, RecordBatch};
 use crate::provider::ProviderFuture;
@@ -69,6 +78,10 @@ impl crate::provider::BatchStream for ValidatedInput {
         self.0.row_diagnostics_policy()
     }
 
+    fn validated(&self) -> bool {
+        true
+    }
+
     fn next_batch<'a>(
         &'a mut self,
         cancellation: &'a crate::CancellationToken,
@@ -80,10 +93,16 @@ impl crate::provider::BatchStream for ValidatedInput {
     }
 }
 
-/// Protegge lo stream dell'host anche quando il provider e applicativo.
+/// L'ingresso di una scrittura con la validazione integrale, una volta: uno
+/// stream che la dichiara gia' ([`crate::provider::BatchStream::validated`])
+/// torna com'e'.
 #[must_use]
 pub fn validated_input(
     input: Box<dyn crate::provider::BatchStream>,
 ) -> Box<dyn crate::provider::BatchStream> {
-    Box::new(ValidatedInput(input))
+    if input.validated() {
+        input
+    } else {
+        Box::new(ValidatedInput(input))
+    }
 }

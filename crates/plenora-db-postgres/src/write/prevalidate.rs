@@ -4,7 +4,7 @@ use arrow_array::RecordBatch;
 use arrow_schema::SchemaRef;
 use plenora_database_core::provider::{BatchStream, ProviderFuture};
 use plenora_database_core::resource::{ResourceBudget, ResourceKind, ResourceLease};
-use plenora_database_core::{CancellationToken, ErrorPhase, Result};
+use plenora_database_core::{CancellationToken, Result};
 use std::collections::VecDeque;
 
 struct Buffered {
@@ -61,12 +61,7 @@ pub(super) async fn input<'a>(
     let mut components = 0_u64;
     loop {
         budget.ensure_active()?;
-        let Some(batch) = plenora_database_core::arrow_validation::validated_batch(
-            source.next_batch(cancellation),
-            ErrorPhase::Validate,
-        )
-        .await?
-        else {
+        let Some(batch) = source.next_batch(cancellation).await? else {
             break;
         };
         validate_batch_schema(&batch, &schema)?;

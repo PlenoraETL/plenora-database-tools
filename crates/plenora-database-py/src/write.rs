@@ -67,6 +67,11 @@ impl BatchStream for VecBatchStream {
     fn declared_input_rows(&self) -> Option<u64> {
         Some(self.declared_rows)
     }
+
+    /// I batch IPC sono validati in fase `Prepare` quando si decodificano.
+    fn validated(&self) -> bool {
+        true
+    }
 }
 
 // ------------------------------ Mode / profile parse -------------------

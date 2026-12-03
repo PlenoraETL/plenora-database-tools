@@ -37,8 +37,7 @@ fn a_read_conversion_defect_publishes_the_absolute_source_index() {
     tracker.publish_batch(4_096).expect("batch pubblicato");
     let columns = [column("parcel_id"), column("shape")];
 
-    let error = attribute_conversion_defect(
-        &tracker,
+    let error = tracker.reject_conversion_defect_at(
         &columns,
         read_mapping_error("valore PostgreSQL non rappresentabile"),
         Some(903),
@@ -80,13 +79,8 @@ fn unattributable_read_failures_never_invent_provenance() {
     let tracker = ReadDiagnosticsTracker::default();
     let columns = [column("shape")];
 
-    let unknown_row = attribute_conversion_defect(
-        &tracker,
-        &columns,
-        read_mapping_error("difetto"),
-        None,
-        Some(0),
-    );
+    let unknown_row =
+        tracker.reject_conversion_defect_at(&columns, read_mapping_error("difetto"), None, Some(0));
     let report = unknown_row
         .row_diagnostics()
         .expect("diagnostica PostgreSQL");
@@ -97,8 +91,7 @@ fn unattributable_read_failures_never_invent_provenance() {
     );
     assert!(report.examples.is_empty());
 
-    let missing_column = attribute_conversion_defect(
-        &tracker,
+    let missing_column = tracker.reject_conversion_defect_at(
         &columns,
         read_mapping_error("difetto"),
         Some(2),
@@ -110,8 +103,7 @@ fn unattributable_read_failures_never_invent_provenance() {
     assert_eq!(report.examples[0].source_index, 2);
     assert!(report.examples[0].column.is_none());
 
-    let budget = attribute_conversion_defect(
-        &tracker,
+    let budget = tracker.reject_conversion_defect_at(
         &columns,
         DatabaseError::resource_limit("budget PostgreSQL esaurito"),
         Some(2),

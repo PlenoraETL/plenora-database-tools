@@ -8,7 +8,7 @@ use crate::session::{build_provider, Session};
 use crate::session_family::{DatabaseSession, Endpoint, ProviderBuilder};
 use crate::{AsyncDatabaseSession, AsyncSession};
 use plenora_database_core::capabilities::ProviderCapabilities;
-use plenora_database_core::plan::{ObjectRef, ProviderKind};
+use plenora_database_core::plan::ObjectRef;
 use plenora_database_core::provider::{Provider, SecretString};
 use plenora_database_core::CancellationToken;
 #[cfg(not(feature = "db2"))]
@@ -408,18 +408,7 @@ pub fn create_async_engine<'py>(
     })
 }
 
-const fn provider_kind_name(kind: ProviderKind) -> &'static str {
-    match kind {
-        ProviderKind::Postgres => "postgres",
-        ProviderKind::Mysql => "mysql",
-        ProviderKind::Mariadb => "mariadb",
-        ProviderKind::Sqlserver => "sqlserver",
-        ProviderKind::Oracle => "oracle",
-        ProviderKind::Db2 => "db2",
-        ProviderKind::Sqlite => "sqlite",
-        ProviderKind::Duckdb => "duckdb",
-    }
-}
+use plenora_database_core::write_admission::provider_name as provider_kind_name;
 
 async fn qualify_family_engine(
     endpoint: Endpoint,
@@ -759,7 +748,7 @@ macro_rules! db2_engine_unavailable {
         ) -> PyResult<$return_type> {
             let _ = (host, database, user, password, port, tls_ca_path, tls_mode);
             Err(to_py_err(DatabaseError::unsupported(
-                ProviderKind::Db2,
+                plenora_database_core::plan::ProviderKind::Db2,
                 ErrorPhase::Prepare,
                 "supporto Db2 non incluso in questo wheel; usa un artefatto costruito con la feature 'db2'",
             )))

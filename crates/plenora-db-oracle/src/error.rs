@@ -281,3 +281,14 @@ pub fn interruption_error(cancellation: &CancellationToken, phase: ErrorPhase) -
         diagnostics: None,
     }
 }
+
+/// Un rifiuto in fase di preparazione, attribuito a Oracle.
+#[must_use]
+pub fn prepare_error(category: ErrorCategory, message: impl Into<String>) -> DatabaseError {
+    DatabaseError::new(
+        category,
+        ErrorPhase::Prepare,
+        Some(ProviderKind::Oracle),
+        message,
+    )
+}

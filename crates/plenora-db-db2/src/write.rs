@@ -20,6 +20,9 @@ use plenora_database_core::store_rewrite::{ColumnRewrites, RewriteGuard};
 use plenora_database_core::transaction::{
     CommitOutcome, Statement, TransactionOptions, TransactionScope,
 };
+use plenora_database_core::write_support::{
+    create_table_sql, geometry_type_is_writable, target_has_unique_key, DdlColumn,
+};
 use plenora_database_core::{
     CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result,
     RetryDisposition,
@@ -337,8 +340,14 @@ impl Db2WritePlan {
         if matches!(
             self.mode,
             WriteMode::Update | WriteMode::Upsert | WriteMode::DeleteByKeys
-        ) && !target_has_unique_key(target, &self.keys, &self.columns)
-        {
+        ) && !target_has_unique_key(
+            target
+                .indexes
+                .iter()
+                .map(|index| (index.unique, index.columns.as_slice())),
+            &self.keys,
+            &self.columns,
+        ) {
             // La regola K (`plenora_database_core::write_keys`), con la
             // categoria di SQL Server e degli altri provider (`schema`; fino
             // al 25/10 qui era `unsupported`).
@@ -589,14 +598,23 @@ impl Db2WritePlan {
             .collect::<Result<Vec<_>>>()?
             .join(" AND "))
     }
+}
 
-    const fn mutation_columns(&self) -> &'static str {
-        match self.mode {
-            WriteMode::Update => "updated",
-            WriteMode::DeleteByKeys => "deleted",
-            WriteMode::Append | WriteMode::Create | WriteMode::Replace => "inserted",
-            WriteMode::Upsert | WriteMode::TruncateInsert => "mixed",
-        }
+impl DdlColumn for WriteColumn {
+    fn name(&self) -> &str {
+        &self.name
+    }
+
+    fn quoted(&self) -> &str {
+        &self.quoted
+    }
+
+    fn native_type(&self) -> Result<String> {
+        Self::native_type(self)
+    }
+
+    fn nullable(&self) -> bool {
+        self.nullable
     }
 }
 
@@ -958,12 +976,7 @@ async fn execute_input(
     }
     let mut received = 0_u64;
     let mut affected = 0_u64;
-    while let Some(batch) = plenora_database_core::arrow_validation::validated_batch(
-        input.next_batch(cancellation),
-        plenora_database_core::ErrorPhase::Write,
-    )
-    .await?
-    {
+    while let Some(batch) = input.next_batch(cancellation).await? {
         validate_batch_schema(&batch, input_schema)?;
         let rows = u64::try_from(batch.num_rows()).unwrap_or(u64::MAX);
         let bytes = u64::try_from(batch.get_array_memory_size()).unwrap_or(u64::MAX);
@@ -1097,49 +1110,16 @@ fn committed_outcome(
     received: u64,
     affected: u64,
 ) -> Result<WriteOutcome> {
-    let skipped = received.saturating_sub(affected.min(received));
-    let (confirmed, inserted, updated, deleted) = match plan.mutation_columns() {
-        // Replace svuota il target con un DELETE le cui righe non sono
-        // dell'ingresso: il conteggio delle cancellate non si pubblica, come
-        // su SQL Server, PostgreSQL, MySQL e Oracle. Fino al 25/10 era
-        // `Some(0)`.
-        "inserted" if plan.mode == WriteMode::Replace => (received, Some(received), Some(0), None),
-        "inserted" => (received, Some(received), Some(0), Some(0)),
-        "updated" => (affected, Some(0), Some(affected), Some(0)),
-        "deleted" => (affected, Some(0), Some(0), Some(affected)),
-        _ => (received, None, None, None),
-    };
-    let outcome = WriteOutcome {
-        schema_version: 2,
-        loss_report: None,
-        status: WriteStatus::Committed,
+    plenora_database_core::write_support::committed_outcome(
+        ProviderKind::Db2,
+        plan.mode,
         execution_id,
-        provider: ProviderKind::Db2,
-        rows: RowCounts {
-            received,
-            confirmed,
-            inserted,
-            updated,
-            deleted,
-            failed: 0,
-            skipped,
-        },
-        recovery: None,
-    };
-    outcome.validate()?;
-    Ok(outcome)
+        received,
+        affected,
+    )
 }
 
-pub fn validate_batch_schema(batch: &RecordBatch, declared: &SchemaRef) -> Result<()> {
-    if batch.schema().as_ref() == declared.as_ref() {
-        Ok(())
-    } else {
-        Err(write_error(
-            ErrorCategory::InvalidPlan,
-            "schema del batch diverso dallo schema dichiarato",
-        ))
-    }
-}
+pub use plenora_database_core::write_support::validate_batch_schema;
 
 pub fn batch_values(batch: &RecordBatch, plan: &Db2WritePlan) -> Result<Vec<Vec<ParameterValue>>> {
     let columns = batch
@@ -1171,16 +1151,7 @@ pub fn batch_values(batch: &RecordBatch, plan: &Db2WritePlan) -> Result<Vec<Vec<
         .collect()
 }
 
-/// L'esadecimale maiuscolo che `HEXTORAW` legge.
-pub fn hex_upper(bytes: &[u8]) -> String {
-    const HEX: &[u8; 16] = b"0123456789ABCDEF";
-    let mut encoded = String::with_capacity(bytes.len().saturating_mul(2));
-    for byte in bytes {
-        encoded.push(char::from(HEX[usize::from(byte >> 4)]));
-        encoded.push(char::from(HEX[usize::from(byte & 0x0f)]));
-    }
-    encoded
-}
+pub use plenora_database_core::portable::hex_upper;
 
 const fn db2_write_error(mut error: DatabaseError) -> DatabaseError {
     error.phase = ErrorPhase::Write;
@@ -1409,47 +1380,6 @@ fn compile_column(field: &Field, renderer: &Renderer) -> Result<WriteColumn> {
     })
 }
 
-fn geometry_type_is_writable(value: &str) -> bool {
-    [
-        "Point",
-        "LineString",
-        "Polygon",
-        "MultiPoint",
-        "MultiLineString",
-        "MultiPolygon",
-        "GeometryCollection",
-    ]
-    .iter()
-    .any(|candidate| candidate.eq_ignore_ascii_case(value))
-}
-
-fn create_table_sql(target: &str, columns: &[WriteColumn], keys: &[usize]) -> Result<String> {
-    let mut definitions = columns
-        .iter()
-        .map(|column| {
-            Ok(format!(
-                "{} {}{}",
-                column.quoted,
-                column.native_type()?,
-                if column.nullable { "" } else { " NOT NULL" }
-            ))
-        })
-        .collect::<Result<Vec<_>>>()?;
-    if !keys.is_empty() {
-        definitions.push(format!(
-            "PRIMARY KEY ({})",
-            keys.iter()
-                .map(|index| columns[*index].quoted.as_str())
-                .collect::<Vec<_>>()
-                .join(", ")
-        ));
-    }
-    Ok(format!(
-        "CREATE TABLE {target} ({})",
-        definitions.join(", ")
-    ))
-}
-
 fn native_type(data_type: &DataType) -> Result<String> {
     let native = match data_type {
         DataType::Boolean => "BOOLEAN".to_owned(),
@@ -1617,26 +1547,6 @@ pub fn refuse_text_keys_under_collation(
         ));
     }
     Ok(())
-}
-
-fn target_has_unique_key(
-    target: &Db2ObjectDescription,
-    keys: &[usize],
-    columns: &[WriteColumn],
-) -> bool {
-    let expected = keys
-        .iter()
-        .map(|index| columns[*index].name.as_str())
-        .collect::<BTreeSet<_>>();
-    target.indexes.iter().any(|index| {
-        index.unique
-            && index
-                .columns
-                .iter()
-                .map(String::as_str)
-                .collect::<BTreeSet<_>>()
-                == expected
-    })
 }
 
 const fn renderer() -> Renderer {

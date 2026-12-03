@@ -72,16 +72,9 @@
 //!   provata contro ogni server.
 
 use crate::plan::ProviderKind;
-use crate::{DatabaseError, ErrorCategory, ErrorPhase, Result};
+use crate::Result;
 
-fn mapping(provider: ProviderKind, message: &'static str) -> DatabaseError {
-    DatabaseError::new(
-        ErrorCategory::DataMapping,
-        ErrorPhase::Prepare,
-        Some(provider),
-        message,
-    )
-}
+use crate::operand_admission::refusal as mapping;
 
 /// Vero se il testo temporale porta una frazione di secondo oltre il
 /// microsecondo diversa da zero.
