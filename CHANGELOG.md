@@ -1,6 +1,6 @@
 # Changelog
 
-## 13.1.0 — Non rilasciata
+## 13.1.0 — 2026-12-03
 
 - Lotto libreria, prima parte (raccolta in C:/pg/piani/db-raccolta-libreria-03-12.md):
   - **Verifica unica dei batch Arrow.** Un batch di scrittura si valida per
