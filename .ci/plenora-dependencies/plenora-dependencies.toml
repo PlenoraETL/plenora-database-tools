@@ -4,7 +4,7 @@ schema_version = 1
 baseline = "plenora-prima-ondata-2026-11-14b-database-tutti-driver-2026-11-19"
 decision_date = "2026-11-19"
 fork_names = ["plenora-parquet", "plenora-fork-parquet"]
-preferred = { "adler2" = "2", "aead" = "0.6", "aes" = "0.9", "aes-gcm" = "0.11", "ahash" = "0.8", "aho-corasick" = "1", "alloc-no-stdlib" = "3", "alloc-stdlib" = "0.3", "alloca" = "0.4", "allocator-api2" = "0.2", "ambient-authority" = "0.0.2", "android_system_properties" = "0.1", "anes" = "0.1", "anstream" = "1", "anstyle" = "1", "anstyle-parse" = "1", "anstyle-query" = "1", "anstyle-wincon" = "3", "apalis" = "0.7", "apalis-core" = "0.7", "approx" = "0.5", "arbitrary" = "1", "arc-swap" = "1", "argon2" = "0.6", "arrow" = "60", "arrow-arith" = "60", "arrow-array" = "60", "arrow-buffer" = "60", "arrow-cast" = "60", "arrow-cmp" = "60", "arrow-csv" = "60", "arrow-data" = "60", "arrow-ipc" = "60", "arrow-json" = "60", "arrow-ord" = "60", "arrow-pyarrow" = "60", "arrow-row" = "60", "arrow-schema" = "60", "arrow-select" = "60", "arrow-string" = "60", "as-slice" = "0.1", "async-compression" = "0.4", "async-nats" = "0.50", "async-trait" = "0.1", "asynchronous-codec" = "0.7", "atoi" = "3", "atoi_simd" = "0.18", "atomic-polyfill" = "1", "atomic-waker" = "1", "atomicwrites" = "0.4", "autocfg" = "1", "aws-lc-rs" = "1", "aws-lc-sys" = "0.45", "axum" = "0.8", "axum-core" = "0.5", "base16ct" = "1", "base64" = "0.23", "base64ct" = "1", "bcrypt-pbkdf" = "0.11", "bit-set" = "0.11", "bit-vec" = "0.10", "bitflags" = "2", "blake2" = "0.11", "block-buffer" = "0.12", "block-padding" = "0.4", "block2" = "0.6", "blowfish" = "0.10", "borrow-or-share" = "0.2", "borsh" = "1", "borsh-derive" = "1", "brotli" = "9", "brotli-decompressor" = "6", "btoi" = "0.5", "bufrw" = "0.2", "bumpalo" = "3", "bytecount" = "0.6", "bytemuck" = "1", "byteorder" = "1", "byteorder-lite" = "0.1", "bytes" = "1", "calamine" = "0.38", "cap-primitives" = "4", "cap-std" = "4", "cast" = "0.3", "cbc" = "0.2", "cc" = "1", "ccm" = "0.6", "cfg-if" = "1", "cfg_aliases" = "0.2", "chacha20" = "0.10", "chrono" = "0.4", "chrono-tz" = "0.10", "ciborium" = "0.2", "ciborium-io" = "0.2", "ciborium-ll" = "0.2", "cipher" = "0.5", "clap" = "4", "clap_builder" = "4", "clap_derive" = "4", "clap_lex" = "1", "cmac" = "0.8", "cmake" = "0.1", "cmov" = "0.5", "codepage" = "0.1", "colorchoice" = "1", "combine" = "4", "comfy-table" = "8", "compression-codecs" = "0.4", "compression-core" = "0.4", "connection-string" = "0.2", "console" = "0.16", "const-oid" = "0.10", "const-random" = "0.1", "const-random-macro" = "0.1", "cookie" = "0.18", "cookie_store" = "0.22", "core-foundation" = "0.10", "core-foundation-sys" = "0.8", "core_detect" = "1", "cpubits" = "0.1", "cpufeatures" = "0.3", "crc-fast" = "1", "crc32fast" = "1", "criterion" = "0.8", "criterion-plot" = "0.8", "critical-section" = "1", "cron" = "0.17", "crossbeam-deque" = "0.8", "crossbeam-epoch" = "0.9", "crossbeam-queue" = "0.3", "crossbeam-utils" = "0.8", "crunchy" = "0.2", "crypto-bigint" = "0.7", "crypto-common" = "0.2", "csv" = "1", "csv-core" = "0.1", "ctr" = "0.10", "ctrlc" = "3", "ctutils" = "0.4", "curve25519-dalek" = "5", "curve25519-dalek-derive" = "0.1", "dashmap" = "6", "data-encoding" = "2", "dbase" = "0.8", "dbl" = "0.5", "debug_unsafe" = "0.1", "defmt" = "1", "defmt-macros" = "1", "defmt-parser" = "1", "delegate" = "0.13", "der" = "0.8", "der_derive" = "0.7", "deranged" = "0.5", "des" = "0.9", "digest" = "0.11", "dispatch2" = "0.3", "displaydoc" = "0.2", "document-features" = "0.2", "dunce" = "1", "earcut" = "0.4", "ecdsa" = "0.17", "ed25519" = "3", "ed25519-dalek" = "3", "either" = "1", "elliptic-curve" = "0.14", "email_address" = "0.2", "encode_unicode" = "1", "encoding_rs" = "0.8", "enum_dispatch" = "0.3", "enum_primitive" = "0.1", "enumflags2" = "0.7", "enumflags2_derive" = "0.7", "env_filter" = "2", "env_logger" = "0.11", "equivalent" = "1", "errno" = "0.3", "fallible-iterator" = "0.3", "fallible-streaming-iterator" = "0.1", "fancy-regex" = "0.19", "fast-float2" = "0.2", "fastrand" = "2", "ff" = "0.14", "fiat-crypto" = "0.3", "find-msvc-tools" = "0.1", "flagset" = "0.4", "flatbuffers" = "25", "flate2" = "1", "float_next_after" = "2", "fluent-uri" = "0.4", "fnv" = "1", "foldhash" = "0.2", "form_urlencoded" = "1", "fraction" = "0.17", "fs-set-times" = "0.20", "fs_extra" = "1", "futures" = "0.3", "futures-channel" = "0.3", "futures-core" = "0.3", "futures-executor" = "0.3", "futures-io" = "0.3", "futures-macro" = "0.3", "futures-sink" = "0.3", "futures-task" = "0.3", "futures-util" = "0.3", "gdal-sys" = "0.12", "generic-array" = "1", "geo-traits" = "0.3", "geo-types" = "0.7", "geographiclib-rs" = "0.2", "geojson" = "1", "geozero" = "0.15", "getrandom" = "0.4", "ghash" = "0.6", "gloo-timers" = "0.4", "group" = "0.14", "h2" = "0.4", "half" = "2", "hash32" = "0.3", "hashbag" = "0.1", "hashbrown" = "0.17", "hashlink" = "0.12", "heapless" = "0.8", "heck" = "0.5", "hex" = "0.4", "hex-literal" = "1", "hkdf" = "0.13", "hmac" = "0.13", "hostname" = "0.4", "http" = "1", "http-body" = "1", "http-body-util" = "0.1", "httparse" = "1", "httpdate" = "1", "humantime" = "2", "hybrid-array" = "0.4", "hyper" = "1", "hyper-rustls" = "0.27", "hyper-util" = "0.1", "i_float" = "5", "i_key_sort" = "0.11", "i_overlay" = "9", "i_shape" = "5", "i_tree" = "0.19", "iana-time-zone" = "0.1", "iana-time-zone-haiku" = "0.1", "icu_collections" = "2", "icu_locale_core" = "2", "icu_normalizer" = "2", "icu_normalizer_data" = "2", "icu_properties" = "2", "icu_properties_data" = "2", "icu_provider" = "2", "idna" = "1", "idna_adapter" = "1", "image" = "0.25", "indexmap" = "2", "inout" = "0.2", "insta" = "1", "io-extras" = "0.19", "io-lifetimes" = "3", "ipnet" = "2", "is_terminal_polyfill" = "1", "itertools" = "0.15", "itoa" = "1", "jiff" = "0.2", "jiff-core" = "0.1", "jiff-static" = "0.2", "jni" = "0.22", "jni-macros" = "0.22", "jni-sys" = "0.4", "jni-sys-macros" = "0.4", "jobserver" = "0.1", "js-sys" = "0.3", "jsonschema" = "0.56", "jsonschema-regex" = "0.56", "jsonschema-value" = "0.56", "keccak" = "0.2", "kem" = "0.3", "keyed_priority_queue" = "0.4", "kml" = "0.14", "lazy-regex" = "3", "lazy-regex-proc_macros" = "3", "lazy_static" = "1", "lexical-core" = "1", "lexical-parse-float" = "1", "lexical-parse-integer" = "1", "lexical-util" = "1", "lexical-write-float" = "1", "lexical-write-integer" = "1", "libc" = "0.2", "libfuzzer-sys" = "0.4", "libm" = "0.2", "libredox" = "0.1", "libsqlite3-sys" = "0.39", "linux-raw-sys" = "0.12", "litemap" = "0.8", "litrs" = "1", "lock_api" = "0.4", "log" = "0.4", "lru" = "0.18", "lru-slab" = "0.1", "lz4_flex" = "0.14", "matchit" = "0.8", "maybe-owned" = "0.3", "md-5" = "0.11", "md4" = "0.11", "md5" = "0.8", "memchr" = "2", "micromap" = "0.3", "mime" = "0.3", "mime_guess" = "2", "miniz_oxide" = "0.9", "mio" = "1", "ml-kem" = "0.3", "module-lattice" = "0.2", "moxcms" = "0.8", "multiversion" = "0.9", "multiversion-macros" = "0.9", "multiversion_no_op" = "1", "mysql_async" = "0.37", "mysql_common" = "0.37", "nix" = "0.31", "nkeys" = "0.4", "ntapi" = "0.4", "num" = "0.4", "num-bigint" = "0.5", "num-cmp" = "0.1", "num-complex" = "0.4", "num-conv" = "0.2", "num-integer" = "0.1", "num-iter" = "0.1", "num-rational" = "0.4", "num-traits" = "0.2", "num_enum" = "0.7", "num_enum_derive" = "0.7", "objc2" = "0.6", "objc2-core-foundation" = "0.3", "objc2-encode" = "4", "objc2-io-kit" = "0.3", "objc2-system-configuration" = "0.3", "object_store" = "0.14", "odbc-sys" = "0.31", "once_cell" = "1", "once_cell_polyfill" = "1", "oorandom" = "11", "openssl-probe" = "0.2", "opentelemetry" = "0.32", "outref" = "0.5", "p256" = "0.14", "p384" = "0.14", "p521" = "0.14", "page_size" = "0.6", "pageant" = "0.2", "parking_lot" = "0.12", "parking_lot_core" = "0.9", "parquet-geospatial" = "60", "parquet-variant" = "60", "parquet-variant-compute" = "60", "parquet-variant-json" = "60", "password-hash" = "0.6", "pbkdf2" = "0.13", "pdqselect" = "0.1", "pem-rfc7468" = "1", "percent-encoding" = "2", "phc" = "0.6", "phf" = "0.13", "phf_generator" = "0.11", "phf_macros" = "0.11", "phf_shared" = "0.13", "pin-project" = "1", "pin-project-internal" = "1", "pin-project-lite" = "0.2", "pkcs5" = "0.8", "pkcs8" = "0.11", "pkg-config" = "0.3", "poly1305" = "0.9", "polyval" = "0.7", "portable-atomic" = "1", "portable-atomic-util" = "0.2", "postgres-protocol" = "0.6", "postgres-types" = "0.2", "potential_utf" = "0.1", "powerfmt" = "0.2", "ppv-lite86" = "0.2", "pretty-hex" = "0.4", "primefield" = "0.14", "primeorder" = "0.14", "proc-macro-crate" = "3", "proc-macro2" = "1", "proptest" = "1", "psl-types" = "2", "public-api" = "0.51", "publicsuffix" = "2", "pxfm" = "0.1", "pyo3" = "0.29", "pyo3-async-runtimes" = "0.29", "pyo3-build-config" = "0.29", "pyo3-ffi" = "0.29", "pyo3-macros" = "0.29", "pyo3-macros-backend" = "0.29", "quick-error" = "1", "quick-xml" = "0.42", "quinn" = "0.11", "quinn-proto" = "0.11", "quinn-udp" = "0.5", "quote" = "1", "r-efi" = "6", "rand" = "0.10", "rand_chacha" = "0.9", "rand_core" = "0.10", "rand_pcg" = "0.10", "rand_xorshift" = "0.5", "rayon" = "1", "rayon-core" = "1", "redox_syscall" = "0.5", "ref-cast" = "1", "ref-cast-impl" = "1", "referencing" = "0.56", "regex" = "1", "regex-automata" = "0.4", "regex-syntax" = "0.8", "reqwest" = "0.13", "rfc6979" = "0.6", "ring" = "0.17", "robust" = "1", "rsqlite-vfs" = "0.1", "rstar" = "0.13", "rusqlite" = "0.41", "russh" = "0.65", "russh-cryptovec" = "0.62", "russh-sftp" = "3", "russh-util" = "0.52", "rust_xlsxwriter" = "0.100", "rustc-hash" = "2", "rustc_version" = "0.4", "rustdoc-types" = "0.56", "rustix" = "1", "rustix-linux-procfs" = "0.1", "rustls" = "0.23", "rustls-native-certs" = "0.8", "rustls-pki-types" = "1", "rustls-platform-verifier" = "0.7", "rustls-platform-verifier-android" = "0.2", "rustls-webpki" = "0.103", "rustversion" = "1", "rusty-fork" = "0.3", "ryu" = "1", "salsa20" = "0.11", "same-file" = "1", "saturating" = "0.1", "schannel" = "0.1", "scopeguard" = "1", "scroll" = "0.13", "scrypt" = "0.12", "sec1" = "0.8", "security-framework" = "3", "security-framework-sys" = "2", "semver" = "1", "seq-macro" = "0.3", "serde" = "1", "serde_bytes" = "0.11", "serde_core" = "1", "serde_derive" = "1", "serde_json" = "1", "serde_nanos" = "0.1", "serde_path_to_error" = "0.1", "serde_repr" = "0.1", "serde_urlencoded" = "0.7", "serdect" = "0.4", "sha1" = "0.11", "sha2" = "0.11", "sha3" = "0.12", "shake" = "0.1", "sharded-slab" = "0.1", "shlex" = "2", "sif-itree" = "0.4", "signal-hook-registry" = "1", "signatory" = "0.27", "signature" = "3", "simd-adler32" = "0.3", "simd_cesu8" = "1", "simdutf8" = "0.1", "similar" = "2", "siphasher" = "1", "slab" = "0.4", "smallvec" = "1", "snap" = "1", "socket2" = "0.6", "spade" = "2", "spin" = "0.10", "spki" = "0.8", "sponge-cursor" = "0.1", "sqlite-wasm-rs" = "0.5", "sqlparser" = "0.63", "ssh-cipher" = "0.3", "ssh-encoding" = "0.3", "ssh-key" = "0.7-rc.11", "stable_deref_trait" = "1", "stringprep" = "0.1", "strsim" = "0.11", "strum" = "0.28", "strum_macros" = "0.28", "subtle" = "2", "suppaftp" = "12", "syn" = "3", "sync_wrapper" = "1", "synstructure" = "0.14", "sysinfo" = "0.39", "target-lexicon" = "0.13", "tempfile" = "3", "thiserror" = "2", "thiserror-impl" = "2", "thread_local" = "1", "tiberius-ng" = "0.13", "tiberius-ng-macros" = "0.1", "time" = "0.3", "time-core" = "0.1", "time-macros" = "0.2", "tiny-keccak" = "2", "tinystr" = "0.8", "tinytemplate" = "1", "tinyvec" = "1", "tinyvec_macros" = "0.1", "tls_codec" = "0.4", "tls_codec_derive" = "0.4", "tokio" = "1", "tokio-macros" = "2", "tokio-postgres" = "0.7", "tokio-postgres-rustls" = "0.14", "tokio-rustls" = "0.26", "tokio-stream" = "0.1", "tokio-util" = "0.7", "tokio-websockets" = "0.10", "toml_datetime" = "1", "toml_edit" = "0.25", "toml_parser" = "1", "tower" = "0.5", "tower-http" = "0.7", "tower-layer" = "0.3", "tower-service" = "0.3", "tracing" = "0.1", "tracing-attributes" = "0.1", "tracing-core" = "0.1", "tracing-opentelemetry" = "0.33", "tracing-subscriber" = "0.3", "try-lock" = "0.2", "tryhard" = "0.5", "twox-hash" = "2", "typed-path" = "0.12", "typenum" = "1", "ulid" = "1", "unarray" = "0.1", "unicase" = "2", "unicode-bidi" = "0.3", "unicode-general-category" = "1", "unicode-ident" = "1", "unicode-normalization" = "0.1", "unicode-properties" = "0.1", "unicode-segmentation" = "1", "unicode-width" = "0.2", "universal-hash" = "0.6", "untrusted" = "0.9", "url" = "2", "utf8_iter" = "1", "utf8parse" = "0.2", "uuid" = "1", "uuid-simd" = "0.8", "valuable" = "0.1", "vcpkg" = "0.2", "version_check" = "0.9", "vsimd" = "0.8", "wait-timeout" = "0.2", "walkdir" = "2", "want" = "0.3", "wasi" = "0.14", "wasip2" = "1", "wasite" = "1", "wasm-bindgen" = "0.2", "wasm-bindgen-futures" = "0.4", "wasm-bindgen-macro" = "0.2", "wasm-bindgen-macro-support" = "0.2", "wasm-bindgen-shared" = "0.2", "wasm-streams" = "0.5", "web-sys" = "0.3", "web-time" = "1", "webpki-root-certs" = "1", "webpki-roots" = "1", "whoami" = "2", "widestring" = "1", "winapi" = "0.3", "winapi-i686-pc-windows-gnu" = "0.4", "winapi-util" = "0.1", "winapi-x86_64-pc-windows-gnu" = "0.4", "windows" = "0.62", "windows-collections" = "0.3", "windows-core" = "0.62", "windows-future" = "0.3", "windows-implement" = "0.60", "windows-interface" = "0.59", "windows-link" = "0.2", "windows-numerics" = "0.3", "windows-result" = "0.4", "windows-strings" = "0.5", "windows-sys" = "0.61", "windows-targets" = "0.53", "windows-threading" = "0.2", "windows_aarch64_gnullvm" = "0.53", "windows_aarch64_msvc" = "0.53", "windows_i686_gnu" = "0.53", "windows_i686_gnullvm" = "0.53", "windows_i686_msvc" = "0.53", "windows_x86_64_gnu" = "0.53", "windows_x86_64_gnullvm" = "0.53", "windows_x86_64_msvc" = "0.53", "winnow" = "1", "winx" = "0.36", "wit-bindgen" = "0.57", "wkb" = "0.9", "wkt" = "0.14", "wnaf" = "0.14", "writeable" = "0.6", "x509-cert" = "0.2", "xml-rs" = "0.8", "xmltree" = "0.9", "yoke" = "0.8", "yoke-derive" = "0.8", "zerocopy" = "0.8", "zerocopy-derive" = "0.8", "zerofrom" = "0.1", "zerofrom-derive" = "0.1", "zeroize" = "1", "zeroize_derive" = "1", "zerotrie" = "0.2", "zerovec" = "0.11", "zerovec-derive" = "0.11", "zip" = "9", "zlib-rs" = "0.6", "zmij" = "1", "zopfli" = "0.8", "zstd" = "0.14", "zstd-safe" = "8", "zstd-sys" = "2" }
+preferred = { "adler2" = "2", "aead" = "0.6", "aes" = "0.9", "aes-gcm" = "0.11", "ahash" = "0.8", "aho-corasick" = "1", "alloc-no-stdlib" = "3", "alloc-stdlib" = "0.3", "alloca" = "0.4", "allocator-api2" = "0.2", "ambient-authority" = "0.0.2", "android_system_properties" = "0.1", "anes" = "0.1", "anstream" = "1", "anstyle" = "1", "anstyle-parse" = "1", "anstyle-query" = "1", "anstyle-wincon" = "3", "apalis" = "0.7", "apalis-core" = "0.7", "approx" = "0.5", "arbitrary" = "1", "arc-swap" = "1", "argon2" = "0.6", "arrow" = "60", "arrow-arith" = "60", "arrow-array" = "60", "arrow-buffer" = "60", "arrow-cast" = "60", "arrow-cmp" = "60", "arrow-csv" = "60", "arrow-data" = "60", "arrow-ipc" = "60", "arrow-json" = "60", "arrow-ord" = "60", "arrow-pyarrow" = "60", "arrow-row" = "60", "arrow-schema" = "60", "arrow-select" = "60", "arrow-string" = "60", "as-slice" = "0.1", "async-compression" = "0.4", "async-nats" = "0.50", "async-trait" = "0.1", "asynchronous-codec" = "0.7", "atoi" = "3", "atoi_simd" = "0.18", "atomic-polyfill" = "1", "atomic-waker" = "1", "atomicwrites" = "0.4", "autocfg" = "1", "aws-lc-rs" = "1", "aws-lc-sys" = "0.45", "axum" = "0.8", "axum-core" = "0.5", "base16ct" = "1", "base64" = "0.23", "base64ct" = "1", "bcrypt-pbkdf" = "0.11", "bit-set" = "0.11", "bit-vec" = "0.10", "bitflags" = "2", "blake2" = "0.11", "block-buffer" = "0.12", "block-padding" = "0.4", "block2" = "0.6", "blowfish" = "0.10", "borrow-or-share" = "0.2", "borsh" = "1", "borsh-derive" = "1", "brotli" = "9", "brotli-decompressor" = "6", "btoi" = "0.5", "bufrw" = "0.2", "bumpalo" = "3", "bytecount" = "0.6", "bytemuck" = "1", "byteorder" = "1", "byteorder-lite" = "0.1", "bytes" = "1", "calamine" = "0.38", "cap-primitives" = "4", "cap-std" = "4", "cast" = "0.3", "cbc" = "0.2", "cc" = "1", "ccm" = "0.6", "cfg-if" = "1", "cfg_aliases" = "0.2", "chacha20" = "0.10", "chrono" = "0.4", "chrono-tz" = "0.10", "ciborium" = "0.2", "ciborium-io" = "0.2", "ciborium-ll" = "0.2", "cipher" = "0.5", "clap" = "4", "clap_builder" = "4", "clap_derive" = "4", "clap_lex" = "1", "cmac" = "0.8", "cmake" = "0.1", "cmov" = "0.5", "codepage" = "0.1", "colorchoice" = "1", "combine" = "4", "comfy-table" = "8", "compression-codecs" = "0.4", "compression-core" = "0.4", "connection-string" = "0.2", "console" = "0.16", "const-oid" = "0.10", "const-random" = "0.1", "const-random-macro" = "0.1", "cookie" = "0.18", "cookie_store" = "0.22", "core-foundation" = "0.10", "core-foundation-sys" = "0.8", "core_detect" = "1", "cpubits" = "0.1", "cpufeatures" = "0.3", "crc-fast" = "1", "crc32fast" = "1", "criterion" = "0.8", "criterion-plot" = "0.8", "critical-section" = "1", "cron" = "0.17", "crossbeam-deque" = "0.8", "crossbeam-epoch" = "0.9", "crossbeam-queue" = "0.3", "crossbeam-utils" = "0.8", "crunchy" = "0.2", "crypto-bigint" = "0.7", "crypto-common" = "0.2", "csv" = "1", "csv-core" = "0.1", "ctr" = "0.10", "ctrlc" = "3", "ctutils" = "0.4", "curve25519-dalek" = "5", "curve25519-dalek-derive" = "0.1", "dashmap" = "6", "data-encoding" = "2", "dbase" = "0.8", "dbl" = "0.5", "debug_unsafe" = "0.1", "defmt" = "1", "defmt-macros" = "1", "defmt-parser" = "1", "delegate" = "0.13", "der" = "0.8", "der_derive" = "0.7", "deranged" = "0.5", "des" = "0.9", "digest" = "0.11", "dispatch2" = "0.3", "displaydoc" = "0.2", "document-features" = "0.2", "dunce" = "1", "earcut" = "0.4", "ecdsa" = "0.17", "ed25519" = "3", "ed25519-dalek" = "3", "either" = "1", "elliptic-curve" = "0.14", "email_address" = "0.2", "encode_unicode" = "1", "encoding_rs" = "0.8", "enum_dispatch" = "0.3", "enum_primitive" = "0.1", "enumflags2" = "0.7", "enumflags2_derive" = "0.7", "env_filter" = "2", "env_logger" = "0.11", "equivalent" = "1", "errno" = "0.3", "fallible-iterator" = "0.3", "fallible-streaming-iterator" = "0.1", "fancy-regex" = "0.19", "fast-float2" = "0.2", "fastrand" = "2", "ff" = "0.14", "fiat-crypto" = "0.3", "find-msvc-tools" = "0.1", "flagset" = "0.4", "flatbuffers" = "25", "flate2" = "1", "float_next_after" = "2", "fluent-uri" = "0.4", "fnv" = "1", "foldhash" = "0.2", "form_urlencoded" = "1", "fraction" = "0.17", "fs-set-times" = "0.20", "fs_extra" = "1", "futures" = "0.3", "futures-channel" = "0.3", "futures-core" = "0.3", "futures-executor" = "0.3", "futures-io" = "0.3", "futures-macro" = "0.3", "futures-sink" = "0.3", "futures-task" = "0.3", "futures-util" = "0.3", "gdal-sys" = "0.12", "generic-array" = "1", "geo-traits" = "0.3", "geo-types" = "0.7", "geographiclib-rs" = "0.2", "geojson" = "1", "geozero" = "0.15", "getrandom" = "0.4", "ghash" = "0.6", "gloo-timers" = "0.4", "group" = "0.14", "h2" = "0.4", "half" = "2", "hash32" = "0.3", "hashbag" = "0.1", "hashbrown" = "0.17", "hashlink" = "0.12", "heapless" = "0.9", "heck" = "0.5", "hex" = "0.4", "hex-literal" = "1", "hkdf" = "0.13", "hmac" = "0.13", "hostname" = "0.4", "http" = "1", "http-body" = "1", "http-body-util" = "0.1", "httparse" = "1", "httpdate" = "1", "humantime" = "2", "hybrid-array" = "0.4", "hyper" = "1", "hyper-rustls" = "0.27", "hyper-util" = "0.1", "i_float" = "5", "i_key_sort" = "0.11", "i_overlay" = "9", "i_shape" = "5", "i_tree" = "0.19", "iana-time-zone" = "0.1", "iana-time-zone-haiku" = "0.1", "icu_collections" = "2", "icu_locale_core" = "2", "icu_normalizer" = "2", "icu_normalizer_data" = "2", "icu_properties" = "2", "icu_properties_data" = "2", "icu_provider" = "2", "idna" = "1", "idna_adapter" = "1", "image" = "0.25", "indexmap" = "2", "inout" = "0.2", "insta" = "1", "io-extras" = "0.19", "io-lifetimes" = "3", "ipnet" = "2", "is_terminal_polyfill" = "1", "itertools" = "0.15", "itoa" = "1", "jiff" = "0.2", "jiff-core" = "0.1", "jiff-static" = "0.2", "jni" = "0.22", "jni-macros" = "0.22", "jni-sys" = "0.4", "jni-sys-macros" = "0.4", "jobserver" = "0.1", "js-sys" = "0.3", "jsonschema" = "0.56", "jsonschema-regex" = "0.56", "jsonschema-value" = "0.56", "keccak" = "0.2", "kem" = "0.3", "keyed_priority_queue" = "0.4", "kml" = "0.14", "lazy-regex" = "3", "lazy-regex-proc_macros" = "3", "lazy_static" = "1", "lexical-core" = "1", "lexical-parse-float" = "1", "lexical-parse-integer" = "1", "lexical-util" = "1", "lexical-write-float" = "1", "lexical-write-integer" = "1", "libc" = "0.2", "libfuzzer-sys" = "0.4", "libm" = "0.2", "libredox" = "0.1", "libsqlite3-sys" = "0.39", "linux-raw-sys" = "0.12", "litemap" = "0.8", "litrs" = "1", "lock_api" = "0.4", "log" = "0.4", "lru" = "0.18", "lru-slab" = "0.1", "lz4_flex" = "0.14", "matchit" = "0.8", "maybe-owned" = "0.3", "md-5" = "0.11", "md4" = "0.11", "md5" = "0.8", "memchr" = "2", "micromap" = "0.3", "mime" = "0.3", "mime_guess" = "2", "miniz_oxide" = "0.9", "mio" = "1", "ml-kem" = "0.3", "module-lattice" = "0.2", "moxcms" = "0.8", "multiversion" = "0.9", "multiversion-macros" = "0.9", "multiversion_no_op" = "1", "mysql_async" = "0.37", "mysql_common" = "0.37", "nix" = "0.31", "nkeys" = "0.4", "ntapi" = "0.4", "num" = "0.4", "num-bigint" = "0.5", "num-cmp" = "0.1", "num-complex" = "0.4", "num-conv" = "0.2", "num-integer" = "0.1", "num-iter" = "0.1", "num-rational" = "0.4", "num-traits" = "0.2", "num_enum" = "0.7", "num_enum_derive" = "0.7", "objc2" = "0.6", "objc2-core-foundation" = "0.3", "objc2-encode" = "4", "objc2-io-kit" = "0.3", "objc2-system-configuration" = "0.3", "object_store" = "0.14", "odbc-sys" = "0.31", "once_cell" = "1", "once_cell_polyfill" = "1", "oorandom" = "11", "openssl-probe" = "0.2", "opentelemetry" = "0.32", "outref" = "0.5", "p256" = "0.14", "p384" = "0.14", "p521" = "0.14", "page_size" = "0.6", "pageant" = "0.2", "parking_lot" = "0.12", "parking_lot_core" = "0.9", "parquet-geospatial" = "60", "parquet-variant" = "60", "parquet-variant-compute" = "60", "parquet-variant-json" = "60", "password-hash" = "0.6", "pbkdf2" = "0.13", "pdqselect" = "0.1", "pem-rfc7468" = "1", "percent-encoding" = "2", "phc" = "0.6", "phf" = "0.13", "phf_generator" = "0.11", "phf_macros" = "0.11", "phf_shared" = "0.13", "pin-project" = "1", "pin-project-internal" = "1", "pin-project-lite" = "0.2", "pkcs5" = "0.8", "pkcs8" = "0.11", "pkg-config" = "0.3", "poly1305" = "0.9", "polyval" = "0.7", "portable-atomic" = "1", "portable-atomic-util" = "0.2", "postgres-protocol" = "0.6", "postgres-types" = "0.2", "potential_utf" = "0.1", "powerfmt" = "0.2", "ppv-lite86" = "0.2", "pretty-hex" = "0.4", "primefield" = "0.14", "primeorder" = "0.14", "proc-macro-crate" = "3", "proc-macro2" = "1", "proptest" = "1", "psl-types" = "2", "public-api" = "0.51", "publicsuffix" = "2", "pxfm" = "0.1", "pyo3" = "0.29", "pyo3-async-runtimes" = "0.29", "pyo3-build-config" = "0.29", "pyo3-ffi" = "0.29", "pyo3-macros" = "0.29", "pyo3-macros-backend" = "0.29", "quick-error" = "1", "quick-xml" = "0.42", "quinn" = "0.11", "quinn-proto" = "0.11", "quinn-udp" = "0.5", "quote" = "1", "r-efi" = "6", "rand" = "0.10", "rand_chacha" = "0.9", "rand_core" = "0.10", "rand_pcg" = "0.10", "rand_xorshift" = "0.5", "rayon" = "1", "rayon-core" = "1", "redox_syscall" = "0.5", "ref-cast" = "1", "ref-cast-impl" = "1", "referencing" = "0.56", "regex" = "1", "regex-automata" = "0.4", "regex-syntax" = "0.8", "reqwest" = "0.13", "rfc6979" = "0.6", "ring" = "0.17", "robust" = "1", "rsqlite-vfs" = "0.1", "rstar" = "0.13", "rusqlite" = "0.41", "russh" = "0.65", "russh-cryptovec" = "0.62", "russh-sftp" = "3", "russh-util" = "0.52", "rust_xlsxwriter" = "0.100", "rustc-hash" = "2", "rustc_version" = "0.4", "rustdoc-types" = "0.56", "rustix" = "1", "rustix-linux-procfs" = "0.1", "rustls" = "0.23", "rustls-native-certs" = "0.8", "rustls-pki-types" = "1", "rustls-platform-verifier" = "0.7", "rustls-platform-verifier-android" = "0.2", "rustls-webpki" = "0.103", "rustversion" = "1", "rusty-fork" = "0.3", "ryu" = "1", "salsa20" = "0.11", "same-file" = "1", "saturating" = "0.1", "schannel" = "0.1", "scopeguard" = "1", "scroll" = "0.13", "scrypt" = "0.12", "sec1" = "0.8", "security-framework" = "3", "security-framework-sys" = "2", "semver" = "1", "seq-macro" = "0.3", "serde" = "1", "serde_bytes" = "0.11", "serde_core" = "1", "serde_derive" = "1", "serde_json" = "1", "serde_nanos" = "0.1", "serde_path_to_error" = "0.1", "serde_repr" = "0.1", "serde_urlencoded" = "0.7", "serdect" = "0.4", "sha1" = "0.11", "sha2" = "0.11", "sha3" = "0.12", "shake" = "0.1", "sharded-slab" = "0.1", "shlex" = "2", "sif-itree" = "0.4", "signal-hook-registry" = "1", "signatory" = "0.27", "signature" = "3", "simd-adler32" = "0.3", "simd_cesu8" = "1", "simdutf8" = "0.1", "similar" = "2", "siphasher" = "1", "slab" = "0.4", "smallvec" = "1", "snap" = "1", "socket2" = "0.6", "spade" = "2", "spin" = "0.10", "spki" = "0.8", "sponge-cursor" = "0.1", "sqlite-wasm-rs" = "0.5", "sqlparser" = "0.63", "ssh-cipher" = "0.3", "ssh-encoding" = "0.3", "ssh-key" = "0.7-rc.11", "stable_deref_trait" = "1", "stringprep" = "0.1", "strsim" = "0.11", "strum" = "0.28", "strum_macros" = "0.28", "subtle" = "2", "suppaftp" = "12", "syn" = "3", "sync_wrapper" = "1", "synstructure" = "0.14", "sysinfo" = "0.39", "target-lexicon" = "0.13", "tempfile" = "3", "thiserror" = "2", "thiserror-impl" = "2", "thread_local" = "1", "tiberius-ng" = "0.13", "tiberius-ng-macros" = "0.1", "time" = "0.3", "time-core" = "0.1", "time-macros" = "0.2", "tiny-keccak" = "2", "tinystr" = "0.8", "tinytemplate" = "1", "tinyvec" = "1", "tinyvec_macros" = "0.1", "tls_codec" = "0.4", "tls_codec_derive" = "0.4", "tokio" = "1", "tokio-macros" = "2", "tokio-postgres" = "0.7", "tokio-postgres-rustls" = "0.14", "tokio-rustls" = "0.26", "tokio-stream" = "0.1", "tokio-util" = "0.7", "tokio-websockets" = "0.10", "toml_datetime" = "1", "toml_edit" = "0.25", "toml_parser" = "1", "tower" = "0.5", "tower-http" = "0.7", "tower-layer" = "0.3", "tower-service" = "0.3", "tracing" = "0.1", "tracing-attributes" = "0.1", "tracing-core" = "0.1", "tracing-opentelemetry" = "0.33", "tracing-subscriber" = "0.3", "try-lock" = "0.2", "tryhard" = "0.5", "twox-hash" = "2", "typed-path" = "0.12", "typenum" = "1", "ulid" = "1", "unarray" = "0.1", "unicase" = "2", "unicode-bidi" = "0.3", "unicode-general-category" = "1", "unicode-ident" = "1", "unicode-normalization" = "0.1", "unicode-properties" = "0.1", "unicode-segmentation" = "1", "unicode-width" = "0.2", "universal-hash" = "0.6", "untrusted" = "0.9", "url" = "2", "utf8_iter" = "1", "utf8parse" = "0.2", "uuid" = "1", "uuid-simd" = "0.8", "valuable" = "0.1", "vcpkg" = "0.2", "version_check" = "0.9", "vsimd" = "0.8", "wait-timeout" = "0.2", "walkdir" = "2", "want" = "0.3", "wasi" = "0.14", "wasip2" = "1", "wasite" = "1", "wasm-bindgen" = "0.2", "wasm-bindgen-futures" = "0.4", "wasm-bindgen-macro" = "0.2", "wasm-bindgen-macro-support" = "0.2", "wasm-bindgen-shared" = "0.2", "wasm-streams" = "0.5", "web-sys" = "0.3", "web-time" = "1", "webpki-root-certs" = "1", "webpki-roots" = "1", "whoami" = "2", "widestring" = "1", "winapi" = "0.3", "winapi-i686-pc-windows-gnu" = "0.4", "winapi-util" = "0.1", "winapi-x86_64-pc-windows-gnu" = "0.4", "windows" = "0.62", "windows-collections" = "0.3", "windows-core" = "0.62", "windows-future" = "0.3", "windows-implement" = "0.60", "windows-interface" = "0.59", "windows-link" = "0.2", "windows-numerics" = "0.3", "windows-result" = "0.4", "windows-strings" = "0.5", "windows-sys" = "0.61", "windows-targets" = "0.53", "windows-threading" = "0.2", "windows_aarch64_gnullvm" = "0.53", "windows_aarch64_msvc" = "0.53", "windows_i686_gnu" = "0.53", "windows_i686_gnullvm" = "0.53", "windows_i686_msvc" = "0.53", "windows_x86_64_gnu" = "0.53", "windows_x86_64_gnullvm" = "0.53", "windows_x86_64_msvc" = "0.53", "winnow" = "1", "winx" = "0.36", "wit-bindgen" = "0.57", "wkb" = "0.9", "wkt" = "0.14", "wnaf" = "0.14", "writeable" = "0.6", "x509-cert" = "0.2", "xml-rs" = "0.8", "xmltree" = "0.9", "yoke" = "0.8", "yoke-derive" = "0.8", "zerocopy" = "0.8", "zerocopy-derive" = "0.8", "zerofrom" = "0.1", "zerofrom-derive" = "0.1", "zeroize" = "1", "zeroize_derive" = "1", "zerotrie" = "0.2", "zerovec" = "0.11", "zerovec-derive" = "0.11", "zip" = "9", "zlib-rs" = "0.6", "zmij" = "1", "zopfli" = "0.8", "zstd" = "0.14", "zstd-safe" = "8", "zstd-sys" = "2" }
 direct_migrations = { "plenora-storage-tools" = { "base64" = "0.23.1" }, "plenora-rest-tools" = { "quick-xml" = "0.42.0" }, "plenora-runtime-tools" = { "sha2" = "0.11.0" } }
 
 [[repositories]]
@@ -1328,9 +1328,9 @@ checksum = "f9d839f2a20b0aee515dc581a6172f2321f96cab76c1a38a4c584a194955390e"
 [[references]]
 crate = "cookie"
 line = "0.18"
-version = "0.18.2"
+version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
+checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
 
 [[references]]
 crate = "cookie_store"
@@ -1526,9 +1526,9 @@ checksum = "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be"
 [[references]]
 crate = "curve25519-dalek"
 line = "5"
-version = "5.0.0"
+version = "5.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5eed333089e2e1c1ac8c6c0398e5e2497b4c9926ca6d0365ed1e099afa5bc23"
+checksum = "94c1aa5a9b7626ed65ac0cf5ea9d4f1547af89017fbac20bd4de40022fff516f"
 
 [[references]]
 crate = "curve25519-dalek-derive"
@@ -5629,6 +5629,14 @@ version = "2.1.2+zstd.1.5.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "481ada9c543b2323cbb7bbdbb5249177fbf0188ed959ed2c15e4b22421c84ed3"
 
+[[references]]
+crate = "heapless"
+line = "0.9"
+version = "0.9.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "411fdef4df93751117bd9ef8caa0e7f99c65dafec5bd84313eb8e2fdd75e32f2"
+provenance = "Correzioni RUSTSEC-2026-0574..0582, 2026-11-20"
+
 [[classification]]
 crate = "aes"
 classification = "c-F + c"
@@ -6244,8 +6252,8 @@ repo = "plenora-data-tools2"
 crate = "plenora-geo"
 version = "0.33.1"
 source = "path:vendor/geo-0.33.1-exact-filtered"
-manifest_sha256 = "952b053c0e072f89f8fc91081ca15681b291aab7f78a2eca191d33a97cacb461"
-provenance = "snapshot Git db2c878fa74799e82c54636c1162d4345dc0aba3"
+manifest_sha256 = "560a4a35ad44967027123a0ccdfd9ad083e8aa42a6b429344793b84d458cbdd8"
+provenance = "snapshot Git db2c878fa74799e82c54636c1162d4345dc0aba3; patches/geo-rstar-heapless.patch, 2026-11-20"
 removal = "migrazione separata qualificata; preservare patch upstream e identita"
 
 [[forks]]
@@ -6319,6 +6327,15 @@ source = "path:vendor/shapefile"
 manifest_sha256 = "5af38a4cd01b25f677bb277b81b0bc6dfe23220fe6a35b40cf8f1732cf5d2486"
 provenance = "snapshot Git 6e494a6ff7c31bfb0f9abd664d08b9f8fe2a97c0"
 removal = "migrazione separata qualificata; preservare patch upstream e identita"
+
+[[forks]]
+repo = "plenora-data-tools2"
+crate = "plenora-rstar"
+version = "0.12.2"
+source = "path:vendor/rstar-0.12.2-heapless"
+manifest_sha256 = "985f64c3b6f7f6e59331e3b8b49f85d080257b7b1e850780bff237546a0983ae"
+provenance = "vendor/rstar-0.12.2-heapless/PROVENANCE.md; fork di famiglia per usare heapless 0.9.4 corretto mantenendo API e algoritmi rstar 0.12.2"
+removal = "quando rstar pubblica una versione con heapless corretta"
 
 [[forks]]
 repo = "plenora-database-tools"
@@ -6425,182 +6442,6 @@ feature_scope = "lock completo, nessuna nuova attivazione"
 review_by = "2027-02-13"
 removal = "Rimuovere dopo migrazione del genitore fancy-regex e riqualifica API, target e licenze."
 upstream = "Snapshot famiglia 2026-11-13; conseguenza della prima ondata proptest riesaminata 2026-11-14."
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "generic-array"
-version = "0.12.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "as-slice@0.1.5"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "1ad850890c2fdc02fe5839d6"
-reason = "0.12.4, 0.13.3, 0.14.9, 1.4.5. crypto-common 0.1.7 impone =0.14.7: non uniformare a 0.14.9; shim 1→0.14."
-owner = "manutentori plenora-IO-tools"
-id = "E-1ad850890c2fdc02fe5839d6"
-chain = "as-slice@0.1.5 -> generic-array@0.12.4"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "generic-array"
-version = "0.14.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "heapless@0.6.1"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "7d48e89fc8386904d23174dd"
-reason = "0.12.4, 0.13.3, 0.14.9, 1.4.5. crypto-common 0.1.7 impone =0.14.7: non uniformare a 0.14.9; shim 1→0.14."
-owner = "manutentori plenora-IO-tools"
-id = "E-7d48e89fc8386904d23174dd"
-chain = "heapless@0.6.1 -> generic-array@0.14.9"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "generic-array"
-version = "0.14.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "as-slice@0.1.5"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "8aae36d7d6f01b274ed6567e"
-reason = "0.12.4, 0.13.3, 0.14.9, 1.4.5. crypto-common 0.1.7 impone =0.14.7: non uniformare a 0.14.9; shim 1→0.14."
-owner = "manutentori plenora-IO-tools"
-id = "E-8aae36d7d6f01b274ed6567e"
-chain = "as-slice@0.1.5 -> generic-array@0.14.9"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "generic-array"
-version = "0.12.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "as-slice@0.1.5"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "8befc52846d1976473f5cf65"
-reason = "0.12.4, 0.13.3, 0.14.9, 1.4.5. crypto-common 0.1.7 impone =0.14.7: non uniformare a 0.14.9; shim 1→0.14."
-owner = "manutentori plenora-IO-tools"
-id = "E-8befc52846d1976473f5cf65"
-chain = "as-slice@0.1.5 -> generic-array@0.12.4"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "generic-array"
-version = "0.14.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "heapless@0.6.1"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "992872acdc8516045a330389"
-reason = "0.12.4, 0.13.3, 0.14.9, 1.4.5. crypto-common 0.1.7 impone =0.14.7: non uniformare a 0.14.9; shim 1→0.14."
-owner = "manutentori plenora-IO-tools"
-id = "E-992872acdc8516045a330389"
-chain = "heapless@0.6.1 -> generic-array@0.14.9"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "generic-array"
-version = "0.13.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "as-slice@0.1.5"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "b279b9cc1631aa870a2e60d5"
-reason = "0.12.4, 0.13.3, 0.14.9, 1.4.5. crypto-common 0.1.7 impone =0.14.7: non uniformare a 0.14.9; shim 1→0.14."
-owner = "manutentori plenora-IO-tools"
-id = "E-b279b9cc1631aa870a2e60d5"
-chain = "as-slice@0.1.5 -> generic-array@0.13.3"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "generic-array"
-version = "0.14.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "as-slice@0.1.5"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "ca909867a91b970351de7779"
-reason = "0.12.4, 0.13.3, 0.14.9, 1.4.5. crypto-common 0.1.7 impone =0.14.7: non uniformare a 0.14.9; shim 1→0.14."
-owner = "manutentori plenora-IO-tools"
-id = "E-ca909867a91b970351de7779"
-chain = "as-slice@0.1.5 -> generic-array@0.14.9"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "generic-array"
-version = "0.13.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "as-slice@0.1.5"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "e997876f74a636869d01a307"
-reason = "0.12.4, 0.13.3, 0.14.9, 1.4.5. crypto-common 0.1.7 impone =0.14.7: non uniformare a 0.14.9; shim 1→0.14."
-owner = "manutentori plenora-IO-tools"
-id = "E-e997876f74a636869d01a307"
-chain = "as-slice@0.1.5 -> generic-array@0.13.3"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
 
 [[exceptions]]
 repo = "plenora-IO-tools"
@@ -6892,94 +6733,6 @@ upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata
 repo = "plenora-IO-tools"
 file = "fuzz/Cargo.lock"
 rule = "duplicate"
-crate = "hash32"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "heapless@0.7.17"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "7d202d705b81375be4567fd6"
-reason = "0.1.1, 0.2.1, 0.3.1. Discende da rstar/heapless opzionali IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-7d202d705b81375be4567fd6"
-chain = "heapless@0.7.17 -> hash32@0.2.1"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "hash32"
-version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "heapless@0.7.17"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "80dd71937bc15810502550ef"
-reason = "0.1.1, 0.2.1, 0.3.1. Discende da rstar/heapless opzionali IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-80dd71937bc15810502550ef"
-chain = "heapless@0.7.17 -> hash32@0.2.1"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "hash32"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "heapless@0.6.1"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "a2596220b8015be68a19feb4"
-reason = "0.1.1, 0.2.1, 0.3.1. Discende da rstar/heapless opzionali IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-a2596220b8015be68a19feb4"
-chain = "heapless@0.6.1 -> hash32@0.1.1"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "hash32"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "heapless@0.6.1"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "a9678d1cdc217ab71c1da4dd"
-reason = "0.1.1, 0.2.1, 0.3.1. Discende da rstar/heapless opzionali IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-a9678d1cdc217ab71c1da4dd"
-chain = "heapless@0.6.1 -> hash32@0.1.1"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
 crate = "hashbrown"
 version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7013,182 +6766,6 @@ reason = "0.14.5, 0.16.1, 0.17.1. spade/rsqlite-vfs 0.16, dashmap 0.14, Arrow/Pa
 owner = "manutentori plenora-IO-tools"
 id = "E-a48e51fa49dde59c62da20d8"
 chain = "rsqlite-vfs@0.1.1 -> hashbrown@0.16.1"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "heapless"
-version = "0.7.17"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "rstar@0.11.0"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "0015828a7b7e7e86dc09304c"
-reason = "0.6.1, 0.7.17, 0.8.0. Discende da rstar opzionali IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-0015828a7b7e7e86dc09304c"
-chain = "rstar@0.11.0 -> heapless@0.7.17"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "heapless"
-version = "0.7.17"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "rstar@0.9.3"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "22aadc75187de392d4186102"
-reason = "0.6.1, 0.7.17, 0.8.0. Discende da rstar opzionali IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-22aadc75187de392d4186102"
-chain = "rstar@0.9.3 -> heapless@0.7.17"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "heapless"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "rstar@0.8.4"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "2afa55991bb539dffb6bac5d"
-reason = "0.6.1, 0.7.17, 0.8.0. Discende da rstar opzionali IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-2afa55991bb539dffb6bac5d"
-chain = "rstar@0.8.4 -> heapless@0.6.1"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "heapless"
-version = "0.7.17"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "rstar@0.10.0"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "6775402504db4283b537e5a9"
-reason = "0.6.1, 0.7.17, 0.8.0. Discende da rstar opzionali IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-6775402504db4283b537e5a9"
-chain = "rstar@0.10.0 -> heapless@0.7.17"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "heapless"
-version = "0.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "rstar@0.8.4"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "8fba71a0f7492df77547abb9"
-reason = "0.6.1, 0.7.17, 0.8.0. Discende da rstar opzionali IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-8fba71a0f7492df77547abb9"
-chain = "rstar@0.8.4 -> heapless@0.6.1"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "heapless"
-version = "0.7.17"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "rstar@0.9.3"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "98d23138968fec71bbd515a4"
-reason = "0.6.1, 0.7.17, 0.8.0. Discende da rstar opzionali IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-98d23138968fec71bbd515a4"
-chain = "rstar@0.9.3 -> heapless@0.7.17"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "heapless"
-version = "0.7.17"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "rstar@0.11.0"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "d6a1dd9c7998cc23498a91dc"
-reason = "0.6.1, 0.7.17, 0.8.0. Discende da rstar opzionali IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-d6a1dd9c7998cc23498a91dc"
-chain = "rstar@0.11.0 -> heapless@0.7.17"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "heapless"
-version = "0.7.17"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "rstar@0.10.0"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "dd42788b761915d2be2a6594"
-reason = "0.6.1, 0.7.17, 0.8.0. Discende da rstar opzionali IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-dd42788b761915d2be2a6594"
-chain = "rstar@0.10.0 -> heapless@0.7.17"
 profiles = ["normal", "build", "dev"]
 target = "tutti i target registrati nel lock; attivazione non determinata"
 feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
@@ -7700,226 +7277,6 @@ upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata
 repo = "plenora-IO-tools"
 file = "fuzz/Cargo.lock"
 rule = "duplicate"
-crate = "rstar"
-version = "0.12.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "geo-types@0.7.20"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "09697c387916e56a458d7f74"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-IO-tools"
-id = "E-09697c387916e56a458d7f74"
-chain = "geo-types@0.7.20 -> rstar@0.12.2"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.9.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "geo-types@0.7.20"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "139068e48e5c9a9dc85b8310"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-IO-tools"
-id = "E-139068e48e5c9a9dc85b8310"
-chain = "geo-types@0.7.20 -> rstar@0.9.3"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.10.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "geo-types@0.7.20"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "1726644ddf4ccaa05386681e"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-IO-tools"
-id = "E-1726644ddf4ccaa05386681e"
-chain = "geo-types@0.7.20 -> rstar@0.10.0"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.8.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "geo-types@0.7.20"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "29fc58aa5777315be98b47a7"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-IO-tools"
-id = "E-29fc58aa5777315be98b47a7"
-chain = "geo-types@0.7.20 -> rstar@0.8.4"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.9.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "geo-types@0.7.20"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "3b85ec6f97a9981138558032"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-IO-tools"
-id = "E-3b85ec6f97a9981138558032"
-chain = "geo-types@0.7.20 -> rstar@0.9.3"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.10.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "geo-types@0.7.20"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "4c0329a3ab5ef662aa933fc9"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-IO-tools"
-id = "E-4c0329a3ab5ef662aa933fc9"
-chain = "geo-types@0.7.20 -> rstar@0.10.0"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.8.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "geo-types@0.7.20"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "93c1bb89bea24793c3897962"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-IO-tools"
-id = "E-93c1bb89bea24793c3897962"
-chain = "geo-types@0.7.20 -> rstar@0.8.4"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.12.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "geo-types@0.7.20"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "b4d23574f1b51e54db474164"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-IO-tools"
-id = "E-b4d23574f1b51e54db474164"
-chain = "geo-types@0.7.20 -> rstar@0.12.2"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.11.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "geo-types@0.7.20"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "c78a42f0d6fee127da62e8a9"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-IO-tools"
-id = "E-c78a42f0d6fee127da62e8a9"
-chain = "geo-types@0.7.20 -> rstar@0.11.0"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.11.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "geo-types@0.7.20"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "e05fe3b45495c80e4e5eb8f8"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-IO-tools"
-id = "E-e05fe3b45495c80e4e5eb8f8"
-chain = "geo-types@0.7.20 -> rstar@0.11.0"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
 crate = "rustix"
 version = "0.38.44"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7953,50 +7310,6 @@ reason = "0.38.44, 1.1.6. Vincoli dei genitori nelle catene; soluzione upstream 
 owner = "manutentori plenora-IO-tools"
 id = "E-8110fa8b0947e699560613ee"
 chain = "atomicwrites@0.4.4 -> rustix@0.38.44"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "spin"
-version = "0.9.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "heapless@0.7.17"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "074e8aa189e4818949283b67"
-reason = "0.10.1, 0.9.9. IO heapless 0.7; S crc-fast 1.10."
-owner = "manutentori plenora-IO-tools"
-id = "E-074e8aa189e4818949283b67"
-chain = "heapless@0.7.17 -> spin@0.9.9"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "spin"
-version = "0.9.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "heapless@0.7.17"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "25b5fe963f84a5c0a113322e"
-reason = "0.10.1, 0.9.9. IO heapless 0.7; S crc-fast 1.10."
-owner = "manutentori plenora-IO-tools"
-id = "E-25b5fe963f84a5c0a113322e"
-chain = "heapless@0.7.17 -> spin@0.9.9"
 profiles = ["normal", "build", "dev"]
 target = "tutti i target registrati nel lock; attivazione non determinata"
 feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
@@ -8437,28 +7750,6 @@ reason = "2.0.119, 3.0.6. Uniformare 3.x→3.0.6; syn 2 resta PyO3/altre macro; 
 owner = "manutentori plenora-IO-tools"
 id = "E-c65d9fd688ee4faef52b805d"
 chain = "tracing-attributes@0.1.31 -> syn@2.0.119"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-IO-tools"
-file = "scripts/arrow-api/Cargo.lock"
-rule = "duplicate"
-crate = "syn"
-version = "2.0.119"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "arrow-api-inventory"
-parent_source = "path"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "ef7896f7d530525d9cc316f8"
-reason = "2.0.119, 3.0.6. Uniformare 3.x→3.0.6; syn 2 resta PyO3/altre macro; pin dev DB/IO."
-owner = "manutentori plenora-IO-tools"
-id = "E-ef7896f7d530525d9cc316f8"
-chain = "arrow-api-inventory -> syn@2.0.119"
 profiles = ["normal", "build", "dev"]
 target = "tutti i target registrati nel lock; attivazione non determinata"
 feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
@@ -9529,28 +8820,6 @@ rule = "duplicate"
 crate = "getrandom"
 version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "tempfile@3.27.0"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "4c0531acc1b1df2be7719a29"
-reason = "tempfile >=0.3,<0.5 consente entrambe le linee; nei lock autonomi Cargo condivide 0.3.4 con ahash ^0.3. Residuo della risoluzione, non vincolo obbligato; unificare a 0.4 quando possibile senza spostare ahash."
-owner = "manutentori plenora-data-tools2"
-id = "E-4c0531acc1b1df2be7719a29"
-chain = "tempfile@3.27.0 -> getrandom@0.3.4"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "Data 5.0.0: lock risolti e manifesti genitori; revisione 2026-11-14, scadenza originaria conservata."
-
-[[exceptions]]
-repo = "plenora-data-tools2"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "getrandom"
-version = "0.3.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
 parent = "ahash@0.8.12"
 parent_source = "registry+https://github.com/rust-lang/crates.io-index"
 detail = "linea incompatibile nel perimetro di famiglia"
@@ -9993,138 +9262,6 @@ reason = "5.3.0, 6.0.0. Vincoli dei genitori nelle catene; soluzione upstream no
 owner = "manutentori plenora-data-tools2"
 id = "E-689357a6f64376d981013339"
 chain = "getrandom@0.3.4 -> r-efi@5.3.0"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-data-tools2"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.12.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "geo-types@0.7.20"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "18b385c806cf8ee9f81d8326"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-data-tools2"
-id = "E-18b385c806cf8ee9f81d8326"
-chain = "geo-types@0.7.20 -> rstar@0.12.2"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-data-tools2"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.12.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "plenora-kernels-geo"
-parent_source = "path"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "5a4d48f46354806bbd5d4837"
-reason = "Solo major locale; pin rstar 0.12.2 e API geo invariati, migrazione 0.13 fuori dalla prima ondata."
-owner = "manutentori plenora-data-tools2"
-id = "E-5a4d48f46354806bbd5d4837"
-chain = "plenora-kernels-geo -> rstar@0.12.2"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "Data 6.0.0 non rilasciata: lock e manifesti al commit 9aea56657eb8f3042fbfc0e51e477484918246df; revisione 2026-11-15, scadenza originaria conservata."
-
-[[exceptions]]
-repo = "plenora-data-tools2"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.12.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "geo-types@0.7.20"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "69ae31ca22151c7a8cbe0435"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-data-tools2"
-id = "E-69ae31ca22151c7a8cbe0435"
-chain = "geo-types@0.7.20 -> rstar@0.12.2"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-data-tools2"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.12.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "plenora-geo"
-parent_source = "path"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "6c7bb536ad2e1179795e4523"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-data-tools2"
-id = "E-6c7bb536ad2e1179795e4523"
-chain = "plenora-geo -> rstar@0.12.2"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-data-tools2"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.12.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "plenora-kernels-geo"
-parent_source = "path"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "cf485fb551e86c414eb56ea2"
-reason = "Solo major locale; pin rstar 0.12.2 e API geo invariati, migrazione 0.13 fuori dalla prima ondata."
-owner = "manutentori plenora-data-tools2"
-id = "E-cf485fb551e86c414eb56ea2"
-chain = "plenora-kernels-geo -> rstar@0.12.2"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "Data 6.0.0 non rilasciata: lock e manifesti al commit 9aea56657eb8f3042fbfc0e51e477484918246df; revisione 2026-11-15, scadenza originaria conservata."
-
-[[exceptions]]
-repo = "plenora-data-tools2"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "rstar"
-version = "0.12.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "plenora-geo"
-parent_source = "path"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "43e5ae2d371b68df7851cf83"
-reason = "0.10.0, 0.11.0, 0.12.2, 0.13.0, 0.8.4, 0.9.3. IO: sei dipendenze opzionali geo-types; D usa 0.12.2."
-owner = "manutentori plenora-data-tools2"
-id = "E-43e5ae2d371b68df7851cf83"
-chain = "plenora-geo -> rstar@0.12.2"
 profiles = ["normal", "build", "dev"]
 target = "tutti i target registrati nel lock; attivazione non determinata"
 feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
@@ -14485,50 +13622,6 @@ review_by = "2027-02-13"
 removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
 upstream = "Resoconto candidato 14/11 e Cargo.lock congelato in aggiornamento-14-11/candidati; scadenza conservata."
 sample = "plenora-rest-tools"
-
-[[exceptions]]
-repo = "plenora-rest-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "windows-sys"
-version = "0.52.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "winapi-util@0.1.11"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "4d8a532bde2f67af22b7d5d9"
-reason = "0.52.0, 0.59.0, 0.60.2, 0.61.2. Intervalli larghi riallineabili; ring 0.52, fs-set-times <0.60 e io-extras <=0.60 impediscono unicità."
-owner = "manutentori plenora-rest-tools"
-id = "E-4d8a532bde2f67af22b7d5d9"
-chain = "winapi-util@0.1.11 -> windows-sys@0.52.0"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-rest-tools"
-file = "fuzz/Cargo.lock"
-rule = "duplicate"
-crate = "windows-sys"
-version = "0.52.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "rustls-platform-verifier@0.7.1"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "5b7a99d0716ba496be7419e5"
-reason = "0.52.0, 0.59.0, 0.60.2, 0.61.2. Intervalli larghi riallineabili; ring 0.52, fs-set-times <0.60 e io-extras <=0.60 impediscono unicità."
-owner = "manutentori plenora-rest-tools"
-id = "E-5b7a99d0716ba496be7419e5"
-chain = "rustls-platform-verifier@0.7.1 -> windows-sys@0.52.0"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
 
 [[exceptions]]
 repo = "plenora-rest-tools"
@@ -19390,161 +18483,6 @@ repo = "plenora-storage-tools"
 file = "Cargo.lock"
 rule = "duplicate"
 crate = "windows-sys"
-version = "0.60.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "socket2@0.6.5"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "1f867a4b1cf8b9791cf0eaee"
-reason = "0.52.0, 0.59.0, 0.60.2, 0.61.2. Intervalli larghi riallineabili; ring 0.52, fs-set-times <0.60 e io-extras <=0.60 impediscono unicità."
-owner = "manutentori plenora-storage-tools"
-id = "E-1f867a4b1cf8b9791cf0eaee"
-chain = "socket2@0.6.5 -> windows-sys@0.60.2"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-storage-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "windows-sys"
-version = "0.60.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "anstyle-query@1.1.5"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "221c78d589698deaa3f8530f"
-reason = "0.52.0, 0.59.0, 0.60.2, 0.61.2. Intervalli larghi riallineabili; ring 0.52, fs-set-times <0.60 e io-extras <=0.60 impediscono unicità."
-owner = "manutentori plenora-storage-tools"
-id = "E-221c78d589698deaa3f8530f"
-chain = "anstyle-query@1.1.5 -> windows-sys@0.60.2"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-storage-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "windows-sys"
-version = "0.59.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "errno@0.3.14"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "3a8ca0d0e01807c17cb5f458"
-reason = "0.52.0, 0.59.0, 0.60.2, 0.61.2. Intervalli larghi riallineabili; ring 0.52, fs-set-times <0.60 e io-extras <=0.60 impediscono unicità."
-owner = "manutentori plenora-storage-tools"
-id = "E-3a8ca0d0e01807c17cb5f458"
-chain = "errno@0.3.14 -> windows-sys@0.59.0"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-storage-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "windows-sys"
-version = "0.59.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "rustix@1.1.6"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "4903e537862bc530e2feb77d"
-reason = "0.52.0, 0.59.0, 0.60.2, 0.61.2. Intervalli larghi riallineabili; ring 0.52, fs-set-times <0.60 e io-extras <=0.60 impediscono unicità."
-owner = "manutentori plenora-storage-tools"
-id = "E-4903e537862bc530e2feb77d"
-chain = "rustix@1.1.6 -> windows-sys@0.59.0"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-storage-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "windows-sys"
-version = "0.60.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "cap-primitives@4.0.3"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "5b4ed0f6837d2ca21ed2224c"
-reason = "0.52.0, 0.59.0, 0.60.2, 0.61.2. Intervalli larghi riallineabili; ring 0.52, fs-set-times <0.60 e io-extras <=0.60 impediscono unicità."
-owner = "manutentori plenora-storage-tools"
-id = "E-5b4ed0f6837d2ca21ed2224c"
-chain = "cap-primitives@4.0.3 -> windows-sys@0.60.2"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-storage-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "windows-sys"
-version = "0.60.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "anstyle-wincon@3.0.11"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "6bae0fef9f014a2e951e290a"
-reason = "0.52.0, 0.59.0, 0.60.2, 0.61.2. Intervalli larghi riallineabili; ring 0.52, fs-set-times <0.60 e io-extras <=0.60 impediscono unicità."
-owner = "manutentori plenora-storage-tools"
-id = "E-6bae0fef9f014a2e951e290a"
-chain = "anstyle-wincon@3.0.11 -> windows-sys@0.60.2"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-storage-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "windows-sys"
-version = "0.59.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "quinn-udp@0.5.16"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "6d5d86e17579d04543f201fe"
-reason = "Patch di sicurezza; conserva il ramo Windows 0.59 nel lock completo."
-owner = "manutentori plenora-storage-tools"
-id = "E-6d5d86e17579d04543f201fe"
-chain = "quinn-udp@0.5.16 -> windows-sys@0.59.0"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "Resoconto candidato 14/11 e Cargo.lock congelato in aggiornamento-14-11/candidati; scadenza conservata."
-sample = "plenora-storage-tools"
-
-[[exceptions]]
-repo = "plenora-storage-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "windows-sys"
 version = "0.52.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 parent = "ring@0.17.14"
@@ -19591,28 +18529,6 @@ rule = "duplicate"
 crate = "windows-sys"
 version = "0.59.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "tempfile@3.27.0"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "9e3e3237c1e8a14086c7ae29"
-reason = "0.52.0, 0.59.0, 0.60.2, 0.61.2. Intervalli larghi riallineabili; ring 0.52, fs-set-times <0.60 e io-extras <=0.60 impediscono unicità."
-owner = "manutentori plenora-storage-tools"
-id = "E-9e3e3237c1e8a14086c7ae29"
-chain = "tempfile@3.27.0 -> windows-sys@0.59.0"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-storage-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "windows-sys"
-version = "0.59.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
 parent = "fs-set-times@0.20.3"
 parent_source = "registry+https://github.com/rust-lang/crates.io-index"
 detail = "linea incompatibile nel perimetro di famiglia"
@@ -19643,51 +18559,6 @@ reason = "0.52.0, 0.59.0, 0.60.2, 0.61.2. Intervalli larghi riallineabili; ring 
 owner = "manutentori plenora-storage-tools"
 id = "E-ab6b25ea14d951f6b70d08d1"
 chain = "io-extras@0.19.0 -> windows-sys@0.60.2"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "RACCOLTA.md appendici C/E/F; disponibilita successiva non verificata"
-
-[[exceptions]]
-repo = "plenora-storage-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "windows-sys"
-version = "0.59.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "rustls-platform-verifier@0.7.1"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "cb27ef09540bc16c380909c4"
-reason = "Aggiornamento prima ondata; conserva il ramo Windows 0.59 nel lock completo."
-owner = "manutentori plenora-storage-tools"
-id = "E-cb27ef09540bc16c380909c4"
-chain = "rustls-platform-verifier@0.7.1 -> windows-sys@0.59.0"
-profiles = ["normal", "build", "dev"]
-target = "tutti i target registrati nel lock; attivazione non determinata"
-feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
-review_by = "2027-02-13"
-removal = "Rimuovere quando questo arco/identita non viola piu la baseline; migrare il genitore e riqualificare API, target, licenze e SBOM."
-upstream = "Resoconto candidato 14/11 e Cargo.lock congelato in aggiornamento-14-11/candidati; scadenza conservata."
-sample = "plenora-storage-tools"
-
-[[exceptions]]
-repo = "plenora-storage-tools"
-file = "Cargo.lock"
-rule = "duplicate"
-crate = "windows-sys"
-version = "0.59.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-parent = "winapi-util@0.1.11"
-parent_source = "registry+https://github.com/rust-lang/crates.io-index"
-detail = "linea incompatibile nel perimetro di famiglia"
-key = "e949bdea17e2b3c5e7f67c81"
-reason = "0.52.0, 0.59.0, 0.60.2, 0.61.2. Intervalli larghi riallineabili; ring 0.52, fs-set-times <0.60 e io-extras <=0.60 impediscono unicità."
-owner = "manutentori plenora-storage-tools"
-id = "E-e949bdea17e2b3c5e7f67c81"
-chain = "winapi-util@0.1.11 -> windows-sys@0.59.0"
 profiles = ["normal", "build", "dev"]
 target = "tutti i target registrati nel lock; attivazione non determinata"
 feature_scope = "lock completo incluse feature opzionali; non autorizza una nuova attivazione"
@@ -21006,7 +19877,7 @@ license = "Apache-2.0 AND MIT"
 features = ["ffi"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["arrow-cmp@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-pyarrow@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-cli@13.1.0: =60.1.0", "plenora-database-core@13.1.0: =60.1.0", "plenora-db-postgres@13.1.0: =60.1.0"]
+parents = ["arrow-cmp@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-pyarrow@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-cli@13.2.0: =60.1.0", "plenora-database-core@13.2.0: =60.1.0", "plenora-db-postgres@13.2.0: =60.1.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -21066,7 +19937,7 @@ license = "Apache-2.0"
 features = ["default"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["plenora-database-cli@13.1.0: =60.1.0", "plenora-database-engine@13.1.0: =60.1.0", "plenora-database-py@13.1.0: =60.1.0"]
+parents = ["plenora-database-cli@13.2.0: =60.1.0", "plenora-database-engine@13.2.0: =60.1.0", "plenora-database-py@13.2.0: =60.1.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -21081,7 +19952,7 @@ license = "Apache-2.0"
 features = []
 license_allowed = true
 drivers = []
-parents = ["plenora-database-py@13.1.0: =60.1.0"]
+parents = ["plenora-database-py@13.2.0: =60.1.0"]
 reason = "Supporto workspace/test/fuzz; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -21096,7 +19967,7 @@ license = "Apache-2.0"
 features = ["bitflags", "ffi", "serde"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["arrow-array@60.1.0: ^60.1.0", "arrow-cmp@60.1.0: ^60.1.0", "arrow-data@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-pyarrow@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-cli@13.1.0: =60.1.0", "plenora-database-core@13.1.0: =60.1.0", "plenora-db-postgres@13.1.0: =60.1.0"]
+parents = ["arrow-array@60.1.0: ^60.1.0", "arrow-cmp@60.1.0: ^60.1.0", "arrow-data@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-pyarrow@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-cli@13.2.0: =60.1.0", "plenora-database-core@13.2.0: =60.1.0", "plenora-db-postgres@13.2.0: =60.1.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -21231,7 +20102,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "default", "simd-unsafe", "std"]
 license_allowed = true
 drivers = []
-parents = ["plenora-database-cli@13.1.0: =0.23.1"]
+parents = ["plenora-database-cli@13.2.0: =0.23.1"]
 reason = "Supporto workspace/test/fuzz; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -21366,7 +20237,7 @@ license = "MIT"
 features = ["default", "std"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["arrow-buffer@60.1.0: ^1.4", "asynchronous-codec@0.7.0: ^1", "mysql_async@0.37.1: ^1.4", "mysql_common@0.37.3: ^1.0", "plenora-db-postgres@13.1.0: =1.12.1", "plenora-oracle-rs@0.1.7: ^1", "postgres-protocol@0.6.12: ^1.11", "postgres-types@0.2.14: ^1.11", "tiberius-ng@0.13.1: ^1.0", "tokio-postgres@0.7.18: ^1.11", "tokio-util@0.7.19: ^1.5.0", "tokio@1.53.3: ^1.2.1"]
+parents = ["arrow-buffer@60.1.0: ^1.4", "asynchronous-codec@0.7.0: ^1", "mysql_async@0.37.1: ^1.4", "mysql_common@0.37.3: ^1.0", "plenora-db-postgres@13.2.0: =1.12.1", "plenora-oracle-rs@0.1.7: ^1", "postgres-protocol@0.6.12: ^1.11", "postgres-types@0.2.14: ^1.11", "tiberius-ng@0.13.1: ^1.0", "tokio-postgres@0.7.18: ^1.11", "tokio-util@0.7.19: ^1.5.0", "tokio@1.53.3: ^1.2.1"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -21441,7 +20312,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "clock", "default", "iana-time-zone", "js-sys", "now", "oldtime", "serde", "std", "wasm-bindgen", "wasmbind", "winapi", "windows-link"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["arrow-array@60.1.0: ^0.4.40", "mysql_common@0.37.3: ^0.4.20", "plenora-database-engine@13.1.0: =0.4.45", "plenora-database-testkit@13.1.0: =0.4.45", "plenora-db-db2@13.1.0: =0.4.45", "plenora-db-mysql@13.1.0: =0.4.45", "plenora-db-oracle@13.1.0: =0.4.45", "plenora-db-postgres@13.1.0: =0.4.45", "plenora-db-sqlserver@13.1.0: =0.4.45", "plenora-oracle-rs@0.1.7: ^0.4", "postgres-types@0.2.14: ^0.4.33", "tiberius-ng@0.13.1: ^0.4, ^0.4.38"]
+parents = ["arrow-array@60.1.0: ^0.4.40", "mysql_common@0.37.3: ^0.4.20", "plenora-database-engine@13.2.0: =0.4.45", "plenora-database-testkit@13.2.0: =0.4.45", "plenora-db-db2@13.2.0: =0.4.45", "plenora-db-mysql@13.2.0: =0.4.45", "plenora-db-oracle@13.2.0: =0.4.45", "plenora-db-postgres@13.2.0: =0.4.45", "plenora-db-sqlserver@13.2.0: =0.4.45", "plenora-oracle-rs@0.1.7: ^0.4", "postgres-types@0.2.14: ^0.4.33", "tiberius-ng@0.13.1: ^0.4, ^0.4.38"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -22116,7 +20987,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "async-await", "async-await-macro", "default", "futures-io", "futures-macro", "futures-sink", "io", "memchr", "sink", "slab", "std"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["asynchronous-codec@0.7.0: ^0.3", "js-sys@0.3.105: ^0.3.31", "mysql_async@0.37.1: ^0.3", "plenora-db-mysql@13.1.0: =0.3.34", "plenora-db-postgres@13.1.0: =0.3.34", "plenora-db-sqlserver@13.1.0: =0.3.34", "pyo3-async-runtimes@0.29.0: ^0.3", "tiberius-ng@0.13.1: ^0.3", "tokio-postgres@0.7.18: ^0.3"]
+parents = ["asynchronous-codec@0.7.0: ^0.3", "js-sys@0.3.105: ^0.3.31", "mysql_async@0.37.1: ^0.3", "plenora-db-mysql@13.2.0: =0.3.34", "plenora-db-postgres@13.2.0: =0.3.34", "plenora-db-sqlserver@13.2.0: =0.3.34", "pyo3-async-runtimes@0.29.0: ^0.3", "tiberius-ng@0.13.1: ^0.3", "tokio-postgres@0.7.18: ^0.3"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -22791,7 +21662,7 @@ license = "MIT OR Apache-2.0"
 features = ["chrono", "minimal-rust", "ring", "rustls", "rustls-tls", "tls12", "tokio-rustls", "webpki-roots"]
 license_allowed = true
 drivers = ["mariadb", "mysql"]
-parents = ["plenora-db-mysql@13.1.0: *"]
+parents = ["plenora-db-mysql@13.2.0: *"]
 reason = "Supporto driver mariadb, mysql; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -22806,7 +21677,7 @@ license = "MIT OR Apache-2.0"
 features = ["chrono"]
 license_allowed = true
 drivers = ["mariadb", "mysql"]
-parents = ["mysql_async@0.37.1: =0.37.3", "plenora-db-mysql@13.1.0: *"]
+parents = ["mysql_async@0.37.1: =0.37.3", "plenora-db-mysql@13.2.0: *"]
 reason = "Supporto driver mariadb, mysql; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -22926,7 +21797,7 @@ license = "MIT"
 features = ["odbc_version_3_80"]
 license_allowed = true
 drivers = ["db2"]
-parents = ["plenora-db-db2@13.1.0: =29.0.0"]
+parents = ["plenora-db-db2@13.2.0: =29.0.0"]
 reason = "Supporto driver db2; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23151,7 +22022,7 @@ license = "MIT OR Apache-2.0"
 features = []
 license_allowed = true
 drivers = ["oracle"]
-parents = ["plenora-db-oracle@13.1.0: *"]
+parents = ["plenora-db-oracle@13.2.0: *"]
 reason = "Supporto driver oracle; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23271,7 +22142,7 @@ license = "MIT OR Apache-2.0"
 features = ["abi3", "abi3-py314", "abi3-py315", "default", "extension-module", "macros", "pyo3-macros", "serde"]
 license_allowed = true
 drivers = []
-parents = ["arrow-pyarrow@60.1.0: ^0.29.0", "plenora-database-py@13.1.0: =0.29.2", "pyo3-async-runtimes@0.29.0: ^0.29"]
+parents = ["arrow-pyarrow@60.1.0: ^0.29.0", "plenora-database-py@13.2.0: =0.29.2", "pyo3-async-runtimes@0.29.0: ^0.29"]
 reason = "Supporto workspace/test/fuzz; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23286,7 +22157,7 @@ license = "Apache-2.0"
 features = ["default", "tokio", "tokio-runtime"]
 license_allowed = true
 drivers = []
-parents = ["plenora-database-py@13.1.0: =0.29.0"]
+parents = ["plenora-database-py@13.2.0: =0.29.0"]
 reason = "Supporto workspace/test/fuzz; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23571,7 +22442,7 @@ license = "Apache-2.0 OR ISC OR MIT"
 features = ["aws-lc-rs", "aws_lc_rs", "log", "logging", "ring", "std", "tls12"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^0.23.14", "plenora-database-cli@13.1.0: =0.23.46", "plenora-database-py@13.1.0: =0.23.46", "plenora-db-oracle@13.1.0: =0.23.46", "plenora-db-postgres@13.1.0: =0.23.46", "plenora-oracle-rs@0.1.7: ^0.23", "tokio-postgres-rustls@0.14.0: ^0.23", "tokio-rustls@0.26.5: ^0.23.27"]
+parents = ["mysql_async@0.37.1: ^0.23.14", "plenora-database-cli@13.2.0: =0.23.46", "plenora-database-py@13.2.0: =0.23.46", "plenora-db-oracle@13.2.0: =0.23.46", "plenora-db-postgres@13.2.0: =0.23.46", "plenora-oracle-rs@0.1.7: ^0.23", "tokio-postgres-rustls@0.14.0: ^0.23", "tokio-rustls@0.26.5: ^0.23.27"]
 reason = "Supporto driver mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23766,7 +22637,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "derive", "serde_derive", "std"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["arrow-schema@60.1.0: ^1.0", "chrono@0.4.45: ^1.0.99", "mysql_async@0.37.1: ^1", "mysql_common@0.37.3: ^1", "phf@0.13.1: ^1.0", "plenora-database-cli@13.1.0: =1.0.229", "plenora-database-core@13.1.0: =1.0.229", "plenora-database-engine@13.1.0: =1.0.229", "plenora-database-sql@13.1.0: =1.0.229", "plenora-database-testkit@13.1.0: =1.0.229", "plenora-db-db2@13.1.0: =1.0.229", "plenora-db-mysql@13.1.0: =1.0.229", "plenora-db-oracle@13.1.0: =1.0.229", "plenora-db-postgres@13.1.0: =1.0.229", "plenora-db-sqlserver@13.1.0: =1.0.229", "plenora-oracle-rs@0.1.7: ^1", "pyo3@0.29.2: ^1.0", "serde_json@1.0.154: ^1.0.194, ^1.0.220", "url@2.5.9: ^1.0"]
+parents = ["arrow-schema@60.1.0: ^1.0", "chrono@0.4.45: ^1.0.99", "mysql_async@0.37.1: ^1", "mysql_common@0.37.3: ^1", "phf@0.13.1: ^1.0", "plenora-database-cli@13.2.0: =1.0.229", "plenora-database-core@13.2.0: =1.0.229", "plenora-database-engine@13.2.0: =1.0.229", "plenora-database-sql@13.2.0: =1.0.229", "plenora-database-testkit@13.2.0: =1.0.229", "plenora-db-db2@13.2.0: =1.0.229", "plenora-db-mysql@13.2.0: =1.0.229", "plenora-db-oracle@13.2.0: =1.0.229", "plenora-db-postgres@13.2.0: =1.0.229", "plenora-db-sqlserver@13.2.0: =1.0.229", "plenora-oracle-rs@0.1.7: ^1", "pyo3@0.29.2: ^1.0", "serde_json@1.0.154: ^1.0.194, ^1.0.220", "url@2.5.9: ^1.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23811,7 +22682,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "float_roundtrip", "std"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["mysql_common@0.37.3: ^1", "plenora-database-cli@13.1.0: =1.0.154", "plenora-database-core@13.1.0: =1.0.154", "plenora-database-engine@13.1.0: =1.0.154", "plenora-database-py@13.1.0: =1.0.154", "plenora-database-sql@13.1.0: =1.0.154", "plenora-database-testkit@13.1.0: =1.0.154", "plenora-db-db2@13.1.0: =1.0.154", "plenora-db-mysql@13.1.0: =1.0.154", "plenora-db-oracle@13.1.0: =1.0.154", "plenora-db-postgres@13.1.0: =1.0.154", "plenora-db-sqlserver@13.1.0: =1.0.154", "plenora-oracle-rs@0.1.7: ^1", "postgres-types@0.2.14: ^1.0.144"]
+parents = ["mysql_common@0.37.3: ^1", "plenora-database-cli@13.2.0: =1.0.154", "plenora-database-core@13.2.0: =1.0.154", "plenora-database-engine@13.2.0: =1.0.154", "plenora-database-py@13.2.0: =1.0.154", "plenora-database-sql@13.2.0: =1.0.154", "plenora-database-testkit@13.2.0: =1.0.154", "plenora-db-db2@13.2.0: =1.0.154", "plenora-db-mysql@13.2.0: =1.0.154", "plenora-db-oracle@13.2.0: =1.0.154", "plenora-db-postgres@13.2.0: =1.0.154", "plenora-db-sqlserver@13.2.0: =1.0.154", "plenora-oracle-rs@0.1.7: ^1", "postgres-types@0.2.14: ^1.0.144"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23856,7 +22727,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "default", "oid"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["plenora-database-cli@13.1.0: =0.11.0", "plenora-database-core@13.1.0: =0.11.0", "plenora-database-engine@13.1.0: =0.11.0", "plenora-database-sql@13.1.0: =0.11.0", "plenora-db-mysql@13.1.0: =0.11.0", "plenora-db-oracle@13.1.0: =0.11.0", "plenora-db-postgres@13.1.0: =0.11.0", "plenora-db-sqlserver@13.1.0: =0.11.0", "postgres-protocol@0.6.12: ^0.11", "tokio-postgres-rustls@0.14.0: ^0.11"]
+parents = ["plenora-database-cli@13.2.0: =0.11.0", "plenora-database-core@13.2.0: =0.11.0", "plenora-database-engine@13.2.0: =0.11.0", "plenora-database-sql@13.2.0: =0.11.0", "plenora-db-mysql@13.2.0: =0.11.0", "plenora-db-oracle@13.2.0: =0.11.0", "plenora-db-postgres@13.2.0: =0.11.0", "plenora-db-sqlserver@13.2.0: =0.11.0", "postgres-protocol@0.6.12: ^0.11", "tokio-postgres-rustls@0.14.0: ^0.11"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -23991,7 +22862,7 @@ license = "Apache-2.0"
 features = ["std"]
 license_allowed = true
 drivers = ["db2", "sqlserver"]
-parents = ["plenora-db-db2@13.1.0: =0.63.0", "plenora-db-sqlserver@13.1.0: =0.63.0"]
+parents = ["plenora-db-db2@13.2.0: =0.63.0", "plenora-db-sqlserver@13.2.0: =0.63.0"]
 reason = "Supporto driver db2, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24066,7 +22937,7 @@ license = "MIT OR Apache-2.0"
 features = ["clone-impls", "default", "derive", "extra-traits", "fold", "full", "parsing", "printing", "proc-macro", "visit", "visit-mut"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["async-trait@0.1.92: ^3", "displaydoc@0.2.7: ^3.0", "futures-macro@0.3.34: ^3.0", "multiversion-macros@0.9.0: ^3", "plenora-database-core@13.1.0: =3.0.6", "serde_derive@1.0.229: ^3", "synstructure@0.14.0: ^3", "thiserror-impl@2.0.21: ^3", "tokio-macros@2.7.2: ^3.0", "wasm-bindgen-macro-support@0.2.128: ^3.0", "yoke-derive@0.8.4: ^3.0", "zerofrom-derive@0.1.8: ^3.0", "zerovec-derive@0.11.6: ^3.0"]
+parents = ["async-trait@0.1.92: ^3", "displaydoc@0.2.7: ^3.0", "futures-macro@0.3.34: ^3.0", "multiversion-macros@0.9.0: ^3", "plenora-database-core@13.2.0: =3.0.6", "serde_derive@1.0.229: ^3", "synstructure@0.14.0: ^3", "thiserror-impl@2.0.21: ^3", "tokio-macros@2.7.2: ^3.0", "wasm-bindgen-macro-support@0.2.128: ^3.0", "yoke-derive@0.8.4: ^3.0", "zerofrom-derive@0.1.8: ^3.0", "zerovec-derive@0.11.6: ^3.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24126,7 +22997,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "std"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^2", "mysql_common@0.37.3: ^2", "odbc-api@29.0.0: ^2.0.18", "plenora-database-core@13.1.0: =2.0.21", "tiberius-ng@0.13.1: ^2"]
+parents = ["mysql_async@0.37.1: ^2", "mysql_common@0.37.3: ^2", "odbc-api@29.0.0: ^2.0.18", "plenora-database-core@13.2.0: =2.0.21", "tiberius-ng@0.13.1: ^2"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24171,7 +23042,7 @@ license = "MIT OR Apache-2.0"
 features = ["chrono", "rustls", "rustls-native-certs", "tds73", "tokio-rustls", "tokio-util"]
 license_allowed = true
 drivers = ["sqlserver"]
-parents = ["plenora-db-sqlserver@13.1.0: =0.13.1"]
+parents = ["plenora-db-sqlserver@13.2.0: =0.13.1"]
 reason = "Supporto driver sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24276,7 +23147,7 @@ license = "MIT"
 features = ["bytes", "default", "fs", "io-util", "libc", "macros", "mio", "net", "rt", "rt-multi-thread", "socket2", "sync", "time", "tokio-macros", "windows-sys"]
 license_allowed = true
 drivers = ["db2", "mariadb", "mysql", "oracle", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^1.0", "plenora-database-cli@13.1.0: =1.53.3", "plenora-database-engine@13.1.0: =1.53.3", "plenora-database-py@13.1.0: =1.53.3", "plenora-database-testkit@13.1.0: =1.53.3", "plenora-db-db2@13.1.0: =1.53.3", "plenora-db-mysql@13.1.0: =1.53.3", "plenora-db-oracle@13.1.0: =1.53.3", "plenora-db-postgres@13.1.0: =1.53.3", "plenora-db-sqlserver@13.1.0: =1.53.3", "plenora-oracle-rs@0.1.7: ^1", "pyo3-async-runtimes@0.29.0: ^1.13", "tokio-postgres-rustls@0.14.0: ^1", "tokio-postgres@0.7.18: ^1.0, ^1.27", "tokio-rustls@0.26.5: ^1.0", "tokio-util@0.7.19: ^1.0.0, ^1.47.0"]
+parents = ["mysql_async@0.37.1: ^1.0", "plenora-database-cli@13.2.0: =1.53.3", "plenora-database-engine@13.2.0: =1.53.3", "plenora-database-py@13.2.0: =1.53.3", "plenora-database-testkit@13.2.0: =1.53.3", "plenora-db-db2@13.2.0: =1.53.3", "plenora-db-mysql@13.2.0: =1.53.3", "plenora-db-oracle@13.2.0: =1.53.3", "plenora-db-postgres@13.2.0: =1.53.3", "plenora-db-sqlserver@13.2.0: =1.53.3", "plenora-oracle-rs@0.1.7: ^1", "pyo3-async-runtimes@0.29.0: ^1.13", "tokio-postgres-rustls@0.14.0: ^1", "tokio-postgres@0.7.18: ^1.0, ^1.27", "tokio-rustls@0.26.5: ^1.0", "tokio-util@0.7.19: ^1.0.0, ^1.47.0"]
 reason = "Supporto driver db2, mariadb, mysql, oracle, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24306,7 +23177,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "runtime", "with-chrono-0_4", "with-serde_json-1"]
 license_allowed = true
 drivers = ["postgres"]
-parents = ["plenora-db-postgres@13.1.0: =0.7.18", "tokio-postgres-rustls@0.14.0: ^0.7"]
+parents = ["plenora-db-postgres@13.2.0: =0.7.18", "tokio-postgres-rustls@0.14.0: ^0.7"]
 reason = "Supporto driver postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24321,7 +23192,7 @@ license = "MIT"
 features = ["default", "ring", "webpki-roots"]
 license_allowed = true
 drivers = ["postgres"]
-parents = ["plenora-db-postgres@13.1.0: =0.14.0"]
+parents = ["plenora-db-postgres@13.2.0: =0.14.0"]
 reason = "Supporto driver postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24351,7 +23222,7 @@ license = "MIT"
 features = ["codec", "compat", "default", "futures-io", "io", "libc"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^0.7.2", "plenora-db-sqlserver@13.1.0: =0.7.19", "tiberius-ng@0.13.1: ^0.7", "tokio-postgres@0.7.18: ^0.7"]
+parents = ["mysql_async@0.37.1: ^0.7.2", "plenora-db-sqlserver@13.2.0: =0.7.19", "tiberius-ng@0.13.1: ^0.7", "tokio-postgres@0.7.18: ^0.7"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -24726,7 +23597,7 @@ license = "CDLA-Permissive-2.0"
 features = []
 license_allowed = true
 drivers = ["mariadb", "mysql", "oracle", "postgres"]
-parents = ["mysql_async@0.37.1: ^1", "plenora-db-postgres@13.1.0: =1.0.10", "tokio-postgres-rustls@0.14.0: ^1", "webpki-roots@0.26.11: ^1"]
+parents = ["mysql_async@0.37.1: ^1", "plenora-db-postgres@13.2.0: =1.0.10", "tokio-postgres-rustls@0.14.0: ^1", "webpki-roots@0.26.11: ^1"]
 reason = "Supporto driver mariadb, mysql, oracle, postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -25356,7 +24227,7 @@ license = "Apache-2.0 AND MIT"
 features = []
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["arrow-cmp@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-core@13.1.0: =60.1.0", "plenora-db-postgres@13.1.0: =60.1.0"]
+parents = ["arrow-cmp@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-core@13.2.0: =60.1.0", "plenora-db-postgres@13.2.0: =60.1.0"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -25416,7 +24287,7 @@ license = "Apache-2.0"
 features = ["default"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["plenora-database-engine@13.1.0: =60.1.0"]
+parents = ["plenora-database-engine@13.2.0: =60.1.0"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -25431,7 +24302,7 @@ license = "Apache-2.0"
 features = ["serde"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["arrow-array@60.1.0: ^60.1.0", "arrow-cmp@60.1.0: ^60.1.0", "arrow-data@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-core@13.1.0: =60.1.0", "plenora-database-tools-fuzz@0.0.0: =60.1.0", "plenora-db-postgres@13.1.0: =60.1.0"]
+parents = ["arrow-array@60.1.0: ^60.1.0", "arrow-cmp@60.1.0: ^60.1.0", "arrow-data@60.1.0: ^60.1.0", "arrow-ipc@60.1.0: ^60.1.0", "arrow-select@60.1.0: ^60.1.0", "plenora-database-core@13.2.0: =60.1.0", "plenora-database-tools-fuzz@0.0.0: =60.1.0", "plenora-db-postgres@13.2.0: =60.1.0"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -25656,7 +24527,7 @@ license = "MIT"
 features = ["default", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["arrow-buffer@60.1.0: ^1.4", "asynchronous-codec@0.7.0: ^1", "mysql_async@0.37.1: ^1.4", "mysql_common@0.37.3: ^1.0", "plenora-db-postgres@13.1.0: =1.12.1", "postgres-protocol@0.6.12: ^1.11", "postgres-types@0.2.14: ^1.11", "tiberius-ng@0.13.1: ^1.0", "tokio-postgres@0.7.18: ^1.11", "tokio-util@0.7.19: ^1.5.0", "tokio@1.53.3: ^1.2.1"]
+parents = ["arrow-buffer@60.1.0: ^1.4", "asynchronous-codec@0.7.0: ^1", "mysql_async@0.37.1: ^1.4", "mysql_common@0.37.3: ^1.0", "plenora-db-postgres@13.2.0: =1.12.1", "postgres-protocol@0.6.12: ^1.11", "postgres-types@0.2.14: ^1.11", "tiberius-ng@0.13.1: ^1.0", "tokio-postgres@0.7.18: ^1.11", "tokio-util@0.7.19: ^1.5.0", "tokio@1.53.3: ^1.2.1"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -25716,7 +24587,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "clock", "iana-time-zone", "now", "serde", "std", "winapi", "windows-link"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["arrow-array@60.1.0: ^0.4.40", "mysql_common@0.37.3: ^0.4.20", "plenora-database-engine@13.1.0: =0.4.45", "plenora-db-mysql@13.1.0: =0.4.45", "plenora-db-postgres@13.1.0: =0.4.45", "plenora-db-sqlserver@13.1.0: =0.4.45", "postgres-types@0.2.14: ^0.4.33", "tiberius-ng@0.13.1: ^0.4, ^0.4.38"]
+parents = ["arrow-array@60.1.0: ^0.4.40", "mysql_common@0.37.3: ^0.4.20", "plenora-database-engine@13.2.0: =0.4.45", "plenora-db-mysql@13.2.0: =0.4.45", "plenora-db-postgres@13.2.0: =0.4.45", "plenora-db-sqlserver@13.2.0: =0.4.45", "postgres-types@0.2.14: ^0.4.33", "tiberius-ng@0.13.1: ^0.4, ^0.4.38"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -26376,7 +25247,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "async-await", "async-await-macro", "default", "futures-io", "futures-macro", "futures-sink", "io", "memchr", "sink", "slab", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["asynchronous-codec@0.7.0: ^0.3", "js-sys@0.3.105: ^0.3.31", "mysql_async@0.37.1: ^0.3", "plenora-db-mysql@13.1.0: =0.3.34", "plenora-db-postgres@13.1.0: =0.3.34", "plenora-db-sqlserver@13.1.0: =0.3.34", "tiberius-ng@0.13.1: ^0.3", "tokio-postgres@0.7.18: ^0.3"]
+parents = ["asynchronous-codec@0.7.0: ^0.3", "js-sys@0.3.105: ^0.3.31", "mysql_async@0.37.1: ^0.3", "plenora-db-mysql@13.2.0: =0.3.34", "plenora-db-postgres@13.2.0: =0.3.34", "plenora-db-sqlserver@13.2.0: =0.3.34", "tiberius-ng@0.13.1: ^0.3", "tokio-postgres@0.7.18: ^0.3"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -26976,7 +25847,7 @@ license = "MIT OR Apache-2.0"
 features = ["chrono", "minimal-rust", "ring", "rustls", "rustls-tls", "tls12", "tokio-rustls", "webpki-roots"]
 license_allowed = true
 drivers = ["mariadb", "mysql"]
-parents = ["plenora-db-mysql@13.1.0: *"]
+parents = ["plenora-db-mysql@13.2.0: *"]
 reason = "Supporto driver mariadb, mysql; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27486,7 +26357,7 @@ license = "Apache-2.0 OR ISC OR MIT"
 features = ["aws-lc-rs", "aws_lc_rs", "log", "logging", "ring", "std", "tls12"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^0.23.14", "plenora-db-postgres@13.1.0: =0.23.46", "tokio-postgres-rustls@0.14.0: ^0.23", "tokio-rustls@0.26.5: ^0.23.27"]
+parents = ["mysql_async@0.37.1: ^0.23.14", "plenora-db-postgres@13.2.0: =0.23.46", "tokio-postgres-rustls@0.14.0: ^0.23", "tokio-rustls@0.26.5: ^0.23.27"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27651,7 +26522,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "derive", "serde_derive", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["arrow-schema@60.1.0: ^1.0", "chrono@0.4.45: ^1.0.99", "mysql_async@0.37.1: ^1", "mysql_common@0.37.3: ^1", "phf@0.13.1: ^1.0", "plenora-database-core@13.1.0: =1.0.229", "plenora-database-engine@13.1.0: =1.0.229", "plenora-database-sql@13.1.0: =1.0.229", "plenora-db-mysql@13.1.0: =1.0.229", "plenora-db-postgres@13.1.0: =1.0.229", "plenora-db-sqlserver@13.1.0: =1.0.229", "serde_json@1.0.154: ^1.0.194, ^1.0.220", "url@2.5.9: ^1.0"]
+parents = ["arrow-schema@60.1.0: ^1.0", "chrono@0.4.45: ^1.0.99", "mysql_async@0.37.1: ^1", "mysql_common@0.37.3: ^1", "phf@0.13.1: ^1.0", "plenora-database-core@13.2.0: =1.0.229", "plenora-database-engine@13.2.0: =1.0.229", "plenora-database-sql@13.2.0: =1.0.229", "plenora-db-mysql@13.2.0: =1.0.229", "plenora-db-postgres@13.2.0: =1.0.229", "plenora-db-sqlserver@13.2.0: =1.0.229", "serde_json@1.0.154: ^1.0.194, ^1.0.220", "url@2.5.9: ^1.0"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27696,7 +26567,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "float_roundtrip", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["mysql_common@0.37.3: ^1", "plenora-database-core@13.1.0: =1.0.154", "plenora-database-engine@13.1.0: =1.0.154", "plenora-database-tools-fuzz@0.0.0: =1.0.154", "plenora-db-mysql@13.1.0: =1.0.154", "plenora-db-postgres@13.1.0: =1.0.154", "plenora-db-sqlserver@13.1.0: =1.0.154", "postgres-types@0.2.14: ^1.0.144"]
+parents = ["mysql_common@0.37.3: ^1", "plenora-database-core@13.2.0: =1.0.154", "plenora-database-engine@13.2.0: =1.0.154", "plenora-database-tools-fuzz@0.0.0: =1.0.154", "plenora-db-mysql@13.2.0: =1.0.154", "plenora-db-postgres@13.2.0: =1.0.154", "plenora-db-sqlserver@13.2.0: =1.0.154", "postgres-types@0.2.14: ^1.0.144"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27741,7 +26612,7 @@ license = "MIT OR Apache-2.0"
 features = ["alloc", "default", "oid"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["plenora-database-core@13.1.0: =0.11.0", "plenora-database-engine@13.1.0: =0.11.0", "plenora-database-sql@13.1.0: =0.11.0", "plenora-db-mysql@13.1.0: =0.11.0", "plenora-db-postgres@13.1.0: =0.11.0", "plenora-db-sqlserver@13.1.0: =0.11.0", "postgres-protocol@0.6.12: ^0.11", "tokio-postgres-rustls@0.14.0: ^0.11"]
+parents = ["plenora-database-core@13.2.0: =0.11.0", "plenora-database-engine@13.2.0: =0.11.0", "plenora-database-sql@13.2.0: =0.11.0", "plenora-db-mysql@13.2.0: =0.11.0", "plenora-db-postgres@13.2.0: =0.11.0", "plenora-db-sqlserver@13.2.0: =0.11.0", "postgres-protocol@0.6.12: ^0.11", "tokio-postgres-rustls@0.14.0: ^0.11"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27876,7 +26747,7 @@ license = "Apache-2.0"
 features = ["std"]
 license_allowed = true
 drivers = ["sqlserver"]
-parents = ["plenora-db-sqlserver@13.1.0: =0.63.0"]
+parents = ["plenora-db-sqlserver@13.2.0: =0.63.0"]
 reason = "Supporto driver sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -27981,7 +26852,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "std"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^2", "mysql_common@0.37.3: ^2", "plenora-database-core@13.1.0: =2.0.21", "tiberius-ng@0.13.1: ^2"]
+parents = ["mysql_async@0.37.1: ^2", "mysql_common@0.37.3: ^2", "plenora-database-core@13.2.0: =2.0.21", "tiberius-ng@0.13.1: ^2"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28011,7 +26882,7 @@ license = "MIT OR Apache-2.0"
 features = ["chrono", "rustls", "rustls-native-certs", "tds73", "tokio-rustls", "tokio-util"]
 license_allowed = true
 drivers = ["sqlserver"]
-parents = ["plenora-db-sqlserver@13.1.0: =0.13.1"]
+parents = ["plenora-db-sqlserver@13.2.0: =0.13.1"]
 reason = "Supporto driver sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28116,7 +26987,7 @@ license = "MIT"
 features = ["bytes", "default", "fs", "io-util", "libc", "macros", "mio", "net", "rt", "rt-multi-thread", "socket2", "sync", "time", "tokio-macros", "windows-sys"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^1.0", "plenora-database-engine@13.1.0: =1.53.3", "plenora-db-mysql@13.1.0: =1.53.3", "plenora-db-postgres@13.1.0: =1.53.3", "plenora-db-sqlserver@13.1.0: =1.53.3", "tokio-postgres-rustls@0.14.0: ^1", "tokio-postgres@0.7.18: ^1.0, ^1.27", "tokio-rustls@0.26.5: ^1.0", "tokio-util@0.7.19: ^1.0.0, ^1.47.0"]
+parents = ["mysql_async@0.37.1: ^1.0", "plenora-database-engine@13.2.0: =1.53.3", "plenora-db-mysql@13.2.0: =1.53.3", "plenora-db-postgres@13.2.0: =1.53.3", "plenora-db-sqlserver@13.2.0: =1.53.3", "tokio-postgres-rustls@0.14.0: ^1", "tokio-postgres@0.7.18: ^1.0, ^1.27", "tokio-rustls@0.26.5: ^1.0", "tokio-util@0.7.19: ^1.0.0, ^1.47.0"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28146,7 +27017,7 @@ license = "MIT OR Apache-2.0"
 features = ["default", "runtime", "with-chrono-0_4", "with-serde_json-1"]
 license_allowed = true
 drivers = ["postgres"]
-parents = ["plenora-db-postgres@13.1.0: =0.7.18", "tokio-postgres-rustls@0.14.0: ^0.7"]
+parents = ["plenora-db-postgres@13.2.0: =0.7.18", "tokio-postgres-rustls@0.14.0: ^0.7"]
 reason = "Supporto driver postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28161,7 +27032,7 @@ license = "MIT"
 features = ["default", "ring", "webpki-roots"]
 license_allowed = true
 drivers = ["postgres"]
-parents = ["plenora-db-postgres@13.1.0: =0.14.0"]
+parents = ["plenora-db-postgres@13.2.0: =0.14.0"]
 reason = "Supporto driver postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28191,7 +27062,7 @@ license = "MIT"
 features = ["codec", "compat", "default", "futures-io", "io", "libc"]
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres", "sqlserver"]
-parents = ["mysql_async@0.37.1: ^0.7.2", "plenora-db-sqlserver@13.1.0: =0.7.19", "tiberius-ng@0.13.1: ^0.7", "tokio-postgres@0.7.18: ^0.7"]
+parents = ["mysql_async@0.37.1: ^0.7.2", "plenora-db-sqlserver@13.2.0: =0.7.19", "tiberius-ng@0.13.1: ^0.7", "tokio-postgres@0.7.18: ^0.7"]
 reason = "Supporto driver mariadb, mysql, postgres, sqlserver; archi Cargo qualificati in parents"
 
 [[qualifications]]
@@ -28551,7 +27422,7 @@ license = "CDLA-Permissive-2.0"
 features = []
 license_allowed = true
 drivers = ["mariadb", "mysql", "postgres"]
-parents = ["mysql_async@0.37.1: ^1", "plenora-db-postgres@13.1.0: =1.0.10", "tokio-postgres-rustls@0.14.0: ^1"]
+parents = ["mysql_async@0.37.1: ^1", "plenora-db-postgres@13.2.0: =1.0.10", "tokio-postgres-rustls@0.14.0: ^1"]
 reason = "Supporto driver mariadb, mysql, postgres; archi Cargo qualificati in parents"
 
 [[qualifications]]
