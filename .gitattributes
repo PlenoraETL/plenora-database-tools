@@ -1,3 +1,6 @@
+# Regola di famiglia (04/12/2026): ogni file di testo e' LF nel repo e nel checkout, su ogni
+# sistema; le impronte sui file tracciati si calcolano cosi' sugli stessi byte in locale e in CI.
+* text=auto eol=lf
 *.conf text eol=lf
 *.ext text eol=lf
 *.json text eol=lf
