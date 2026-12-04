@@ -80,6 +80,18 @@ Una build `maturin` invocata direttamente produce un wheel intermedio: prima
 di distribuirlo va eseguito il confezionamento qui sopra. I runner SDK, Oracle
 e Db2 lo eseguono prima di installare o qualificare il wheel.
 
+## Costruzione riproducibile
+
+Gli artefatti Linux di release (wheel manylinux_2_34 cp314-abi3 e CLI) si
+costruiscono con `Dockerfile.release`: immagine `manylinux_2_34` fissata per
+digest, compilatore 1.98.1, maturin 1.16.0, `SOURCE_DATE_EPOCH` dalla data del
+commit, `--remap-path-prefix` e strip dei simboli. `scripts/costruzione_riproducibile.py --doppia`
+costruisce due volte senza cache e pretende gli stessi nomi e gli stessi byte;
+il job `build linux-x86_64` del rilascio lo fa prima di qualificare e pubblicare,
+quindi i byte pubblicati sono quelli che si sono saputi ricostruire. La wheel
+Db2 e gli artefatti Windows restano costruiti una volta sui runner e attestati:
+non sono dichiarati riproducibili. Regola di famiglia (04/12/2026).
+
 ## Prova a secco del rilascio
 
 `Rilascio dal tag` parte anche a mano (`workflow_dispatch`, dal ramo scelto):

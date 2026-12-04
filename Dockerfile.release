@@ -1,0 +1,58 @@
+# Costruzione riproducibile degli artefatti Linux di release: wheel
+# manylinux_2_34 (cp314, abi3) e CLI, nella stessa immagine fissata per digest
+# della wheel, con compilatore, SOURCE_DATE_EPOCH, rimappatura dei percorsi e
+# strip dei simboli fissati. `scripts/costruzione_riproducibile.py` la esegue
+# due volte senza cache e confronta i byte: cio' che si pubblica e' cio' che
+# si e' saputo ricostruire. Regola di famiglia (04/12/2026), riferimento rest.
+FROM quay.io/pypa/manylinux_2_34_x86_64@sha256:e4ca528d41ab66b3654110295d7a2c7bfa599ddbb6efb269ec21f7f73b88f1b6 AS build
+
+ARG SOURCE_DATE_EPOCH
+
+ENV CARGO_INCREMENTAL=0 \
+    CARGO_TARGET_DIR=/tmp/cargo-target \
+    RUSTFLAGS="--remap-path-prefix=/io=/workspace -C strip=symbols" \
+    SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH} \
+    PATH=/root/.cargo/bin:${PATH}
+
+# Il compilatore e' quello che rust-toolchain.toml fissa; maturin e' la
+# versione della famiglia; unixODBC fornisce gli header del provider ODBC.
+RUN dnf install -y --setopt=install_weak_deps=False unixODBC-devel \
+    && dnf clean all \
+    && curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.98.1 --no-modify-path \
+    && /opt/python/cp314-cp314/bin/pip install --disable-pip-version-check maturin==1.16.0
+
+WORKDIR /io
+COPY . .
+
+# Modi e fini riga fissati: il contesto puo' arrivare da un checkout qualsiasi.
+RUN find . -type d -exec chmod 0755 {} + \
+    && find . -type f -exec chmod 0644 {} + \
+    && find . -type f \( \
+        -name "*.json" -o \
+        -name "*.md" -o \
+        -name "*.py" -o \
+        -name "*.pyi" -o \
+        -name "*.rs" -o \
+        -name "*.toml" -o \
+        -name "*.yaml" -o \
+        -name "*.yml" -o \
+        -name "Cargo.lock" -o \
+        -name "Dockerfile*" \
+    \) -exec sed -i 's/\r$//' {} +
+
+RUN test -n "${SOURCE_DATE_EPOCH}" \
+    && case "${SOURCE_DATE_EPOCH}" in *[!0-9]*) exit 1 ;; esac \
+    && mkdir -p /tmp/release-artifacts /tmp/wheels \
+    && /opt/python/cp314-cp314/bin/maturin build \
+        --release \
+        --locked \
+        --strip \
+        --manifest-path crates/plenora-database-py/Cargo.toml \
+        --interpreter /opt/python/cp314-cp314/bin/python \
+        --out /tmp/wheels \
+    && cp /tmp/wheels/*.whl /tmp/release-artifacts/ \
+    && cargo build --release --locked -p plenora-database-cli --bin plenora-database \
+    && cp /tmp/cargo-target/release/plenora-database /tmp/release-artifacts/plenora-database
+
+FROM scratch AS artifacts
+COPY --from=build /tmp/release-artifacts/ /
