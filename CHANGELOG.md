@@ -1,6 +1,6 @@
 # Changelog
 
-## 13.2.1 — Non rilasciata
+## 13.2.1 — 2026-12-05
 
 - Rinvio del lotto 13.2.0 chiuso: nessun letterale `DatabaseError { ... }` resta
   nei cinque provider fuori dai classificatori; gli ultimi nove (transazioni,
