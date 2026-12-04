@@ -262,7 +262,7 @@ jobs:
     - name: Integrita snapshot di famiglia
       run: |
         cd .ci/plenora-dependencies
-        echo 'b715db185c32ed27a7dcc6c78d73cb9cc13a5516df023e4fb1ebb54a99911f1a  plenora-dependencies.toml' | sha256sum -c -
+        echo '5dc88cace1c61da2c152f0be36045787282c0cffef9ba17dd984e7d81b8ca602  plenora-dependencies.toml' | sha256sum -c -
         sha256sum -c snapshot.sha256
     - name: Dipendenze dei guardiani Python
       run: python3 -m pip install -r requirements-self-tests.txt

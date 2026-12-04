@@ -78,13 +78,13 @@ def dependency_tables(doc):
         yield 'workspace.dependencies', 'all', name, value
 
 def fingerprint(f):
-    keys = ('repo', 'file', 'rule', 'crate', 'version', 'source', 'parent', 'parent_source', 'detail')
+    # La chiave e' il fatto (repo, file, regola, crate, versione, source): il
+    # genitore e il dettaglio descrivono, non identificano. Un crate che cambia
+    # genitore non crea un rilievo nuovo (regola di famiglia del 05/12/2026).
+    keys = ('repo', 'file', 'rule', 'crate', 'version', 'source')
     canonical = {k: f.get(k, '') for k in keys}
     package = identita_pacchetto(canonical['crate'], canonical['version'], canonical['source'])
     canonical['version'] = package.partition('@')[2]
-    parent, sep, version = canonical['parent'].partition('@')
-    if sep:
-        canonical['parent'] = identita_pacchetto(parent, version, canonical['parent_source'])
     return hashlib.sha256(json.dumps(canonical, sort_keys=True).encode()).hexdigest()[:24]
 
 def finding(repo, file, rule, p, **kwargs):
@@ -128,7 +128,8 @@ def collect(policy, roots):
                 name, ver, source = p['name'], p['version'], p.get('source', 'path')
                 versioned = '@' in label(p)
                 iface = interfaces.get(name)
-                # Fork qualificato per repo, senza cambiare gli altri consumatori.
+                # Fork qualificato per repo ([[forks]]), senza cambiare gli altri
+                # consumatori: per quel repo l'identita attesa e' la copia path.
                 fork = next((f for f in policy.get('forks', [])
                              if f['repo'] == repo and f['crate'] == name), None)
                 if source == 'path' and fork:
@@ -144,18 +145,22 @@ def collect(policy, roots):
                 if iface and (label(p) != identita_pacchetto(name, iface['version'], iface['source']) or source != iface['source']):
                     add('interface', detail='identita interfaccia diversa dalla baseline')
                 if ref:
-                    if versioned and label(p) != identita_pacchetto(name, ref['version'], ref['source']):
+                    # Versione e checksum esatti solo per le interfacce di famiglia:
+                    # per gli altri crate il lock e' il pin e la politica tiene linea
+                    # e source (regola di famiglia del 05/12/2026).
+                    if iface and versioned and label(p) != identita_pacchetto(name, ref['version'], ref['source']):
                         add('reference', detail='versione diversa dal riferimento della linea')
                     if source != ref['source']:
                         add('source', detail='source diversa dal riferimento')
-                    if versioned and ver == ref['version'] and source == ref['source'] and ref.get('checksum') and p.get('checksum') != ref['checksum']:
+                    if iface and versioned and ver == ref['version'] and source == ref['source'] and ref.get('checksum') and p.get('checksum') != ref['checksum']:
                         add('checksum', detail='checksum lock diverso dalla baseline')
                 base_line = preferred.get(name)
                 if versioned and ((base_line and line(ver) != base_line) or (not base_line and len(local_lines[name]) > 1)):
-                    for parent in parents.get(identity(p), [None]):
-                        add('duplicate', parent=label(parent) if parent else '<root>',
-                            parent_source=parent.get('source', 'path') if parent else 'path',
-                            detail='linea incompatibile nel perimetro di famiglia')
+                    # Un rilievo per pacchetto: i genitori stanno nel dettaglio.
+                    genitori = [label(parent) for parent in parents.get(identity(p), []) if parent] or ['<root>']
+                    add('duplicate', parent=genitori[0],
+                        parent_source=next((parent.get('source', 'path') for parent in parents.get(identity(p), []) if parent), 'path'),
+                        detail='linea incompatibile nel perimetro di famiglia; genitori: ' + ', '.join(sorted(genitori)))
                 if name in policy.get('fork_names', []):
                     add('fork', detail='identita fork distinta da upstream')
         # Manifesti propri: i vendor hanno requisiti upstream, non pin Plenora.

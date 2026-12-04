@@ -69,12 +69,12 @@ sqlparser = { version = "=0.63.0", default-features = false, features = ["std"] 
 # Derive di `std::error::Error` per `DatabaseError` nel core. Stessa versione
 # di data-tools2: due pin esatti diversi della stessa major non si risolvono
 # nel grafo di un consumatore che usa entrambe le librerie.
-thiserror = "=2.0.21"
+thiserror = "2.0.21"
 # SHA-256 dei fingerprint di piano, statement e schema, dei checkpoint di
 # lettura e delle evidenze dei provider.
-sha2 = "=0.11.0"
+sha2 = "0.11.0"
 # Solo CLI: ricodifica in PEM i certificati DER delle CA private.
-base64 = "=0.23.1"
+base64 = "0.23.1"
 # Date e timestamp dei valori nativi e della conversione Arrow negli adapter;
 # solo `std`, senza `clock`: il codice non legge l'orologio di sistema.
 chrono = { version = "=0.4.45", default-features = false, features = ["std"] }
@@ -137,7 +137,7 @@ rustls = { version = "=0.23.46", default-features = false, features = ["ring", "
 tokio-postgres-rustls = { version = "=0.14.0", features = ["ring", "webpki-roots"] }
 # Radici pubbliche della configurazione TLS PostgreSQL predefinita
 # (`PostgresTlsConfig::webpki`); i costruttori a CA privata non le caricano.
-webpki-roots = "=1.0.10"
+webpki-roots = "1.0.10"
 
 plenora-database-core = { path = "crates/plenora-database-core" }
 plenora-database-sql = { path = "crates/plenora-database-sql" }

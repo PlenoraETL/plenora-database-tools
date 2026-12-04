@@ -46,6 +46,10 @@ class DependencyPinTests(unittest.TestCase):
             )
             (root / "fuzz").mkdir()
             (root / "fuzz" / "Cargo.toml").write_text("[package]\nname = \"f\"\n", encoding="utf-8")
+            (root / ".ci" / "plenora-dependencies").mkdir(parents=True)
+            (root / ".ci" / "plenora-dependencies" / "plenora-dependencies.toml").write_text(
+                '[[interfaces]]\ncrate = "serde"\n\n[[interfaces]]\ncrate = "pyo3"\n', encoding="utf-8"
+            )
             return [violation.message for violation in pins.scan(root)]
 
     def test_a_motivated_exact_pin_passes(self) -> None:
@@ -60,13 +64,15 @@ class DependencyPinTests(unittest.TestCase):
             ["bytes: pin senza commento di motivazione"],
         )
 
-    def test_a_range_is_rejected(self) -> None:
+    def test_a_range_is_rejected_for_an_interface_only(self) -> None:
         for version in ('"1.0"', '"^1.0.0"', '"=1.0"', '{ version = "~1.2.3" }'):
             with self.subTest(version=version):
                 self.assertIn(
-                    "serde: versione non esatta (serve =x.y.z)",
+                    "serde: interfaccia di famiglia senza versione esatta (serve =x.y.z)",
                     self.scan(f"# Serve a X.\nserde = {version}\n"),
                 )
+        # Un crate fuori dalle interfacce chiede la linea: il lock e' il pin.
+        self.assertEqual(self.scan('# Serve a X.\nbytes = "1.0"\n'), [])
 
     def test_a_crate_manifest_pin_is_checked_too(self) -> None:
         self.assertEqual(

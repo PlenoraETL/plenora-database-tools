@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Ogni dipendenza esterna dei manifest Cargo ha un pin esatto e un perche.
+"""Ogni dipendenza esterna dei manifest Cargo ha un perche; il pin esatto dove serve.
 
-Regola: una dipendenza da un registro entra con versione esatta `=x.y.z` e
-con un commento di motivazione sulla riga stessa o immediatamente sopra
-(un blocco di commento contiguo vale per la riga che lo segue). Le
-dipendenze `path` e quelle ereditate con `workspace = true` sono escluse:
-le prime non hanno una versione da fissare, le seconde la prendono da
-`[workspace.dependencies]`, che questa guardia controlla.
+Regola di famiglia (05/12/2026): il lock e' il pin. Una dipendenza da un
+registro entra con un commento di motivazione sulla riga stessa o
+immediatamente sopra (un blocco di commento contiguo vale per la riga che lo
+segue) e chiede la linea semver; la versione esatta `=x.y.z` resta
+obbligatoria per le interfacce di famiglia (`[[interfaces]]` della politica
+comune in `.ci/plenora-dependencies/`). Le dipendenze `path` e quelle
+ereditate con `workspace = true` sono escluse: le prime non hanno una
+versione da fissare, le seconde la prendono da `[workspace.dependencies]`,
+che questa guardia controlla.
 
 Fuori perimetro: i manifest sotto `vendor/` conservano gli intervalli upstream.
 Le versioni effettive sono fissate da `Cargo.lock`; le dipendenze per path nel
@@ -42,6 +45,14 @@ class Violation:
         return f"{self.path.as_posix()}:{self.line}: {self.message}"
 
 
+def interfaces(root: Path = ROOT) -> set[str]:
+    """Le interfacce di famiglia, che restano a versione esatta."""
+    policy = root / ".ci" / "plenora-dependencies" / "plenora-dependencies.toml"
+    if not policy.is_file():
+        return set()
+    return {item["crate"] for item in tomllib.loads(policy.read_text(encoding="utf-8")).get("interfaces", [])}
+
+
 def manifests(root: Path = ROOT) -> list[Path]:
     return [
         root / "Cargo.toml",
@@ -61,6 +72,7 @@ def is_dependency_section(name: str) -> bool:
 def check_manifest(path: Path, root: Path = ROOT) -> list[Violation]:
     text = path.read_text(encoding="utf-8")
     relative = path.relative_to(root)
+    exact_required = interfaces(root)
     violations: list[Violation] = []
     section = ""
     lines = text.splitlines()
@@ -92,9 +104,12 @@ def check_manifest(path: Path, root: Path = ROOT) -> list[Violation]:
             version = value.get("version")
         else:
             version = value
-        if not isinstance(version, str) or not EXACT.match(version):
+        crate = value.get("package", name) if isinstance(value, dict) else name
+        if not isinstance(version, str):
+            violations.append(Violation(relative, index + 1, f"{name}: versione assente"))
+        elif crate in exact_required and not EXACT.match(version):
             violations.append(
-                Violation(relative, index + 1, f"{name}: versione non esatta (serve =x.y.z)")
+                Violation(relative, index + 1, f"{name}: interfaccia di famiglia senza versione esatta (serve =x.y.z)")
             )
         commented = TRAILING_COMMENT.search(raw) is not None
         if not commented:
