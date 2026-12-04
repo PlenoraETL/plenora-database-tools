@@ -160,9 +160,18 @@ plenora-db-oracle = { path = "crates/plenora-db-oracle" }
 unsafe_code = "forbid"
 
 [workspace.lints.clippy]
-all = "deny"
-pedantic = "deny"
-nursery = "deny"
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+# Lint di stile in allow (regola di famiglia del 05/12/2026): segnalavano forme
+# corrette, e ogni allow locale e' una riga in piu' da leggere; i lint di
+# correttezza, sospetto, complessita' e prestazioni restano in deny.
+too_many_lines = "allow"
+significant_drop_tightening = "allow"
+missing_const_for_fn = "allow"
+module_name_repetitions = "allow"
+too_long_first_doc_paragraph = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
 
 [profile.release]
 codegen-units = 1

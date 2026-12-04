@@ -79,9 +79,13 @@ jobs:
     # Wheel manylinux_2_34 e CLI nella stessa immagine fissata per digest,
     # costruite due volte e confrontate byte per byte (Dockerfile.release):
     # cio' che si pubblica e' cio' che si e' saputo ricostruire.
-    - name: Costruzione riproducibile di wheel e CLI (due costruzioni, stessi byte)
+    # Due costruzioni confrontate nella prova a secco (workflow_dispatch); sul
+    # tag una sola, con la stessa immagine e gli stessi flag: la prova di
+    # riproducibilita' vive nella prova a secco, non si ripaga a ogni release.
+    - name: Costruzione riproducibile di wheel e CLI (doppia nella prova a secco)
       run: |
-        python3 scripts/costruzione_riproducibile.py --doppia --uscita "$RUNNER_TEMP/costruito"
+        doppia=""; if [ "${GITHUB_EVENT_NAME}" = workflow_dispatch ]; then doppia="--doppia"; fi
+        python3 scripts/costruzione_riproducibile.py $doppia --uscita "$RUNNER_TEMP/costruito"
         mkdir -p dist
         cp "$RUNNER_TEMP"/costruito/*.whl dist/
     - name: Dipendenze dei gate

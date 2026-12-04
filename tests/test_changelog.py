@@ -44,12 +44,25 @@ class ChangelogTests(unittest.TestCase):
         wheel = toml(ROOT / "crates/plenora-database-py/pyproject.toml")["project"]["version"]
         self.assertEqual({workspace, binding, wheel}, {workspace})
 
-    def test_the_first_section_is_the_declared_version(self) -> None:
+    def test_the_declared_version_is_released_or_next(self) -> None:
+        """La versione del workspace e' la prima sezione, oppure la prima rilasciata sotto
+        una sezione «Non rilasciata» che annuncia la successiva: il bump dei manifest
+        avviene alla preparazione della release, non a ogni riga di CHANGELOG
+        (regola di famiglia del 05/12/2026)."""
         workspace = toml(ROOT / "Cargo.toml")["workspace"]["package"]["version"]
         text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
         sections = release_versions(text)
-        self.assertEqual(sections[0], workspace)
         self.assertEqual(len(sections), len(set(sections)), "sezione ripetuta")
+        first_state = re.search(r"^## \S+ — (Non rilasciata|\d{4}-\d{2}-\d{2})$", text, re.M).group(1)
+        if first_state == "Non rilasciata" and sections[0] != workspace:
+            self.assertGreater(len(sections), 1, "sezione non rilasciata senza una release sotto")
+            self.assertEqual(sections[1], workspace)
+            self.assertGreater(
+                tuple(int(part) for part in sections[0].split(".")),
+                tuple(int(part) for part in workspace.split(".")),
+            )
+        else:
+            self.assertEqual(sections[0], workspace)
 
     def test_release_state_does_not_hide_the_current_version(self) -> None:
         for state in ("Non rilasciata", "2026-11-15"):
