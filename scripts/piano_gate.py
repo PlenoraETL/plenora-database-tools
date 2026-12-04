@@ -52,7 +52,7 @@ REGRESSIONI_CONTRATTUALI = 'scripts/test_public_contract_integration.py'
 # Rinvii per ambiente: matrici, fixture live e artefatti restano nei workflow.
 AMBIENTI_CI = (
     '.github/workflows/ci.yml:qualifica[0]',
-    '.github/workflows/ci.yml:windows[0]',
+    '.github/workflows/notturno.yml:windows[0]',
     '.github/workflows/ci.yml:live-postgres[0]',
     '.github/workflows/ci.yml:live-postgres-hardening[0]',
     '.github/workflows/ci.yml:live-sqlserver[0]',

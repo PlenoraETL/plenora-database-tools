@@ -572,6 +572,60 @@ jobs:
         name: sdk-assurance-results
         path: ${{ runner.temp }}/sdk-assurance/
         retention-days: 7
+  # Windows gira nel notturno e nel rilascio, non a ogni CI di PR (regola di
+  # famiglia del 05/12/2026): stesso gate, spostato dove il tempo del runner
+  # condiviso non raddoppia ogni PR.
+  # Il driver manager ODBC (odbc32) e di sistema.
+  windows:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ env.CANDIDATE_SHA }}
+        fetch-depth: 0
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version-file: .python-version
+    - uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # 1.98.1
+      with:
+        toolchain: '1.98.1'
+        components: clippy, rustfmt
+    - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+      with:
+        workspaces: '. -> target'
+    - name: Dipendenze Python della qualifica
+      run: >-
+        python -m pip install --only-binary=":all:"
+        -r requirements-self-tests.txt -r requirements-vectors.txt -r requirements-sdk-build.txt
+    - name: Gruppo Windows della qualifica (Rust, fork, SDK offline)
+      run: python scripts/qualifica.py --solo-verifica --gruppo windows
+    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      if: ${{ !cancelled() }}
+      with:
+        name: qualifica-windows
+        path: target/qualifica/
+    - name: build del wheel con feature DB2
+      uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1
+      with:
+        maturin-version: '1.16.0'
+        command: build
+        args: >-
+          --release
+          --locked
+          --features db2
+          --out dist-db2
+          --manifest-path crates/plenora-database-py/Cargo.toml
+        rust-toolchain: '1.98.1'
+    - name: caricamento e profilo della feature DB2
+      env:
+        PLENORA_EXPECT_DB2_RUNTIME: '1'
+      run: |
+        python -m venv "$RUNNER_TEMP/db2-venv"
+        "$RUNNER_TEMP/db2-venv/Scripts/python" -m pip install dist-db2/*.whl
+        "$RUNNER_TEMP/db2-venv/Scripts/python" .github/scripts/verify_wheel.py
+  # Campagna PostgreSQL/PostGIS del riferimento. Il gate avvia le proprie
+  # fixture e lancia Cargo dentro la rete Compose; il runner richiede Docker
+  # e Python, non una toolchain Rust locale.
 'on':
   schedule:
   - cron: 17 5 * * 1
