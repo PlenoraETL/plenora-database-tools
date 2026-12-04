@@ -42,7 +42,7 @@ STATIC = [
     ['check_campaign_inventories.py'],
     ['check_mysql_reference.py', '--static'],
     ['avvisi_crate.py'],
-    ['manifesto_dipendenze.py'],
+    ['verifica_policy.py'],
 ]
 
 # Le regressioni del confine contrattuale sono un programma con argomenti e
@@ -133,10 +133,9 @@ def piano(rigenera=False):
 
     add('contracts-checkout', [py, 'scripts/contracts_checkout.py'])
     add('cargo-fetch', ['cargo', 'fetch', '--locked'])
-    if rigenera:
-        # Dopo `cargo fetch`: gli avvisi si leggono dalla cache dei crate.
-        add('rigenera/avvisi-crate', [py, 'scripts/avvisi_crate.py', '--aggiorna'])
-        add('rigenera/manifesto-dipendenze', [py, 'scripts/manifesto_dipendenze.py', '--write'])
+    # Niente derivati da rigenerare: avvisi dei crate e politica delle dipendenze
+    # si calcolano e si verificano nel gate (regola di famiglia del 05/12/2026).
+    del rigenera
     add('fmt', ['cargo', 'fmt', '--all', '--', '--check'])
     add('fmt-fuzz', ['cargo', 'fmt', '--manifest-path', 'fuzz/Cargo.toml', '--', '--check'])
     add('check-fuzz', ['cargo', 'check', '--manifest-path', 'fuzz/Cargo.toml', '--locked', '--all-targets'])

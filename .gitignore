@@ -17,3 +17,5 @@ fuzz/target/
 # Il checkout fissato di plenora-contracts che i job dei contratti clonano
 # accanto ai sorgenti (`contracts/adoption-source.json` ne dice la revisione).
 .plenora-contracts/
+# inventario degli avvisi dei crate, derivato dal gate
+/avvisi-crate/

@@ -90,10 +90,17 @@ jobs:
       run: cargo fetch --locked
     - name: Dipendenze dei self-test
       run: python -m pip install -r requirements-self-tests.txt
-    - name: Regressioni e copertura degli avvisi
+    - name: Regressioni e inventario degli avvisi, derivato dal grafo
       run: |
         python scripts/test_avvisi_crate.py
         python scripts/avvisi_crate.py
+    # L'inventario non e' versionato: viaggia come artefatto verso i job che
+    # confezionano e verificano gli archivi (regola di famiglia del 05/12/2026).
+    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      with:
+        name: avvisi-crate
+        path: avvisi-crate/
+        if-no-files-found: error
   # ---------------- Linux (manylinux_2_34) ----------------
   # Ogni job di build installa e verifica il proprio wheel prima dell'upload:
   # un artefatto rotto non deve nemmeno diventare scaricabile.
@@ -103,6 +110,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      with:
+        name: avvisi-crate
+        path: avvisi-crate
     - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
       with:
         python-version-file: .python-version
@@ -152,6 +163,10 @@ jobs:
     runs-on: windows-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      with:
+        name: avvisi-crate
+        path: avvisi-crate
     - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
       with:
         python-version-file: .python-version
@@ -199,6 +214,10 @@ jobs:
     timeout-minutes: 120
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      with:
+        name: avvisi-crate
+        path: avvisi-crate
     - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
       with:
         python-version-file: .python-version
@@ -291,6 +310,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      with:
+        name: avvisi-crate
+        path: avvisi-crate
     - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
       with:
         python-version-file: .python-version
@@ -349,6 +372,10 @@ jobs:
       artifact-metadata: write
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      with:
+        name: avvisi-crate
+        path: avvisi-crate
     - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
       with:
         python-version-file: .python-version

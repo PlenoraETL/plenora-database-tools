@@ -51,9 +51,9 @@ controlli statici, contratti e SDK, con un verbale JSON in `target/qualifica/`.
 Dichiarare verde solo cio che il verbale dice `verde`; i gate che richiedono
 fixture live, Docker o un altro sistema restano `da CI/VM`, con il workflow
 che li esegue scritto accanto. `--gruppo` restringe la corsa (`rust`,
-`statici`, `windows`), `--gate` esegue un gate per nome; `--rigenera` aggiorna
-i derivati ammessi (avvisi dei crate, manifesto delle dipendenze) e non e' una
-verifica. Release e pubblicazioni passano solo dal tag (`release.yml`).
+`statici`, `windows`), `--gate` esegue un gate per nome; `--rigenera` non ha
+piu' derivati da aggiornare: avvisi dei crate e politica delle dipendenze si
+calcolano nel gate (regola di famiglia del 05/12/2026). Release e pubblicazioni passano solo dal tag (`release.yml`).
 
 I comandi stanno in [`README.md`](README.md), sezione «Cosa fa girare le
 prove», e nei workflow sotto `.github/workflows/`: sono la fonte, e ricopiarli

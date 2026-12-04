@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-"""Inventario offline degli avvisi Rust, derivato dai grafi Cargo di release.
+"""Avvisi dei crate Rust: inventario derivato dal grafo Cargo, mai versionato.
 
-`--aggiorna` raccoglie dalla cache e dai fork; il comando senza opzioni e il
-gate. I testi assenti sono registrati, ma non autorizzano la distribuzione.
-Il registro versionato permette di verificare gli archivi senza Cargo.
+Il comando senza opzioni deriva in `avvisi-crate/` (registro + testi) l'inventario
+per profilo e target dai grafi `cargo metadata/tree --offline --locked`, e lo
+verifica: ogni crate linkato porta il testo delle condizioni, i supplementari
+hanno provenienza. `--solo-registro` verifica un inventario gia' derivato (per
+esempio l'artefatto `avvisi-crate` scaricato in un job senza Cargo).
+
+Versionato resta solo cio' che e' una decisione:
+`assurance/registries/avvisi-crate-dichiarati.json` (testi supplementari con
+origin https e blob git, ragioni dei crate senza testo) e i testi supplementari
+in `assurance/licenze-crate/`. Regola di famiglia del 05/12/2026: niente
+registri derivati dal codice.
 """
 
 from __future__ import annotations
@@ -11,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 
 try:  # importabile come scripts.<modulo> e come script semplice
     from . import strict_json
@@ -18,12 +27,18 @@ except ImportError:  # pragma: no cover - percorso da scripts/<file>.py
     import strict_json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRY = ROOT / "assurance/registries/avvisi-crate.json"
-TEXTS = ROOT / "assurance/licenze-crate"
+# L'inventario derivato: fuori da target/ perche' il Dockerfile Db2 lo copia nel
+# contesto di build (.dockerignore esclude target), ignorato da git.
+DERIVED = ROOT / os.environ.get("PLENORA_AVVISI_DIR", "avvisi-crate")
+REGISTRY = DERIVED / "registro.json"
+TEXTS = DERIVED / "testi"
+DECLARED = ROOT / "assurance/registries/avvisi-crate-dichiarati.json"
+DECLARED_TEXTS = ROOT / "assurance/licenze-crate"
 TARGETS = {"linux": "x86_64-unknown-linux-gnu", "windows": "x86_64-pc-windows-msvc"}
 PROFILES = {
     "cli": ("plenora-database-cli", []),
@@ -120,7 +135,7 @@ def package_files(package: dict) -> list[Path]:
     return sorted(files, key=Path.as_posix)
 
 
-def collect(previous: dict) -> tuple[dict, dict[str, bytes]]:
+def collect(declared: dict) -> tuple[dict, dict[str, bytes]]:
     metadata = json.loads(cargo("metadata", "--format-version", "1"))
     ours = set(metadata["workspace_members"])
     profiles, packages = {}, {}
@@ -147,14 +162,13 @@ def collect(previous: dict) -> tuple[dict, dict[str, bytes]]:
             data = path.read_bytes()
             record["files"].append({"file": name, "sha256": digest(data), "origin": "cargo-package"})
             contents[f"{key}/{name}"] = data
-        old = previous.get("crates", {}).get(key, {})
         # I testi supplementari (presi dall'upstream con provenienza) convivono
         # con quelli del pacchetto: un COPYING di soli rinvii non basta, e il
-        # testo delle condizioni acquisito non deve sparire alla rigenerazione.
-        for entry in old.get("files", []):
+        # testo delle condizioni dichiarato entra in ogni derivazione.
+        for entry in declared.get("supplementari", {}).get(key, []):
             if entry["origin"] == "cargo-package":
-                continue
-            data = (TEXTS / key / entry["file"]).read_bytes()
+                raise ValueError(f"{key}: un supplementare non puo' dichiararsi del pacchetto")
+            data = (DECLARED_TEXTS / key / entry["file"]).read_bytes()
             if digest(data) != entry["sha256"]:
                 raise ValueError(f"{key}: impronta del testo supplementare diversa")
             problems = provenance_errors(key, entry, data)
@@ -163,7 +177,7 @@ def collect(previous: dict) -> tuple[dict, dict[str, bytes]]:
             record["files"].append(entry)
             contents[f"{key}/{entry['file']}"] = data
         if not record["files"]:
-            record["missing_reason"] = old.get("missing_reason") or (
+            record["missing_reason"] = declared.get("senza_testo", {}).get(key) or (
                 "Nessun testo di licenza nel pacchetto della cache Cargo; "
                 "upstream non consultato (raccolta offline). Il solo SPDX non e un avviso."
             )
@@ -180,8 +194,39 @@ def collect(previous: dict) -> tuple[dict, dict[str, bytes]]:
             "inputs": {name: digest((ROOT / name).read_bytes()) for name in sorted(inputs)}}, contents
 
 
+def read_declared() -> dict:
+    return strict_json.loads(DECLARED.read_text(encoding="utf-8"))
+
+
+def write_derived(registry: dict, contents: dict[str, bytes]) -> None:
+    if TEXTS.exists():
+        shutil.rmtree(TEXTS)
+    DERIVED.mkdir(parents=True, exist_ok=True)
+    REGISTRY.write_bytes(encoded(registry))
+    for name, data in contents.items():
+        path = TEXTS / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+
+
+def derive() -> dict:
+    registry, contents = collect(read_declared())
+    write_derived(registry, contents)
+    return registry
+
+
 def read_registry() -> dict:
-    return strict_json.loads(REGISTRY.read_text(encoding="utf-8"))
+    """L'inventario derivato; se manca, lo deriva (serve Cargo con la cache)."""
+    if REGISTRY.is_file():
+        return strict_json.loads(REGISTRY.read_text(encoding="utf-8"))
+    try:
+        return derive()
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise ValueError(
+            f"inventario degli avvisi assente in {DERIVED} e non derivabile qui "
+            f"({type(error).__name__}): eseguire scripts/avvisi_crate.py dove Cargo ha la "
+            "cache, o scaricare l'artefatto avvisi-crate"
+        ) from None
 
 
 def safe_name(name: str) -> bool:
@@ -221,7 +266,25 @@ def validate(registry: dict) -> list[str]:
                 errors += provenance_errors(key, entry, path.read_bytes())
     actual = {p.relative_to(TEXTS).as_posix() for p in TEXTS.rglob("*") if p.is_file()}
     if actual != expected:
-        errors.append("testi versionati mancanti o non dichiarati dal registro")
+        errors.append("testi derivati mancanti o non dichiarati dal registro")
+    return errors
+
+
+def validate_declared(declared: dict) -> list[str]:
+    """I testi versionati sono esattamente i supplementari dichiarati."""
+    expected = {f"{key}/{entry['file']}" for key, entries in declared.get("supplementari", {}).items()
+                for entry in entries}
+    actual = {p.relative_to(DECLARED_TEXTS).as_posix() for p in DECLARED_TEXTS.rglob("*") if p.is_file()}
+    errors = []
+    if actual != expected:
+        errors.append("assurance/licenze-crate: testi non dichiarati o dichiarati assenti")
+    for key, entries in declared.get("supplementari", {}).items():
+        for entry in entries:
+            path = DECLARED_TEXTS / key / entry["file"]
+            if not safe_name(key) or not safe_name(entry["file"]) or not path.is_file():
+                errors.append(f"{key}/{entry.get('file')}: supplementare dichiarato assente")
+                continue
+            errors += provenance_errors(key, entry, path.read_bytes())
     return errors
 
 
@@ -249,34 +312,22 @@ def bundle(profile: str, registry: dict | None = None) -> dict[str, bytes]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--aggiorna", action="store_true")
-    parser.add_argument("--solo-registro", action="store_true")
+    parser.add_argument("--solo-registro", action="store_true",
+                        help="verifica l'inventario gia' derivato, senza Cargo")
     args = parser.parse_args()
     try:
-        old = read_registry() if REGISTRY.exists() else {}
-        errors = []
-        if not args.solo_registro:
-            current, contents = collect(old)
-            if args.aggiorna:
-                REGISTRY.parent.mkdir(parents=True, exist_ok=True)
-                REGISTRY.write_bytes(encoded(current))
-                for name, data in contents.items():
-                    path = TEXTS / name
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    path.write_bytes(data)
-                old = current
-            elif old != current:
-                errors.append("registro diverso dai grafi/testi Cargo offline: rieseguire --aggiorna")
-                # Solo i nomi delle voci divergenti (crate, profili, input):
-                # senza, un mismatch che compare su una sola piattaforma non
-                # e' diagnosticabile. Nessun contenuto dei testi nel messaggio.
-                for area in ("profiles", "crates", "inputs"):
-                    before, after = old.get(area, {}), current.get(area, {})
-                    diverse = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
-                    if diverse:
-                        errors.append(f"{area} divergenti: {', '.join(diverse[:12])}")
-        errors += validate(old)
-        print(f"{len(old['crates'])} crate; {sum(len(c['files']) for c in old['crates'].values())} avvisi; {len(errors)} errori")
+        declared = read_declared()
+        errors = validate_declared(declared)
+        if args.solo_registro:
+            if not REGISTRY.is_file():
+                raise ValueError(f"inventario derivato assente in {DERIVED}")
+            registry = strict_json.loads(REGISTRY.read_text(encoding="utf-8"))
+        else:
+            registry, contents = collect(declared)
+            write_derived(registry, contents)
+        errors += validate(registry)
+        print(f"{len(registry['crates'])} crate; {sum(len(c['files']) for c in registry['crates'].values())} avvisi; "
+              f"{len(errors)} errori; inventario in {DERIVED.relative_to(ROOT).as_posix()}")
         for error in errors:
             print(error)
         return bool(errors)

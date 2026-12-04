@@ -4,18 +4,20 @@ La licenza del prodotto resta il testo di famiglia in [`LICENSE`](../LICENSE).
 Gli avvisi dei terzi sono separati, per crate e versione, con i copyright e
 i NOTICE del pacchetto originale; un identificatore SPDX non li sostituisce.
 
-Il precedente adottato e `plenora-IO-tools@9795e79`. Qui si versionano anche
-i testi disponibili nella cache, per poter verificare i wheel e gli archivi
-scaricati in job senza Cargo. La fonte generata e
-[`avvisi-crate.json`](../assurance/registries/avvisi-crate.json): contiene i
-profili, le dipendenze, la provenienza dei testi e le impronte. I conteggi si
-leggono dal gate, non da una tabella mantenuta a mano.
+Il precedente adottato e `plenora-IO-tools@9795e79`. L'inventario per profilo
+(crate, testi, impronte, input Cargo) non e versionato: `scripts/avvisi_crate.py`
+lo deriva dal grafo in `avvisi-crate/` e il rilascio lo passa come artefatto ai
+job che confezionano e a quelli che verificano gli archivi senza Cargo. Versionate
+restano le decisioni: i testi supplementari con provenienza e le ragioni dei
+crate senza testo, in
+[`avvisi-crate-dichiarati.json`](../assurance/registries/avvisi-crate-dichiarati.json)
+(regola di famiglia del 05/12/2026: niente registri derivati dal codice).
 
 ## Raccolta e gate
 
 ```sh
-python scripts/avvisi_crate.py --aggiorna
-python scripts/avvisi_crate.py
+python scripts/avvisi_crate.py                 # deriva in avvisi-crate/ e verifica
+python scripts/avvisi_crate.py --solo-registro # verifica un inventario gia' derivato
 python scripts/test_avvisi_crate.py
 ```
 

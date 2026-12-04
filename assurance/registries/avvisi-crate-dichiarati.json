@@ -1,0 +1,38 @@
+{
+  "descrizione": "Cio' che degli avvisi dei crate e' una decisione e non un calcolo: i testi supplementari presi dall'upstream con provenienza (origin https e blob git) e le ragioni dei crate senza testo. L'inventario per profilo lo deriva scripts/avvisi_crate.py dal grafo Cargo a ogni corsa (regola di famiglia del 05/12/2026).",
+  "schema_version": 1,
+  "senza_testo": {},
+  "supplementari": {
+    "flatbuffers-25.12.19": [
+      {
+        "file": "LICENSE",
+        "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "local_evidence": "plenora-IO-tools@9795e7984542c2664c07b9314fd7bceab6e42a83",
+        "origin": "https://github.com/google/flatbuffers/blob/7e163021e59cca4f8e1e35a7c828b5c6b7915953/LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      }
+    ],
+    "keyed_priority_queue-0.4.2": [
+      {
+        "file": "LICENSE.md",
+        "git_blob": "895e8a8117b6d9c48e05eda1255b663ebae81e54",
+        "origin": "https://github.com/AngelicosPhosphoros/keyed_priority_queue/blob/2656a970a1ff174010bb8ebfb676f922d2d59599/LICENSE.md",
+        "sha256": "20572e3a42da3038fd38c485ba5a7986a2b017cde35963e377437043b7dbc61a"
+      }
+    ],
+    "siphasher-1.0.3": [
+      {
+        "file": "LICENSE-APACHE",
+        "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "origin": "https://github.com/jedisct1/rust-siphash/blob/2fcf2a742340824ee23328e6eba4bc7ea0e52613/LICENSE-APACHE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "file": "LICENSE-MIT",
+        "git_blob": "969d061e8ba2e38d69391910b1ef0d4869ff18d1",
+        "origin": "https://github.com/jedisct1/rust-siphash/blob/2fcf2a742340824ee23328e6eba4bc7ea0e52613/LICENSE-MIT",
+        "sha256": "f9c4c77baa3828004ee54b8a4f2db2e88ed44a6237a493965bf551fac0fcb62d"
+      }
+    ]
+  }
+}
