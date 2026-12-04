@@ -79,3 +79,12 @@ esegue lo stesso gate dopo avere popolato la cache con `cargo fetch --locked`.
 Una build `maturin` invocata direttamente produce un wheel intermedio: prima
 di distribuirlo va eseguito il confezionamento qui sopra. I runner SDK, Oracle
 e Db2 lo eseguono prima di installare o qualificare il wheel.
+
+## Prova a secco del rilascio
+
+`Rilascio dal tag` parte anche a mano (`workflow_dispatch`, dal ramo scelto):
+stessi job di identita', CI, controlli e costruzione, con la versione del
+workspace al posto del tag. Sul dispatch non si attesta e non si pubblica:
+gli asset composti restano nell'artefatto `prova-a-secco-<versione>` del run.
+E' il modo di provare il percorso di rilascio prima di spingere il tag; un
+rosso qui e' un difetto del processo trovato senza bruciare un tag.

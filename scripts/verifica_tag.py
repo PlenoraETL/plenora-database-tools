@@ -10,9 +10,12 @@ def main():
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
     version = tomllib.loads((root / 'Cargo.toml').read_text(encoding='utf-8'))['workspace']['package']['version']
-    tag = os.environ['RELEASE_TAG']
+    # Prova a secco (workflow_dispatch): il tag e' v<versione> per costruzione
+    # e non c'e' un riferimento da confrontare; il resto e' identico.
+    prova = os.environ.get('PROVA_A_SECCO') == 'true'
+    tag = 'v' + version if prova else os.environ['RELEASE_TAG']
     revision = git('rev-parse', 'HEAD')
-    if tag != 'v' + version or git('rev-parse', 'refs/tags/' + tag + '^{}') != revision:
+    if not prova and (tag != 'v' + version or git('rev-parse', 'refs/tags/' + tag + '^{}') != revision):
         raise SystemExit('Tag, versione e checkout non coincidono')
     if git('status', '--porcelain'):
         raise SystemExit('Tag rifiutato: albero sporco')

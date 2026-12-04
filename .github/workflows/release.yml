@@ -29,6 +29,7 @@ jobs:
       id: tag
       env:
         RELEASE_TAG: ${{ github.ref_name }}
+        PROVA_A_SECCO: ${{ github.event_name == 'workflow_dispatch' }}
       run: python scripts/verifica_tag.py
   ci:
     needs: identita
@@ -379,8 +380,9 @@ jobs:
           --schema .plenora-contracts/schemas/adoption-manifest-v4.schema.json \
           --output "dist/plenora-database-${VERSIONE}.adoption-manifest.json"
     - name: Verify the collected SBOM before attestation
-      run: python3 scripts/render_release_sbom.py --check "dist/plenora-database-${GITHUB_REF_NAME}.sbom.cdx.json" --dist dist
+      run: python3 scripts/render_release_sbom.py --check "dist/plenora-database-v${{ needs.identita.outputs.versione }}.sbom.cdx.json" --dist dist
     - name: Attest build provenance
+      if: github.event_name == 'push'
       uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
       with:
         subject-path: |
@@ -389,6 +391,7 @@ jobs:
           dist/plenora-database-windows-x86_64.zip
           dist/*-source.tar.gz
     - name: Attest the release SBOM
+      if: github.event_name == 'push'
       uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
       with:
         subject-path: |
@@ -396,17 +399,26 @@ jobs:
           dist/plenora-database-linux-x86_64.zip
           dist/plenora-database-windows-x86_64.zip
           dist/*-source.tar.gz
-        sbom-path: dist/plenora-database-${{ github.ref_name }}.sbom.cdx.json
+        sbom-path: dist/plenora-database-v${{ needs.identita.outputs.versione }}.sbom.cdx.json
+    - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      if: github.event_name == 'workflow_dispatch'
+      with:
+        name: prova-a-secco-${{ needs.identita.outputs.versione }}
+        path: dist/
+        if-no-files-found: error
+        retention-days: 30
     - name: Pubblica gli artefatti di questo run
+      if: github.event_name == 'push'
       env:
         GH_TOKEN: ${{ github.token }}
         GH_REPO: ${{ github.repository }}
-        RELEASE_TAG: ${{ github.ref_name }}
+        RELEASE_TAG: v${{ needs.identita.outputs.versione }}
       run: |
         mapfile -t files < <(find dist -maxdepth 1 -type f | sort)
         test "${#files[@]}" -gt 0
         gh release create "$RELEASE_TAG" "${files[@]}" --verify-tag --generate-notes
 'on':
+  workflow_dispatch: {}
   push:
     tags:
     - v*
