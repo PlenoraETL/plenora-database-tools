@@ -22,7 +22,7 @@ use plenora_database_core::row_diagnostics::{
 };
 use plenora_database_core::{
     CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result,
-    RetryDisposition, RollbackEvidence,
+    RetryDisposition, RollbackEvidence, Verdict,
 };
 
 /// Esecutore row-scoped sopra una transazione `MySQL` già aperta.
@@ -267,18 +267,16 @@ fn checked_consumed_batch_end(batch_start: u64, rows: u64, applied: u64) -> Resu
 }
 
 fn row_error(message: &'static str) -> DatabaseError {
-    DatabaseError {
-        read_loss: None,
-        category: ErrorCategory::InvalidPlan,
-        phase: ErrorPhase::Write,
-        remote_effect: RemoteEffect::Unknown,
-        retry: RetryDisposition::RequiresRecovery,
-        provider: Some(crate::profile::PROVISIONAL_KIND),
-        execution_id: None,
-        message: message.to_owned(),
-        loss_report: None,
-        diagnostics: None,
-    }
+    DatabaseError::classified(
+        Some(crate::profile::PROVISIONAL_KIND),
+        ErrorPhase::Write,
+        Verdict::new(
+            ErrorCategory::InvalidPlan,
+            RetryDisposition::RequiresRecovery,
+            RemoteEffect::Unknown,
+            message.to_owned(),
+        ),
+    )
 }
 
 #[cfg(test)]

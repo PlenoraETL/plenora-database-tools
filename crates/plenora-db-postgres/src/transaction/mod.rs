@@ -60,7 +60,7 @@ use plenora_database_core::transaction::{
 };
 use plenora_database_core::{
     CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result,
-    RetryDisposition,
+    RetryDisposition, Verdict,
 };
 use sql::{build_begin_sql, phase_of, quote_identifier};
 use std::collections::BTreeMap;
@@ -227,18 +227,16 @@ impl PostgresTransaction {
         phase: ErrorPhase,
         message: &str,
     ) -> DatabaseError {
-        DatabaseError {
-            read_loss: None,
-            category: crate::error::interruption_category(cancellation),
+        DatabaseError::classified(
+            Some(plenora_database_core::plan::ProviderKind::Postgres),
             phase,
-            remote_effect: RemoteEffect::None,
-            retry: RetryDisposition::Never,
-            provider: Some(plenora_database_core::plan::ProviderKind::Postgres),
-            execution_id: None,
-            message: message.to_owned(),
-            loss_report: None,
-            diagnostics: None,
-        }
+            Verdict::new(
+                crate::error::interruption_category(cancellation),
+                RetryDisposition::Never,
+                RemoteEffect::None,
+                message.to_owned(),
+            ),
+        )
         .after_interrupted_send()
     }
 

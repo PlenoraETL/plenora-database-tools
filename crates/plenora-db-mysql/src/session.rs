@@ -23,7 +23,7 @@ use mysql_async::{Conn, Params, Row, Statement};
 use plenora_database_core::transaction::after_commit_sent;
 use plenora_database_core::{
     CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result,
-    RetryDisposition,
+    RetryDisposition, Verdict,
 };
 
 /// Il bootstrap di ogni sessione del pool, rieseguito dopo ogni reset.
@@ -1061,21 +1061,19 @@ enum PumpOutcome {
 }
 
 fn row_count_mismatch_error(profile: &dyn crate::profile::ProductProfile) -> DatabaseError {
-    DatabaseError {
-        read_loss: None,
-        category: ErrorCategory::Protocol,
-        phase: ErrorPhase::Write,
-        remote_effect: RemoteEffect::Unknown,
-        retry: RetryDisposition::Quarantine,
-        provider: Some(profile.kind()),
-        execution_id: None,
-        message: format!(
-            "conteggio righe {} incoerente per statement row-scoped",
-            profile.product()
+    DatabaseError::classified(
+        Some(profile.kind()),
+        ErrorPhase::Write,
+        Verdict::new(
+            ErrorCategory::Protocol,
+            RetryDisposition::Quarantine,
+            RemoteEffect::Unknown,
+            format!(
+                "conteggio righe {} incoerente per statement row-scoped",
+                profile.product()
+            ),
         ),
-        loss_report: None,
-        diagnostics: None,
-    }
+    )
 }
 
 fn validate_row_write_affected_rows(

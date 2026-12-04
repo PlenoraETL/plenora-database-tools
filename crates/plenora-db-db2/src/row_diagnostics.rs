@@ -11,7 +11,7 @@ use plenora_database_core::row_diagnostics::{
 use plenora_database_core::transaction::TransactionScope;
 use plenora_database_core::{
     CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result,
-    RetryDisposition, RollbackEvidence,
+    RetryDisposition, RollbackEvidence, Verdict,
 };
 
 pub struct Db2RowWriter<'a> {
@@ -183,18 +183,16 @@ impl RowScopedWriter for Db2RowWriter<'_> {
 }
 
 fn row_error(message: &'static str) -> DatabaseError {
-    DatabaseError {
-        read_loss: None,
-        category: ErrorCategory::InvalidPlan,
-        phase: ErrorPhase::Write,
-        remote_effect: RemoteEffect::Unknown,
-        retry: RetryDisposition::RequiresRecovery,
-        provider: Some(plenora_database_core::plan::ProviderKind::Db2),
-        execution_id: None,
-        message: message.to_owned(),
-        loss_report: None,
-        diagnostics: None,
-    }
+    DatabaseError::classified(
+        Some(plenora_database_core::plan::ProviderKind::Db2),
+        ErrorPhase::Write,
+        Verdict::new(
+            ErrorCategory::InvalidPlan,
+            RetryDisposition::RequiresRecovery,
+            RemoteEffect::Unknown,
+            message.to_owned(),
+        ),
+    )
 }
 
 fn protocol_error(message: &'static str) -> DatabaseError {

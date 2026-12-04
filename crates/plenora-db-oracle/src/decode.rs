@@ -6,7 +6,7 @@ use plenora_database_core::provider::ParameterValue;
 use plenora_database_core::row::Row;
 use plenora_database_core::{
     CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result,
-    RetryDisposition,
+    RetryDisposition, Verdict,
 };
 use std::sync::Arc;
 use std::time::Duration;
@@ -376,18 +376,16 @@ const fn oracle_type_name(value: OracleType) -> &'static str {
 }
 
 fn mapping_error(phase: ErrorPhase, message: &'static str) -> DatabaseError {
-    DatabaseError {
-        read_loss: None,
-        category: ErrorCategory::DataMapping,
+    DatabaseError::classified(
+        Some(ProviderKind::Oracle),
         phase,
-        remote_effect: RemoteEffect::None,
-        retry: RetryDisposition::Never,
-        provider: Some(ProviderKind::Oracle),
-        execution_id: None,
-        message: message.to_owned(),
-        loss_report: None,
-        diagnostics: None,
-    }
+        Verdict::new(
+            ErrorCategory::DataMapping,
+            RetryDisposition::Never,
+            RemoteEffect::None,
+            message.to_owned(),
+        ),
+    )
 }
 
 #[cfg(test)]

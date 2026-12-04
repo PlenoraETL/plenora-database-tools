@@ -1,7 +1,7 @@
 use crate::{SqlServerConfig, SqlServerSession};
 use plenora_database_core::{
     CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result,
-    RetryDisposition,
+    RetryDisposition, Verdict,
 };
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use tokio::sync::{OwnedSemaphorePermit, Semaphore};
@@ -211,18 +211,11 @@ fn pool_error_with_retry(
     retry: RetryDisposition,
     message: impl Into<String>,
 ) -> DatabaseError {
-    DatabaseError {
-        read_loss: None,
-        category,
-        phase: ErrorPhase::Connect,
-        remote_effect: RemoteEffect::None,
-        retry,
-        provider: Some(plenora_database_core::plan::ProviderKind::Sqlserver),
-        execution_id: None,
-        message: message.into(),
-        loss_report: None,
-        diagnostics: None,
-    }
+    DatabaseError::classified(
+        Some(plenora_database_core::plan::ProviderKind::Sqlserver),
+        ErrorPhase::Connect,
+        Verdict::new(category, retry, RemoteEffect::None, message.into()),
+    )
 }
 
 #[cfg(test)]

@@ -15,7 +15,7 @@ use plenora_database_core::row_diagnostics::{
 };
 use plenora_database_core::{
     CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result,
-    RetryDisposition, RollbackEvidence, WriteDiagnosticsTracker,
+    RetryDisposition, RollbackEvidence, Verdict, WriteDiagnosticsTracker,
 };
 
 pub(super) struct DiagnosticInput {
@@ -351,18 +351,16 @@ const fn provider_write_error(mut error: DatabaseError) -> DatabaseError {
 }
 
 fn diagnostic_error(category: ErrorCategory, message: &str) -> DatabaseError {
-    DatabaseError {
-        read_loss: None,
-        category,
-        phase: ErrorPhase::Write,
-        remote_effect: RemoteEffect::Unknown,
-        retry: RetryDisposition::RequiresRecovery,
-        provider: Some(ProviderKind::Sqlserver),
-        execution_id: None,
-        message: message.to_owned(),
-        loss_report: None,
-        diagnostics: None,
-    }
+    DatabaseError::classified(
+        Some(ProviderKind::Sqlserver),
+        ErrorPhase::Write,
+        Verdict::new(
+            category,
+            RetryDisposition::RequiresRecovery,
+            RemoteEffect::Unknown,
+            message.to_owned(),
+        ),
+    )
 }
 
 #[cfg(test)]

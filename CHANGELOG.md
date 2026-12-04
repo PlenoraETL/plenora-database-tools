@@ -1,5 +1,15 @@
 # Changelog
 
+## 13.2.1 — Non rilasciata
+
+- Rinvio del lotto 13.2.0 chiuso: nessun letterale `DatabaseError { ... }` resta
+  nei cinque provider fuori dai classificatori; gli ultimi nove (transazioni,
+  pool, diagnostica di riga, decodifica) costruiscono l'errore con
+  `DatabaseError::classified` e un `Verdict`. Esiti pubblici identici. Il
+  rilascio costruisce wheel e CLI Linux due volte nell'immagine fissata e
+  confronta i byte (vedi docs/RELEASE.md, «Costruzione riproducibile»); la
+  prova a secco del rilascio parte da `workflow_dispatch`.
+
 ## 13.2.0 — 2026-12-03
 
 - Lotto libreria, seconda parte (classi 3 e 6 della raccolta del 03/12):

@@ -4,7 +4,7 @@ use oracle_rs::Connection;
 use plenora_database_core::provider::SecretString;
 use plenora_database_core::{
     CancellationToken, DatabaseError, ErrorCategory, ErrorPhase, RemoteEffect, Result,
-    RetryDisposition,
+    RetryDisposition, Verdict,
 };
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use tokio::sync::{OwnedSemaphorePermit, Semaphore};
@@ -186,18 +186,11 @@ fn pool_error(
     retry: RetryDisposition,
     message: &'static str,
 ) -> DatabaseError {
-    DatabaseError {
-        read_loss: None,
-        category,
-        phase: ErrorPhase::Connect,
-        remote_effect: RemoteEffect::None,
-        retry,
-        provider: Some(plenora_database_core::plan::ProviderKind::Oracle),
-        execution_id: None,
-        message: message.to_owned(),
-        loss_report: None,
-        diagnostics: None,
-    }
+    DatabaseError::classified(
+        Some(plenora_database_core::plan::ProviderKind::Oracle),
+        ErrorPhase::Connect,
+        Verdict::new(category, retry, RemoteEffect::None, message.to_owned()),
+    )
 }
 
 #[cfg(test)]
